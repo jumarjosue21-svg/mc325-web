@@ -2039,9 +2039,41 @@
             const h = document.createElement('h2'); h.textContent = 'Contenido del artículo'; portada.append(intro,h);
             let lista;
             const esRectangular = String(articulo.id) === '1794561295175' && capitulos.length === 12 && /^11\. Solución de Navier/.test(capitulos[10].titulo);
-            let numero = 0;
-            capitulos.forEach((c,i) => {
-                const etiqueta = c.referencia ? 'Material complementario' : (esRectangular ? ({0:'Fundamentos',3:'Desarrollo de la teoría',10:'Métodos de solución'})[i] : null);
+
+const teoricos = capitulos.filter(c => !c.referencia);
+
+const primerCapitulo = String(teoricos[0]?.titulo || '').toLowerCase();
+
+const esFatiga = teoricos.length === 13 && primerCapitulo.includes('fundamentos de la fatiga');
+
+const esFalla = teoricos.length === 7 && primerCapitulo.includes('fallas en elementos');
+
+const gruposFatiga = {
+    0: 'Fundamentos de la fatiga',
+    2: 'Resistencia a la fatiga',
+    5: 'Concentración de esfuerzos',
+    7: 'Esfuerzos fluctuantes y criterios de falla',
+    11: 'Material de consulta'
+};
+
+const gruposFalla = {
+    0: 'Fundamentos',
+    1: 'Criterios de falla para materiales dúctiles',
+    4: 'Teorías de Mohr',
+    6: 'Materiales frágiles'
+};
+
+let numero = 0;
+capitulos.forEach((c,i) => {
+    const etiqueta = c.referencia
+        ? 'Material complementario'
+        : esRectangular
+            ? ({0:'Fundamentos',3:'Desarrollo de la teoría',10:'Métodos de solución'})[i]
+            : esFatiga
+                ? gruposFatiga[i]
+                : esFalla
+                    ? gruposFalla[i]
+                    : null;
                 if (!lista || etiqueta) {
                     if (etiqueta) { const grupo = document.createElement('h3'); grupo.className='capitulos-grupo-titulo'; grupo.textContent=etiqueta; portada.append(grupo); }
                     lista=document.createElement('ul'); lista.className='capitulos-lista'; portada.append(lista);
