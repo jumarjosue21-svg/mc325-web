@@ -1,10 +1,5 @@
 ## 1. Fundamentos de la fatiga
 
-**MSc. Ing. Edén A. Capcha — Universidad Nacional de Ingeniería, FIM.**
-
-Los criterios de falla estática se desarrollan en la Unidad 2.
-
-### Fundamentos de fatiga
 
 ### Naturaleza cíclica de las cargas
 
