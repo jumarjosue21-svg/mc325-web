@@ -82,12 +82,42 @@
   {
     "id": "1794773940001",
     "unidad": "unidad7",
-    "titulo": "Vigas de Sección Variable",
-    "revision": "vigas09",
-    "ruta": "articulos/unidad7/vigas-de-seccion-variable.md",
-    "orden": 1,
-    "modoLectura": "capitulos",
-    "numeroCapitulos": 7
+    "titulo": "1. Introducción",
+    "revision": "vigas01",
+    "ruta": "articulos/unidad7/1-introduccion.md",
+    "orden": 1
+  },
+  {
+    "id": "1794773940002",
+    "unidad": "unidad7",
+    "titulo": "2. Relaciones diferenciales de la viga",
+    "revision": "vigas02",
+    "ruta": "articulos/unidad7/2-relaciones-diferenciales-de-la-viga.md",
+    "orden": 2
+  },
+  {
+    "id": "1794773940003",
+    "unidad": "unidad7",
+    "titulo": "3. Integración numérica",
+    "revision": "vigas03",
+    "ruta": "articulos/unidad7/3-integracion-numerica.md",
+    "orden": 3
+  },
+  {
+    "id": "1794773940004",
+    "unidad": "unidad7",
+    "titulo": "4. Integración gráfica",
+    "revision": "vigas04",
+    "ruta": "articulos/unidad7/4-integracion-grafica.md",
+    "orden": 4
+  },
+  {
+    "id": "1794773940005",
+    "unidad": "unidad7",
+    "titulo": "5. Problemas resueltos",
+    "revision": "vigas05",
+    "ruta": "articulos/unidad7/5-problemas-resueltos.md",
+    "orden": 5
   },
   {
     "id": "1795655894627",
