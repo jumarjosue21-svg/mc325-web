@@ -51,9 +51,10 @@
     "id": "1794671307819",
     "unidad": "unidad6",
     "titulo": "Tubos de Paredes Gruesas, Casos Especiales y Deformación Radial",
-    "revision": "f1a2b3c7",
+    "revision": "f1a2b3c8",
     "ruta": "articulos/unidad6/1794671307819-Tubos-de-Pared-Gruesa-Ecuaciones-de-Lame-y-Casos-Especiales.md",
-    "orden": 0
+    "orden": 0,
+    "ejercicioId": "6e705e28-64a5-40e8-a2e0-49c90a0fb6f7"
   },
   {
     "id": "1794671336968",

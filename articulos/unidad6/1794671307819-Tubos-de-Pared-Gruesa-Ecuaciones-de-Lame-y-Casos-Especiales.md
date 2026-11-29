@@ -251,22 +251,185 @@ $$ \sigma_t = \frac{a^2 p_i - b^2 p_0}{b^2 - a^2} + \frac{(p_i - p_0)a^2 b^2}{r^
 
 Figura 2: Tubo de pared gruesa sujeto a presión interna.
 
-Cuando la presión externa actuante sobre el tubo es nula o igual a cero, las expresiones para la variación de esfuerzos radiales y tangenciales tendrán una forma mucho más simplificada. Estas son:
+Cuando la presión externa actuante sobre el tubo es nula o igual a cero ($p_0 = 0$), las expresiones para la variación de esfuerzos radiales y tangenciales tendrán una forma mucho más simplificada. Estas son:
 
 $$ \sigma_r = \frac{a^2 p_i}{b^2 - a^2}\left(1 - \frac{b^2}{r^2}\right) $$
 
 $$ \sigma_t = \frac{a^2 p_i}{b^2 - a^2}\left(1 + \frac{b^2}{r^2}\right) $$
 
-$$ (\sigma_t)_{\text{máx}} = \frac{p_i(a^2 + b^2)}{b^2 - a^2} $$
+Evaluando ambas expresiones en los bordes del cilindro:
 
-$$ \frac{(\sigma_t)_{\text{máx}}}{(\sigma_t)_{\text{mín}}} = \frac{a^2 + b^2}{2a^2} $$
+1. **Esfuerzo radial $\sigma_r(r)$ (compresión en todo el espesor):**
+   - En la pared interior ($r = a$):
+     $$ (\sigma_r)_{r=a} = \frac{a^2 p_i}{b^2 - a^2}\left(1 - \frac{b^2}{a^2}\right) = \frac{a^2 p_i}{b^2 - a^2} \cdot \frac{a^2 - b^2}{a^2} = -p_i $$
+   - En la pared exterior ($r = b$):
+     $$ (\sigma_r)_{r=b} = \frac{a^2 p_i}{b^2 - a^2}\left(1 - \frac{b^2}{b^2}\right) = 0 $$
 
-$$ \sigma_t = \frac{p_i a}{b - a} $$
+2. **Esfuerzo tangencial $\sigma_t(r)$ (tracción en todo el espesor):**
+   - En la pared interior ($r = a$), donde alcanza su valor máximo (siempre mayor que $p_i$):
+     $$ (\sigma_t)_{\text{máx}} = \frac{a^2 p_i}{b^2 - a^2}\left(1 + \frac{b^2}{a^2}\right) = \frac{b^2 + a^2}{b^2 - a^2}\,p_i = \left(1 + \frac{2a^2}{b^2 - a^2}\right)p_i $$
+   - En la pared exterior ($r = b$), donde alcanza su valor mínimo:
+     $$ (\sigma_t)_{\text{mín}} = \frac{a^2 p_i}{b^2 - a^2}\left(1 + \frac{b^2}{b^2}\right) = \frac{2a^2}{b^2 - a^2}\,p_i $$
+   - Relación entre los esfuerzos tangenciales máximo y mínimo:
+     $$ \frac{(\sigma_t)_{\text{máx}}}{(\sigma_t)_{\text{mín}}} = \frac{a^2 + b^2}{2a^2} $$
 
-$$ \begin{aligned}
-\tau_{\text{máx}} &= \frac{\sigma_t - \sigma_r}{2} = \frac{1}{2}\left[\frac{p_i(a^2 + b^2)}{b^2 - a^2} + \frac{p_i(b^2 - a^2)}{b^2 - a^2}\right] \\
-&= \frac{p_i b^2}{b^2 - a^2}
-\end{aligned} $$
+3. **Estado de esfuerzos en los elementos diferenciales y cortante máximo:**
+   - Por simetría axial, sobre las caras radiales y tangenciales el esfuerzo cortante es nulo ($\tau_{r\theta} = 0$), por lo que $\sigma_t$ y $\sigma_r$ son esfuerzos principales.
+   - El elemento crítico se ubica en la **pared interior ($r = a$)**, al estar sometido simultáneamente a tracción tangencial máxima $(\sigma_t)_{\text{máx}}$ y compresión radial máxima $\sigma_r = -p_i$. En la **pared exterior ($r = b$)** solo actúa tracción tangencial $(\sigma_t)_{\text{mín}}$ con $\sigma_r = 0$.
+   - Como referencia para comparación con cilindros de pared delgada, el esfuerzo tangencial promedio en el espesor es:
+     $$ \sigma_t = \frac{p_i a}{b - a} $$
+   - El esfuerzo cortante máximo en la pared interior ($r = a$) resulta:
+     $$ \begin{aligned}
+     \tau_{\text{máx}} &= \frac{\sigma_t - \sigma_r}{2} = \frac{1}{2}\left[\frac{p_i(a^2 + b^2)}{b^2 - a^2} + \frac{p_i(b^2 - a^2)}{b^2 - a^2}\right] \\
+     &= \frac{p_i b^2}{b^2 - a^2}
+     \end{aligned} $$
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=latex, scale=1.0]
+
+  % ====================================================================
+  % PANEL IZQUIERDO: Seccion transversal y distribucion de sigma_r, sigma_t
+  % Geometria exacta: a = 1.15, b = 2.30 (b/a = 2), escala S = 0.96 cm / p_i
+  % ====================================================================
+
+  % Relleno sutil del anillo (compatible con modo claro y oscuro)
+  \fill[blue!14, fill opacity=0.22, even odd rule]
+    (0,0) circle (2.30) (0,0) circle (1.15);
+
+  % Ejes de simetria
+  \draw[gray!65, dashed, thin] (-2.65,0) -- (2.75,0);
+  \draw[gray!65, dashed, thin] (0,-2.65) -- (0,2.65);
+
+  % Contornos del cilindro de pared gruesa
+  \draw[blue!45!black, very thick] (0,0) circle (2.30);
+  \draw[blue!45!black, very thick] (0,0) circle (1.15);
+
+  % Radios a y b en cuadrantes despejados
+  \draw[->, black!75, semithick] (0,0) -- (-0.813,0.813);
+  \node[black!85, font=\small] at (-0.34,0.56) {$a$};
+  \draw[->, black!75, semithick] (0,0) -- (-1.884,-1.319);
+  \node[black!85, font=\small] at (-1.38,-0.68) {$b$};
+  \fill[black!80] (0,0) circle (0.045);
+
+  % Elementos diferenciales de referencia sobre el cilindro (r=a y r=b)
+  \filldraw[fill=red!25, draw=red!75!black, thick] (-0.10,1.15) rectangle (0.10,1.35);
+  \filldraw[fill=green!25, draw=green!50!black, thick] (-0.10,2.10) rectangle (0.10,2.30);
+
+  % --- Distribucion del esfuerzo radial sigma_r (eje +x, compresion) ---
+  \draw[<-, red!75!black, thick] (0,0) -- (2.60,0);
+
+  \fill[red!25, fill opacity=0.35]
+    (1.15,0) -- (1.15,0.960) -- (1.25,0.763) -- (1.35,0.609)
+    -- (1.45,0.485) -- (1.55,0.385) -- (1.65,0.302) -- (1.75,0.233)
+    -- (1.85,0.175) -- (1.95,0.125) -- (2.05,0.083) -- (2.15,0.046)
+    -- (2.30,0) -- cycle;
+
+  % Ordenadas verticales del diagrama sigma_r
+  \draw[red!75!black, thin] (1.25,0) -- (1.25,0.763);
+  \draw[red!75!black, thin] (1.40,0) -- (1.40,0.544);
+  \draw[red!75!black, thin] (1.55,0) -- (1.55,0.385);
+  \draw[red!75!black, thin] (1.70,0) -- (1.70,0.266);
+  \draw[red!75!black, thin] (1.85,0) -- (1.85,0.175);
+  \draw[red!75!black, thin] (2.00,0) -- (2.00,0.103);
+  \draw[red!75!black, thin] (2.15,0) -- (2.15,0.046);
+
+  % Curva superior exacta de |sigma_r(r)|
+  \draw[red!75!black, very thick]
+    (1.15,0) -- (1.15,0.960) -- (1.25,0.763) -- (1.35,0.609)
+    -- (1.45,0.485) -- (1.55,0.385) -- (1.65,0.302) -- (1.75,0.233)
+    -- (1.85,0.175) -- (1.95,0.125) -- (2.05,0.083) -- (2.15,0.046)
+    -- (2.30,0);
+
+  \fill[red!75!black] (2.30,0) circle (0.045);
+  \node[red!75!black, font=\small, anchor=south] at (1.15,1.02) {$-p_i$};
+  \draw[->, red!75!black, semithick]
+    (1.65,0.33) .. controls (1.95,0.85) and (2.35,0.88) .. (2.75,0.88);
+  \node[red!75!black, font=\small, anchor=west] at (2.78,0.88) {$\sigma_r$};
+
+  % --- Distribucion del esfuerzo tangencial sigma_t (eje -y, traccion) ---
+  \fill[green!25, fill opacity=0.35]
+    (0,-1.15) -- (1.600,-1.15) -- (1.403,-1.25) -- (1.249,-1.35)
+    -- (1.125,-1.45) -- (1.025,-1.55) -- (0.942,-1.65) -- (0.873,-1.75)
+    -- (0.815,-1.85) -- (0.765,-1.95) -- (0.723,-2.05) -- (0.686,-2.15)
+    -- (0.640,-2.30) -- (0,-2.30) -- cycle;
+
+  % Ordenadas horizontales del diagrama sigma_t
+  \draw[green!50!black, thin] (0,-1.25) -- (1.403,-1.25);
+  \draw[green!50!black, thin] (0,-1.40) -- (1.184,-1.40);
+  \draw[green!50!black, thin] (0,-1.55) -- (1.025,-1.55);
+  \draw[green!50!black, thin] (0,-1.70) -- (0.906,-1.70);
+  \draw[green!50!black, thin] (0,-1.85) -- (0.815,-1.85);
+  \draw[green!50!black, thin] (0,-2.00) -- (0.743,-2.00);
+  \draw[green!50!black, thin] (0,-2.15) -- (0.686,-2.15);
+
+  % Contorno exacto de sigma_t(r)
+  \draw[green!50!black, very thick]
+    (0,-1.15) -- (1.600,-1.15) -- (1.403,-1.25) -- (1.249,-1.35)
+    -- (1.125,-1.45) -- (1.025,-1.55) -- (0.942,-1.65) -- (0.873,-1.75)
+    -- (0.815,-1.85) -- (0.765,-1.95) -- (0.723,-2.05) -- (0.686,-2.15)
+    -- (0.640,-2.30) -- (0,-2.30) -- cycle;
+
+  % Etiquetas de valores extremos y curva sigma_t
+  \draw[->, blue!70!black, semithick] (2.65,-0.92) -- (1.64,-1.15);
+  \node[blue!70!black, font=\small, anchor=west] at (2.70,-0.92)
+    {$(\sigma_t)_{\mathrm{max}} = \displaystyle\frac{b^2 + a^2}{b^2 - a^2}\,p_i$};
+
+  \draw[->, green!50!black, semithick]
+    (1.00,-1.72) .. controls (1.55,-2.02) and (2.20,-2.02) .. (2.65,-2.02);
+  \node[green!50!black, font=\small, anchor=west] at (2.70,-2.02) {$\sigma_t$};
+
+  \draw[->, green!50!black, semithick] (1.42,-2.88) -- (0.67,-2.33);
+  \node[green!50!black, font=\small, anchor=west] at (1.48,-2.90)
+    {$(\sigma_t)_{\mathrm{min}} = \displaystyle\frac{2a^2}{b^2 - a^2}\,p_i$};
+
+  % Separador vertical sutil entre paneles
+  \draw[gray!45, dashed, thin] (6.15,-3.10) -- (6.15,2.75);
+
+  % ====================================================================
+  % PANEL DERECHO: Estado de esfuerzos en los elementos diferenciales
+  % ====================================================================
+
+  % --- Elemento en pared interior (r = a) ---
+  \node[font=\small] at (8.90,2.62) {\textbf{Pared interior ($r = a$)}};
+
+  \filldraw[fill=red!18, draw=red!75!black, very thick]
+    (8.40,0.65) rectangle (9.40,1.65);
+  \node[red!75!black, font=\footnotesize] at (8.90,1.15) {$r = a$};
+
+  % Esfuerzo radial de compresion (sigma_r = -p_i)
+  \draw[->, red!75!black, very thick] (8.90,2.28) -- (8.90,1.67);
+  \node[red!75!black, font=\small, anchor=west] at (9.02,2.00) {$\sigma_r = -p_i$};
+  \draw[->, red!75!black, very thick] (8.90,0.02) -- (8.90,0.63);
+  \node[red!75!black, font=\small, anchor=west] at (9.02,0.30) {$p_i$};
+
+  % Esfuerzo tangencial de traccion ((sigma_t)_max)
+  \draw[->, blue!70!black, very thick] (8.38,1.15) -- (7.55,1.15);
+  \node[blue!70!black, font=\small, anchor=east] at (7.50,1.15) {$\sigma_t$};
+  \draw[->, blue!70!black, very thick] (9.42,1.15) -- (10.25,1.15);
+  \node[blue!70!black, font=\small, anchor=west] at (10.30,1.15) {$(\sigma_t)_{\mathrm{max}}$};
+
+  \node[blue!70!black, font=\small] at (8.90,-0.32) {$\tau_{r\theta} = 0$};
+
+  % --- Elemento en pared exterior (r = b) ---
+  \node[font=\small] at (8.90,-0.95) {\textbf{Pared exterior ($r = b$)}};
+  \node[red!75!black, font=\small] at (8.90,-1.32) {$\sigma_r = 0$};
+
+  \filldraw[fill=green!18, draw=green!50!black, very thick]
+    (8.40,-2.55) rectangle (9.40,-1.55);
+  \node[green!50!black, font=\footnotesize] at (8.90,-2.05) {$r = b$};
+
+  % Esfuerzo tangencial de traccion ((sigma_t)_min)
+  \draw[->, green!50!black, very thick] (8.38,-2.05) -- (7.83,-2.05);
+  \node[green!50!black, font=\small, anchor=east] at (7.78,-2.05) {$\sigma_t$};
+  \draw[->, green!50!black, very thick] (9.42,-2.05) -- (9.97,-2.05);
+  \node[green!50!black, font=\small, anchor=west] at (10.02,-2.05) {$(\sigma_t)_{\mathrm{min}}$};
+
+  \node[green!50!black, font=\small] at (8.90,-2.88) {$\tau_{r\theta} = 0$};
+
+\end{tikzpicture}
+</script>
+
+Figura 2a: Distribución de los esfuerzos radiales ($\sigma_r$) y tangenciales ($\sigma_t$) en un cilindro de pared gruesa sometido únicamente a presión interna ($p_o = 0$), junto con el estado de esfuerzos principales en los elementos diferenciales de la pared interior ($r = a$) y la pared exterior ($r = b$).
 
 ---
 

@@ -234,5 +234,57 @@
     "fecha": "2026-11-29T05:09:47.342Z",
     "ruta": "ejercicios/articulos/64d7d111-a307-4ebb-a720-bb1c7fbd3260.md",
     "enunciadoRuta": "ejercicios/enunciados/64d7d111-a307-4ebb-a720-bb1c7fbd3260.png"
+  },
+  {
+    "id": "6e705e28-64a5-40e8-a2e0-49c90a0fb6f7",
+    "origen": "clase",
+    "unidad": "unidad6",
+    "titulo": "Ejercicio N°1",
+    "descripcion": "Relación de presiones interna y externa en cilindros de pared gruesa (b = 2a) por esfuerzo y deformación tangencial máximos",
+    "autor": "Docente",
+    "formato": "web",
+    "fecha": null,
+    "ruta": "ejercicios/articulos/6e705e28-64a5-40e8-a2e0-49c90a0fb6f7.md",
+    "enunciadoRuta": null,
+    "orden": 0
+  },
+  {
+    "id": "1495926a-2c4a-41a6-b1c4-6c8ff424365a",
+    "origen": "clase",
+    "unidad": "unidad6",
+    "titulo": "Ejercicio N°2",
+    "descripcion": "Presión interna admisible en cilindro de aluminio de pared gruesa (b = 2a) mediante criterios de esfuerzo principal máximo y Coulomb-Mohr",
+    "autor": "Docente",
+    "formato": "web",
+    "fecha": null,
+    "ruta": "ejercicios/articulos/1495926a-2c4a-41a6-b1c4-6c8ff424365a.md",
+    "enunciadoRuta": null,
+    "orden": 1
+  },
+  {
+    "id": "ba9f853d-46a6-46e7-8f81-bd863a08dc47",
+    "origen": "clase",
+    "unidad": "unidad6",
+    "titulo": "Ejercicio N°3",
+    "descripcion": "Diseño del espesor de pared en cilindro de acero bajo presión interna mediante el criterio del esfuerzo cortante máximo",
+    "autor": "Docente",
+    "formato": "web",
+    "fecha": null,
+    "ruta": "ejercicios/articulos/ba9f853d-46a6-46e7-8f81-bd863a08dc47.md",
+    "enunciadoRuta": null,
+    "orden": 2
+  },
+  {
+    "id": "b4784bc5-7e8b-4e50-824b-836a1a8cea71",
+    "origen": "clase",
+    "unidad": "unidad6",
+    "titulo": "Ejercicio N°4",
+    "descripcion": "Ajuste por interferencia (zunchado) entre eje macizo de acero y engranaje de hierro fundido para transmisión de torque",
+    "autor": "Docente",
+    "formato": "web",
+    "fecha": null,
+    "ruta": "ejercicios/articulos/b4784bc5-7e8b-4e50-824b-836a1a8cea71.md",
+    "enunciadoRuta": null,
+    "orden": 3
   }
 ]
