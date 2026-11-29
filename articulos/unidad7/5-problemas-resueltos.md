@@ -4,52 +4,51 @@
 
 Calcular la deflexión máxima de la viga de sección variablemente continua mostrada en la Fig. 1, que está sometida a la acción de una carga que varía linealmente desde $q_1$ hasta $q_2$. Considere los siguientes valores: $q_1=0$, $q_2=20$ kN/m, $h_1=0{,}20$ m, $h_2=0{,}5$ m, $L=5$ m, $E=200$ GPa.
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-% (a) Vista 3D de la viga de peralte variable
-\node[anchor=west] at (-0.8,3.6) {\textbf{(a) Viga 3D y carga distribuida triangular}};
-% Cara trasera (profundidad dx=0.8, dy=0.5)
-\fill[gray!12] (0.8,0.5)--(8.8,0.5)--(8.8,-0.75)--(0.8,0)--cycle;
-\draw[thick,gray!70] (0.8,0.5)--(8.8,0.5)--(8.8,-0.75);
-% Cara superior inclinada en profundidad
-\fill[gray!20] (0,0)--(8,0)--(8.8,0.5)--(0.8,0.5)--cycle;
-\draw[thick] (0,0)--(8,0)--(8.8,0.5)--(0.8,0.5)--cycle;
-% Cara lateral derecha 3D
-\fill[gray!35] (8,0)--(8.8,0.5)--(8.8,-0.75)--(8,-1.25)--cycle;
-\draw[thick] (8,0)--(8.8,0.5)--(8.8,-0.75)--(8,-1.25)--cycle;
-% Cara frontal
-\fill[gray!8] (0,0)--(8,0)--(8,-1.25)--(0,-0.5)--cycle;
-\draw[thick] (0,0)--(8,0)--(8,-1.25)--(0,-0.5)--cycle;
-% Carga triangular sobre el eje superior
-\fill[blue!12] (0.4,0.25)--(8.4,0.25)--(8.4,2.25)--cycle;
-\draw[thick,blue] (0.4,0.25)--(8.4,0.25)--(8.4,2.25)--cycle;
-\foreach \x in {1.4,2.4,3.4,4.4,5.4,6.4,7.4,8.4}{
-  \draw[->,thick,blue] (\x,{0.25+2*(\x-0.4)/8})--(\x,0.27);
-}
-\node[blue] at (0.0,0.6) {$q_1=0$};
-\node[blue] at (8.9,2.25) {$q_2$};
-% Apoyos 3D
-\draw[thick,fill=gray!30] (0,-0.5)--(-0.3,-1.05)--(0.3,-1.05)--cycle;
-\draw[thick,fill=gray!30] (8,-1.25)--(7.7,-1.8)--(8.3,-1.8)--cycle;
-\draw[thick] (7.6,-1.9)--(8.4,-1.9);
-% Cotas
-\draw[<->] (-0.8,0)--(-0.8,-0.5) node[midway,left]{$h_1$};
-\draw[<->] (9.3,0.5)--(9.3,-0.75) node[midway,right]{$h_2$};
-\draw[<->] (0,-2.3)--(8,-2.3) node[midway,below]{$L$};
-% (b) Discretizacion
-\begin{scope}[yshift=-5.8cm]
-\node[anchor=west] at (-0.8,1.3) {\textbf{(b) Discretización en $n=40$ tramos de longitud $\Delta x$}};
-\fill[gray!12] (0,0)--(8,0)--(8,-1.25)--(0,-0.5)--cycle;
-\draw[thick] (0,0)--(8,0)--(8,-1.25)--(0,-0.5)--cycle;
-\foreach \i in {1,2,3,4,5,6,7}{\draw[gray!80,dashed] (\i,0)--(\i,{-0.5-0.75*\i/8});}
-\draw[<->] (0,0.35)--(1,0.35) node[midway,above]{$\Delta x$};
-\node at (4.5,0.65) {$\Delta x\quad \Delta x\quad \cdots\quad \Delta x$ (40 tramos)};
-\draw[<->] (-0.8,0)--(-0.8,-0.5) node[midway,left]{$h_1$};
-\draw[<->] (8.6,0)--(8.6,-1.25) node[midway,right]{$h_2$};
-\draw[<->] (0,-1.8)--(8,-1.8) node[midway,below]{$L$};
-\end{scope}
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 680 390" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+  </defs>
+  <text x="40" y="26" font-size="14" font-weight="bold" fill="#111827">(a) Viga 3D y carga distribuida triangular</text>
+  <polygon points="120,105 560,105 560,175 120,135" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+  <polygon points="80,125 520,125 560,105 120,105" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="520,125 560,105 560,175 520,195" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="80,125 520,125 520,195 80,155" fill="#f9fafb" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="100,115 540,115 540,42" fill="#dbeafe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="1.6"/>
+  <line x1="173" y1="103" x2="173" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="246" y1="91" x2="246" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="320" y1="78" x2="320" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="393" y1="66" x2="393" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="466" y1="54" x2="466" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="540" y1="42" x2="540" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <text x="52" y="112" font-size="13" fill="#1d4ed8">q₁ = 0</text>
+  <text x="548" y="46" font-size="13" font-weight="bold" fill="#1d4ed8">q₂</text>
+  <polygon points="80,155 66,180 94,180" fill="#d1d5db" stroke="#111827" stroke-width="1.5"/>
+  <polygon points="520,195 506,220 534,220" fill="#d1d5db" stroke="#111827" stroke-width="1.5"/>
+  <line x1="502" y1="225" x2="538" y2="225" stroke="#111827" stroke-width="1.8"/>
+  <line x1="50" y1="125" x2="50" y2="155" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK)" marker-end="url(#arrK)"/>
+  <text x="28" y="144" font-size="13" fill="#111827">h₁</text>
+  <line x1="580" y1="105" x2="580" y2="175" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK)" marker-end="url(#arrK)"/>
+  <text x="588" y="144" font-size="13" fill="#111827">h₂</text>
+  <line x1="80" y1="242" x2="520" y2="242" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK)" marker-end="url(#arrK)"/>
+  <text x="295" y="258" font-size="13" fill="#111827">L</text>
+  <text x="40" y="286" font-size="14" font-weight="bold" fill="#111827">(b) Discretización en n = 40 tramos de longitud Δx</text>
+  <polygon points="80,310 520,310 520,365 80,335" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
+  <line x1="135" y1="310" x2="135" y2="339" stroke="#6b7280" stroke-dasharray="4,3"/>
+  <line x1="190" y1="310" x2="190" y2="342" stroke="#6b7280" stroke-dasharray="4,3"/>
+  <line x1="245" y1="310" x2="245" y2="346" stroke="#6b7280" stroke-dasharray="4,3"/>
+  <line x1="300" y1="310" x2="300" y2="350" stroke="#6b7280" stroke-dasharray="4,3"/>
+  <line x1="355" y1="310" x2="355" y2="354" stroke="#6b7280" stroke-dasharray="4,3"/>
+  <line x1="410" y1="310" x2="410" y2="357" stroke="#6b7280" stroke-dasharray="4,3"/>
+  <line x1="465" y1="310" x2="465" y2="361" stroke="#6b7280" stroke-dasharray="4,3"/>
+  <line x1="80" y1="298" x2="135" y2="298" stroke="#111827" stroke-width="1.1" marker-start="url(#arrK)" marker-end="url(#arrK)"/>
+  <text x="98" y="293" font-size="12" fill="#111827">Δx</text>
+  <text x="240" y="295" font-size="12" fill="#374151">Δx   Δx   ⋯   Δx  (40 tramos)</text>
+</svg>
 
 Figura 1: Viga del ejemplo: (a) vista tridimensional con la carga triangular; (b) discretización en tramos de longitud $\Delta x$.
 
@@ -59,26 +58,25 @@ Figura 1: Viga del ejemplo: (a) vista tridimensional con la carga triangular; (b
 
 > **Comentario sobre unidades.** $M/EI=5{,}593\mathrm{E}{-08}$ en $x=0{,}125$ m solo se obtiene con $M$ en kN·m y $EI$ en N·m² ($E=200\mathrm{E}9$ Pa): las columnas $M/EI$, $\theta'$, $w'$, $\theta$ y $w$ de la tabla están en unidades mixtas y deben multiplicarse por $10^3$ para expresarse en rad y m. Con unidades coherentes, la deflexión máxima es $5{,}045\mathrm{E}{-04}$ m $=0{,}505$ mm (Tabla 1). El ancho $b=0{,}25$ m no figura en el enunciado; se dedujo de $I(0)=1{,}667\times10^{-4}$ m⁴ de la tabla.
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth,x=1.25cm,y=0.16cm]
-% Carga
-\draw[->] (0,0)--(5.4,0) node[right]{$x$ (m)};
-\draw[->] (0,0)--(0,22) node[above]{Carga $q$ (kN/m)};
-\foreach \x in {0,1,2,3,4,5}{\draw (\x,0.4)--(\x,-0.4) node[below,font=\scriptsize]{\x};}
-\foreach \y in {0,5,10,15,20}{\draw (0.05,\y)--(-0.05,\y) node[left,font=\scriptsize]{\y};}
-\fill[blue!10] (0,0)--(5,20)--(5,0)--cycle;
-\draw[thick,blue] (0,0)--(5,20); \node[blue] at (1.5,17) {Carga $q(x)$};
-% Cortante
-\begin{scope}[xshift=7.8cm,y=0.1cm]
-\draw[->] (0,0)--(5.4,0) node[right]{$x$ (m)};
-\draw[->] (0,-38)--(0,22) node[above]{Cortante $V$ (kN)};
-\foreach \x in {0,1,2,3,4,5}{\draw (\x,1)--(\x,-1) node[above,font=\scriptsize,yshift=8pt]{\x};}
-\foreach \y in {-20,0}{\draw (0.05,\y)--(-0.05,\y) node[left,font=\scriptsize]{\y};}
-\draw[thick,blue] plot[smooth] coordinates {(0,16.67)(0.5,16.17)(1,14.67)(1.5,12.17)(2,8.67)(2.5,4.17)(3,-1.33)(3.5,-7.83)(4,-15.33)(4.5,-23.83)(5,-33.33)};
-\node[blue] at (1.5,-18) {Cortante $V(x)$};
-\end{scope}
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 680 230" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <text x="90" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Carga q(x) [kN/m]</text>
+  <polygon points="60,180 280,180 280,45" fill="#dbeafe"/>
+  <polyline points="60,180 280,45" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <line x1="60" y1="180" x2="305" y2="180" stroke="#111827" stroke-width="1.3"/>
+  <line x1="60" y1="180" x2="60" y2="30" stroke="#111827" stroke-width="1.3"/>
+  <text x="55" y="196" font-size="11" fill="#374151">0</text>
+  <text x="167" y="196" font-size="11" fill="#374151">2,5</text>
+  <text x="275" y="196" font-size="11" fill="#374151">5 m</text>
+  <text x="36" y="50" font-size="11" fill="#374151">20</text>
+  <text x="415" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Cortante V(x) [kN]</text>
+  <line x1="390" y1="100" x2="640" y2="100" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="390" y1="195" x2="390" y2="30" stroke="#111827" stroke-width="1.3"/>
+  <path d="M 390,55 Q 505,68 620,188" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <circle cx="517" cy="100" r="3.5" fill="#dc2626"/>
+  <text x="480" y="122" font-size="11" fill="#dc2626">V=0 en x=2,88 m</text>
+  <text x="355" y="58" font-size="11" fill="#374151">+16,7</text>
+  <text x="355" y="192" font-size="11" fill="#374151">-33,3</text>
+</svg>
 
 Figura 2: Diagrama de cargas y diagrama de fuerzas cortantes.
 
@@ -92,47 +90,43 @@ Figura 2: Diagrama de cargas y diagrama de fuerzas cortantes.
 | $\theta(L)$ | +2,697E−07 | +2,697E−04 | rad |
 | $\lvert w\rvert_{max}$ ($n=40$) | 5,045E−07 | 5,045E−04 (0,505 mm) | m |
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth,x=1.25cm,y=0.12cm]
-\draw[->] (0,0)--(5.4,0) node[right]{$x$ (m)};
-\draw[->] (0,0)--(0,36) node[above]{Momento $M$ (kN$\cdot$m)};
-\foreach \x in {0,1,2,3,4,5}{\draw (\x,0.5)--(\x,-0.5) node[below,font=\scriptsize]{\x};}
-\foreach \y in {0,10,20,30}{\draw (0.05,\y)--(-0.05,\y) node[left,font=\scriptsize]{\y};}
-\draw[thick,blue] plot[smooth] coordinates {(0,0)(0.5,8.25)(1,16)(1.5,22.75)(2,28)(2.5,31.25)(3,32)(3.5,29.75)(4,24)(4.5,14.25)(5,0)};
-\node[blue] at (2.5,35) {Momento flector $M(x)$};
-\begin{scope}[xshift=7.8cm,y=1.4cm]
-\draw[->] (0,0)--(5.4,0) node[right]{$x$ (m)};
-\draw[->] (0,0)--(0,2.7) node[above]{$M/EI\ (\times10^{-7})$};
-\foreach \x in {0,1,2,3,4,5}{\draw (\x,0.04)--(\x,-0.04) node[below,font=\scriptsize]{\x};}
-\foreach \y in {0,1,2}{\draw (0.05,\y)--(-0.05,\y) node[left,font=\scriptsize]{\y,0};}
-\draw[thick,blue] plot[smooth] coordinates {(0,0)(0.125,0.5593)(0.5,1.627)(1,2.185)(1.375,2.255)(1.5,2.239)(2,2.051)(2.5,1.749)(3,1.400)(3.5,1.036)(4,0.6762)(4.5,0.3294)(5,0)};
-\node[blue] at (3.3,2.5) {Momento reducido};
-\end{scope}
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 680 230" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <text x="85" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Momento flector M(x) [kN·m]</text>
+  <line x1="60" y1="185" x2="305" y2="185" stroke="#111827" stroke-width="1.3"/>
+  <line x1="60" y1="185" x2="60" y2="30" stroke="#111827" stroke-width="1.3"/>
+  <path d="M 60,185 Q 195,12 280,185" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <circle cx="186" cy="52" r="3.5" fill="#dc2626"/>
+  <text x="150" y="42" font-size="11" fill="#dc2626">M_max = 32,07</text>
+  <text x="55" y="201" font-size="11" fill="#374151">0</text>
+  <text x="275" y="201" font-size="11" fill="#374151">5 m</text>
+  <text x="415" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Momento reducido M/EI (×10⁻⁷)</text>
+  <line x1="390" y1="185" x2="640" y2="185" stroke="#111827" stroke-width="1.3"/>
+  <line x1="390" y1="185" x2="390" y2="30" stroke="#111827" stroke-width="1.3"/>
+  <path d="M 390,185 C 415,40 475,45 620,185" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <circle cx="453" cy="58" r="3.5" fill="#dc2626"/>
+  <text x="458" y="54" font-size="11" fill="#dc2626">máx en x=1,38 m</text>
+  <text x="385" y="201" font-size="11" fill="#374151">0</text>
+  <text x="615" y="201" font-size="11" fill="#374151">5 m</text>
+</svg>
 
 Figura 3: Diagrama de momentos flectores y de momentos reducidos (unidades de la tabla).
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth,x=1.25cm,y=0.9cm]
-\draw[->] (0,-4.5)--(5.4,-4.5) node[right]{$x$ (m)};
-\draw[->] (0,-4.5)--(0,3.4) node[above]{Giro $\theta\ (\times10^{-7})$};
-\foreach \x in {0,1,2,3,4,5}{\draw (\x,-4.5)--(\x,-4.6) node[below,font=\scriptsize]{\x};}
-\foreach \y in {-4,-2,0,2}{\draw (0.05,\y)--(-0.05,\y) node[left,font=\scriptsize]{\y};}
-\draw[gray] (0,0)--(5.4,0);
-\draw[thick,blue] plot[smooth] coordinates {(0,-4.058)(0.5,-3.591)(1,-2.611)(1.5,-1.492)(2,-0.413)(2.21,0)(2.5,0.5399)(3,1.328)(3.5,1.937)(4,2.365)(4.5,2.616)(5,2.697)};
-\node[blue] at (3.5,-1.5) {Giro $\theta(x)$};
-\begin{scope}[xshift=7.8cm]
-\draw[->] (0,-5.5)--(5.4,-5.5) node[right]{$x$ (m)};
-\draw[->] (0,-5.5)--(0,1) node[above]{Deflexi\'on $w\ (\times10^{-7})$};
-\foreach \x in {0,1,2,3,4,5}{\draw (\x,-5.5)--(\x,-5.6) node[below,font=\scriptsize]{\x};}
-\foreach \y in {-4,-2,0}{\draw (0.05,\y)--(-0.05,\y) node[left,font=\scriptsize]{\y};}
-\draw[gray] (0,0)--(5.4,0);
-\draw[thick,blue] plot[smooth] coordinates {(0,0)(0.5,-1.944)(1,-3.505)(1.5,-4.532)(2,-5.004)(2.25,-5.045)(2.5,-4.966)(3,-4.493)(3.5,-3.669)(4,-2.587)(4.5,-1.335)(5,0)};
-\node[blue] at (3.8,-1.0) {Deflexi\'on $w(x)$};
-\end{scope}
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 680 230" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <text x="115" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Giro θ(x) (×10⁻⁷)</text>
+  <line x1="60" y1="115" x2="305" y2="115" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="60" y1="195" x2="60" y2="30" stroke="#111827" stroke-width="1.3"/>
+  <path d="M 60,182 C 125,165 180,75 280,68" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <circle cx="157" cy="115" r="3.5" fill="#dc2626"/>
+  <text x="164" y="132" font-size="11" fill="#dc2626">θ=0 en x=2,21 m</text>
+  <text x="30" y="185" font-size="11" fill="#374151">-4,06</text>
+  <text x="32" y="72" font-size="11" fill="#374151">+2,70</text>
+  <text x="435" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Deflexión w(x) (×10⁻⁷)</text>
+  <line x1="390" y1="55" x2="640" y2="55" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="390" y1="195" x2="390" y2="30" stroke="#111827" stroke-width="1.3"/>
+  <path d="M 390,55 Q 492,235 620,55" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <circle cx="493" cy="152" r="3.5" fill="#dc2626"/>
+  <text x="445" y="172" font-size="11" fill="#dc2626">|w|_max = 5,045E-07</text>
+</svg>
 
 Figura 4: Diagrama de giros y de deflexiones (unidades de la tabla).
 
@@ -261,31 +255,29 @@ $$\theta_{max}=\int_0^{L/2}\frac{M}{EI}\,dx,\qquad \delta_{max}=\int_0^{L/2}x\,\
 
 **Datos.** Voladizo de sección circular, con diámetro $3d$ en $x=0$ y $d$ en $x=L$, que varía de forma lineal. Carga concentrada $P$ en el extremo libre. El módulo $E$ es constante.
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-% Placa de empotramiento 3D
-\fill[gray!28] (-0.3,-2.1)--(0.3,-1.7)--(0.3,2.3)--(-0.3,1.9)--cycle;
-\draw[thick] (-0.3,-2.1)--(0.3,-1.7)--(0.3,2.3)--(-0.3,1.9)--cycle;
-\foreach \y in {-1.8,-1.3,-0.8,-0.3,0.2,0.7,1.2,1.7}{\draw (-0.3,\y)--(-0.55,\y-0.25);}
-% Cuerpo del cono truncado 3D
-\fill[gray!14] (0,1.5)--(6,0.5) arc (90:-90:0.22 and 0.5)--(0,-1.5) arc (-90:90:0.45 and 1.5)--cycle;
-\draw[thick] (0,1.5)--(6,0.5);
-\draw[thick] (0,-1.5)--(6,-0.5);
-% Elipse base izquierda (3d)
-\draw[thick,fill=gray!22] (0,0) ellipse (0.45 and 1.5);
-% Elipse extremo derecho (d)
-\draw[thick,fill=gray!32] (6,0) ellipse (0.22 and 0.5);
-% Eje centroidal
-\draw[dash dot,gray!80] (-0.6,0)--(6.6,0);
-% Carga puntual P
-\draw[->,very thick,red] (6,1.9)--(6,0.55) node[at start,above]{$P$};
-% Cotas
-\draw[<->] (-0.85,1.5)--(-0.85,-1.5) node[midway,left]{$3d$};
-\draw[<->] (6.5,0.5)--(6.5,-0.5) node[midway,right]{$d$};
-\draw[<->] (0,-2.4)--(6,-2.4) node[midway,below]{$L$};
-\node at (3,2.5) {Viga troncocónica: diámetro $3d$ en el empotramiento y $d$ en el extremo libre};
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 640 265" style="max-width:640px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <defs>
+    <marker id="arrR35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrK35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+  </defs>
+  <polygon points="85,35 115,50 115,215 85,200" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 100,65 L 510,108 A 14 22 0 0 1 510,152 L 100,195 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.6"/>
+  <ellipse cx="100" cy="130" rx="22" ry="65" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
+  <ellipse cx="510" cy="130" rx="14" ry="22" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
+  <line x1="70" y1="130" x2="545" y2="130" stroke="#6b7280" stroke-dasharray="6,3,2,3"/>
+  <line x1="510" y1="45" x2="510" y2="105" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR35)"/>
+  <text x="505" y="38" font-size="14" font-weight="bold" fill="#dc2626">P</text>
+  <line x1="52" y1="65" x2="52" y2="195" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK35)" marker-end="url(#arrK35)"/>
+  <text x="26" y="135" font-size="13" fill="#111827">3d</text>
+  <line x1="542" y1="108" x2="542" y2="152" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK35)" marker-end="url(#arrK35)"/>
+  <text x="550" y="135" font-size="13" fill="#111827">d</text>
+  <line x1="100" y1="228" x2="510" y2="228" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK35)" marker-end="url(#arrK35)"/>
+  <text x="300" y="246" font-size="13" fill="#111827">L</text>
+</svg>
 
 Figura 5: Enunciado del Problema 35: voladizo troncocónico de longitud $L$, con diámetro $3d$ en el empotramiento y $d$ en el extremo libre, y carga $P$ en el extremo libre.
 
@@ -297,40 +289,32 @@ El momento es máximo en el empotramiento, $x=0$:
 
 $$M_{max}=P\,L. \tag{36}$$
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-\node[anchor=west] at (-1,2.4) {\textbf{(a) Viga 3D y corte en la sección $x$}};
-\fill[gray!12] (0,1.5)--(6,0.5) arc (90:-90:0.22 and 0.5)--(0,-1.5) arc (-90:90:0.45 and 1.5)--cycle;
-\draw[thick] (0,1.5)--(6,0.5); \draw[thick] (0,-1.5)--(6,-0.5);
-\draw[thick,fill=gray!22] (0,0) ellipse (0.45 and 1.5);
-\draw[thick,fill=gray!30] (6,0) ellipse (0.22 and 0.5);
-\draw[red,thick,dashed] (3.5,0) ellipse (0.31 and 0.92);
-\node[red,below] at (3.5,-1.1) {sección $x$-$x$};
-\draw[<->] (0,-2.0)--(3.5,-2.0) node[midway,below]{$x$};
-\draw[<->] (3.5,-2.0)--(6,-2.0) node[midway,below]{$L-x$};
-\draw[->,very thick,red] (6,1.8)--(6,0.55) node[at start,above]{$P$};
-\node at (-0.85,0) {$3d$}; \node at (6.55,0) {$d$};
-\begin{scope}[yshift=-5.5cm]
-\node[anchor=west] at (-1,2.2) {\textbf{(b) Tramo libre en equilibrio}};
-\fill[gray!12] (3.5,0.92)--(6,0.5) arc (90:-90:0.22 and 0.5)--(3.5,-0.92) arc (-90:90:0.31 and 0.92)--cycle;
-\draw[thick] (3.5,0.92)--(6,0.5); \draw[thick] (3.5,-0.92)--(6,-0.5);
-\draw[thick,fill=gray!25] (3.5,0) ellipse (0.31 and 0.92);
-\draw[thick,fill=gray!32] (6,0) ellipse (0.22 and 0.5);
-\draw[->,thick] (3.5,0)--(3.5,-1.5) node[below]{$V_x$};
-\draw[->,thick] (3.0,0.6) arc (130:-130:0.7) node[left]{$M_x$};
-\draw[->,very thick,red] (6,1.8)--(6,0.55) node[at start,above]{$P$};
-\draw[<->] (3.5,-2.0)--(6,-2.0) node[midway,below]{$L-x$};
-\node at (4.7,1.8) {$V_x=P,\ M_x=P(L-x)$};
-\end{scope}
-\begin{scope}[xshift=9.2cm,yshift=-2.8cm]
-\node at (0,2.0) {\textbf{(c) Sección $x$-$x$}};
-\draw[thick,fill=gray!18] (0,0) circle(1);
-\draw[dash dot] (-1.2,0)--(1.2,0); \draw[dash dot] (0,-1.2)--(0,1.2);
-\draw[<->] (-1,-1.35)--(1,-1.35) node[midway,below]{$d_x$};
-\node at (0,-2.2) {$d_x=d\,(3-2x/L)$};
-\end{scope}
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 680 340" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <text x="20" y="22" font-size="13" font-weight="bold" fill="#111827">(a) Corte en sección x</text>
+  <path d="M 45,50 L 365,84 A 10 16 0 0 1 365,116 L 45,150 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
+  <ellipse cx="45" cy="100" rx="16" ry="50" fill="#e5e7eb" stroke="#111827" stroke-width="1.5"/>
+  <ellipse cx="365" cy="100" rx="10" ry="16" fill="#d1d5db" stroke="#111827" stroke-width="1.5"/>
+  <ellipse cx="235" cy="100" rx="12" ry="30" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="365" y1="35" x2="365" y2="82" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR35)"/>
+  <text x="360" y="28" font-size="13" font-weight="bold" fill="#dc2626">P</text>
+  <text x="135" y="166" font-size="12" fill="#111827">x</text>
+  <text x="290" y="166" font-size="12" fill="#111827">L − x</text>
+  <text x="20" y="198" font-size="13" font-weight="bold" fill="#111827">(b) Tramo libre en equilibrio</text>
+  <path d="M 235,230 L 365,244 A 10 16 0 0 1 365,276 L 235,290 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
+  <ellipse cx="235" cy="260" rx="12" ry="30" fill="#e5e7eb" stroke="#111827" stroke-width="1.5"/>
+  <ellipse cx="365" cy="260" rx="10" ry="16" fill="#d1d5db" stroke="#111827" stroke-width="1.5"/>
+  <line x1="235" y1="260" x2="235" y2="318" stroke="#111827" stroke-width="1.8" marker-end="url(#arrK35)"/>
+  <text x="212" y="325" font-size="12" fill="#111827">Vₓ</text>
+  <path d="M 210,235 A 25 25 0 0 0 210,285" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrK35)"/>
+  <text x="180" y="264" font-size="12" fill="#111827">Mₓ</text>
+  <line x1="365" y1="202" x2="365" y2="242" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR35)"/>
+  <text x="360" y="196" font-size="13" font-weight="bold" fill="#dc2626">P</text>
+  <text x="485" y="65" font-size="13" font-weight="bold" fill="#111827">(c) Sección x–x</text>
+  <circle cx="535" cy="165" r="55" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
+  <line x1="470" y1="165" x2="600" y2="165" stroke="#6b7280" stroke-dasharray="5,3"/>
+  <line x1="535" y1="100" x2="535" y2="230" stroke="#6b7280" stroke-dasharray="5,3"/>
+  <text x="472" y="252" font-size="12" fill="#111827">dₓ = d (3 − 2x/L)</text>
+</svg>
 
 Figura 6: Problema 35: (a) viga, coordenadas y corte en la sección $x$; (b) tramo libre en equilibrio con $V_x$ y $M_x$; (c) sección transversal $x$–$x$.
 
@@ -368,17 +352,21 @@ $$\sigma'=\frac{\sigma_x}{\dfrac{32PL}{\pi d^3}}=\frac{1-\alpha}{(3-2\alpha)^3},
 |---|---|---|---|---|---|---|
 | $\sigma'$ | 0,0370 | 0,0480 | 0,0625 | 0,0741 | 0,0579 | 0 |
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth,x=6cm,y=40cm]
-\draw[->] (0,0)--(1.05,0) node[right]{$\alpha=x/L$};
-\draw[->] (0,0)--(0,0.09) node[above]{$\sigma'=\sigma/(32PL/\pi d^3)$};
-\foreach \x in {0,0.2,0.4,0.6,0.8,1.0}{\draw (\x,0.0015)--(\x,-0.0015) node[below,font=\scriptsize,yshift=-2pt]{\x};}
-\foreach \y in {0,0.02,0.04,0.06,0.08}{\draw (0.006,\y)--(-0.006,\y) node[left,font=\scriptsize]{\y};}
-\draw[thick,blue] plot[smooth] coordinates {(0,0.0370)(0.125,0.0421)(0.25,0.0480)(0.375,0.0549)(0.5,0.0625)(0.625,0.0700)(0.75,0.0741)(0.875,0.0640)(0.9,0.0579)(1,0)};
-\fill[red] (0.75,0.0741) circle(1.8pt); \node[red,font=\small,above] at (0.75,0.0745) {m\'aximo: $\alpha=\frac34$, $\sigma'=\frac{2}{27}$};
-\fill (0,0.037) circle(1.8pt); \node[font=\small,right] at (0.02,0.031) {empotramiento: $\sigma'=\frac1{27}$};
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 600 240" style="max-width:600px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <line x1="70" y1="195" x2="540" y2="195" stroke="#111827" stroke-width="1.4"/>
+  <line x1="70" y1="195" x2="70" y2="25" stroke="#111827" stroke-width="1.4"/>
+  <text x="546" y="199" font-size="12" fill="#111827">α = x/L</text>
+  <text x="20" y="20" font-size="12" fill="#111827">σ' = σ / (32PL/πd³)</text>
+  <path d="M 70,125 C 210,105 340,65 407,55 C 445,50 480,105 510,195" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+  <circle cx="407" cy="55" r="4.5" fill="#dc2626"/>
+  <text x="335" y="42" font-size="12" font-weight="bold" fill="#dc2626">máximo: α = 3/4, σ' = 2/27</text>
+  <circle cx="70" cy="125" r="4" fill="#111827"/>
+  <text x="80" y="138" font-size="12" fill="#111827">empotramiento: σ' = 1/27</text>
+  <text x="65" y="212" font-size="11" fill="#374151">0</text>
+  <text x="285" y="212" font-size="11" fill="#374151">0,50</text>
+  <text x="400" y="212" font-size="11" fill="#374151">0,75</text>
+  <text x="505" y="212" font-size="11" fill="#374151">1,00</text>
+</svg>
 
 Figura 7: Problema 35: perfil de esfuerzos $\sigma'(\alpha)$. El esfuerzo crece desde el empotramiento, alcanza su máximo en $\alpha=3/4$ y cae a cero en el extremo libre.
 
@@ -444,36 +432,25 @@ $$\frac{\sigma_{max}}{\sigma_{ref}}=\frac{64/27}{32/27}=2,\qquad\frac{\delta_{ma
 
 **Datos y supuesto.** Voladizo de longitud $L$ y sección rectangular de ancho $b$ constante y altura que disminuye linealmente de $3h$ a $h$. Carga uniforme $q$ sobre toda la longitud y carga concentrada $P=3qL$ en el extremo libre.
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-% Empotramiento 3D
-\fill[gray!28] (-0.3,-2.1)--(0.4,-1.6)--(0.4,2.4)--(-0.3,1.9)--cycle;
-\draw[thick] (-0.3,-2.1)--(0.4,-1.6)--(0.4,2.4)--(-0.3,1.9)--cycle;
-\foreach \y in {-1.8,-1.3,-0.8,-0.3,0.2,0.7,1.2,1.7}{\draw (-0.3,\y)--(-0.55,\y-0.25);}
-% Cara superior inclinada 3D
-\fill[gray!20] (0,1.5)--(6,0.5)--(6.7,1.0)--(0.7,2.0)--cycle;
-\draw[thick] (0,1.5)--(6,0.5)--(6.7,1.0)--(0.7,2.0)--cycle;
-% Cara lateral derecha 3D
-\fill[gray!34] (6,0.5)--(6.7,1.0)--(6.7,0.0)--(6,-0.5)--cycle;
-\draw[thick] (6,0.5)--(6.7,1.0)--(6.7,0.0)--(6,-0.5)--cycle;
-% Cara frontal
-\fill[gray!10] (0,1.5)--(6,0.5)--(6,-0.5)--(0,-1.5)--cycle;
-\draw[thick] (0,1.5)--(6,0.5)--(6,-0.5)--(0,-1.5)--cycle;
-% Carga uniforme q sobre el plano superior
-\draw[thick,blue] (0.35,2.7)--(6.35,2.7);
-\foreach \x in {0.5,1.3,2.1,2.9,3.7,4.5,5.3,6.1}{
-  \draw[->,blue] (\x,2.7)--(\x,{1.75-(\x-0.35)/6});
-}
-\node[blue] at (2.8,3.0) {$q$};
-% Carga concentrada P en extremo libre
-\draw[->,very thick,red] (6.35,3.3)--(6.35,0.8) node[at start,above]{$P=3qL$};
-% Cotas
-\draw[<->] (-0.85,1.5)--(-0.85,-1.5) node[midway,left]{$3h$};
-\draw[<->] (7.0,1.0)--(7.0,0.0) node[midway,right]{$h$};
-\draw[<->] (0,-2.3)--(6,-2.3) node[midway,below]{$L$};
-\node at (3,-2.9) {Sección rectangular de ancho $b$ constante; altura $3h$ en el empotramiento y $h$ en el extremo libre};
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 640 285" style="max-width:640px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <polygon points="80,55 118,75 118,245 80,225" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="100,80 510,122 548,100 138,58" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="510,122 548,100 548,144 510,166" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="100,80 510,122 510,166 100,208" fill="#f3f4f6" stroke="#111827" stroke-width="1.6"/>
+  <line x1="119" y1="35" x2="529" y2="35" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="130" y1="35" x2="130" y2="68" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
+  <line x1="195" y1="35" x2="195" y2="75" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
+  <line x1="260" y1="35" x2="260" y2="82" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
+  <line x1="325" y1="35" x2="325" y2="89" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
+  <line x1="390" y1="35" x2="390" y2="96" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
+  <line x1="455" y1="35" x2="455" y2="103" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
+  <text x="290" y="25" font-size="13" font-weight="bold" fill="#1d4ed8">q</text>
+  <line x1="529" y1="22" x2="529" y2="108" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR35)"/>
+  <text x="536" y="34" font-size="13" font-weight="bold" fill="#dc2626">P = 3qL</text>
+  <text x="48" y="148" font-size="13" fill="#111827">3h</text>
+  <text x="560" y="130" font-size="13" fill="#111827">h</text>
+  <text x="300" y="255" font-size="13" fill="#111827">L</text>
+</svg>
 
 Figura 8: Enunciado del Problema 36: voladizo de sección rectangular, con altura $3h$ en el empotramiento y $h$ en el extremo libre, carga uniforme $q$ en toda la longitud $L$ y carga concentrada $P=3qL$ en el extremo libre.
 
@@ -485,47 +462,33 @@ $$M_x=3qL(L-x)+\frac12q\,(L-x)^2=qL^2\left[3\left(1-\frac{x}{L}\right)+\frac12\l
 
 En el empotramiento ($x=0$): $M_{max}=3{,}5\,qL^2$. En el extremo libre ($x=L$): $M=0$.
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-\node[anchor=west] at (-1,3.3) {\textbf{(a) Viga 3D, cargas y corte en $x$}};
-\fill[gray!18] (0,1.5)--(6,0.5)--(6.6,0.9)--(0.6,1.9)--cycle;
-\draw[thick] (0,1.5)--(6,0.5)--(6.6,0.9)--(0.6,1.9)--cycle;
-\fill[gray!32] (6,0.5)--(6.6,0.9)--(6.6,-0.1)--(6,-0.5)--cycle;
-\draw[thick] (6,0.5)--(6.6,0.9)--(6.6,-0.1)--(6,-0.5)--cycle;
-\fill[gray!10] (0,1.5)--(6,0.5)--(6,-0.5)--(0,-1.5)--cycle;
-\draw[thick] (0,1.5)--(6,0.5)--(6,-0.5)--(0,-1.5)--cycle;
-\draw[thick,blue] (0.3,2.5)--(6.3,2.5);
-\foreach \x in {0.6,1.5,2.4,3.3,4.2,5.1,6.0}{\draw[->,blue] (\x,2.5)--(\x,{1.7-(\x-0.3)/6});}
-\node[blue] at (1.2,2.85) {$q$};
-\draw[->,very thick,red] (6.3,3.1)--(6.3,0.75) node[at start,above]{$P=3qL$};
-\draw[red,thick,dashed] (3.5,0.92)--(4.1,1.32)--(4.1,-0.52)--(3.5,-0.92)--cycle;
-\draw[<->] (0,-2.0)--(3.5,-2.0) node[midway,below]{$x$};
-\draw[<->] (3.5,-2.0)--(6,-2.0) node[midway,below]{$L-x$};
-\begin{scope}[yshift=-6.2cm]
-\node[anchor=west] at (-1,2.6) {\textbf{(b) Tramo libre en equilibrio}};
-\fill[gray!18] (3.5,0.92)--(6,0.5)--(6.6,0.9)--(4.1,1.32)--cycle;
-\draw[thick] (3.5,0.92)--(6,0.5)--(6.6,0.9)--(4.1,1.32)--cycle;
-\fill[gray!32] (6,0.5)--(6.6,0.9)--(6.6,-0.1)--(6,-0.5)--cycle;
-\draw[thick] (6,0.5)--(6.6,0.9)--(6.6,-0.1)--(6,-0.5)--cycle;
-\fill[gray!10] (3.5,0.92)--(6,0.5)--(6,-0.5)--(3.5,-0.92)--cycle;
-\draw[thick] (3.5,0.92)--(6,0.5)--(6,-0.5)--(3.5,-0.92)--cycle;
-\draw[thick,blue] (3.8,1.8)--(6.3,1.8);
-\foreach \x in {4.0,4.7,5.4,6.1}{\draw[->,blue] (\x,1.8)--(\x,1.1);}
-\node[blue] at (4.9,2.1) {$q$};
-\draw[->,very thick,red] (6.3,2.5)--(6.3,0.75) node[at start,above]{$3qL$};
-\draw[->,thick] (3.5,0)--(3.5,-1.5) node[below]{$V_x$};
-\draw[->,thick] (3.0,0.6) arc (130:-130:0.7) node[left]{$M_x$};
-\draw[<->] (3.5,-2.0)--(6,-2.0) node[midway,below]{$L-x$};
-\end{scope}
-\begin{scope}[xshift=9.5cm,yshift=-3.2cm]
-\node at (0,2.2) {\textbf{(c) Sección $x$-$x$}};
-\draw[thick,fill=gray!18] (-0.6,-1)rectangle(0.6,1);
-\draw[<->] (-0.9,-1)--(-0.9,1) node[midway,left]{$h_x$};
-\draw[<->] (-0.6,-1.35)--(0.6,-1.35) node[midway,below]{$b$};
-\node at (0,-2.2) {$h_x=h\,(3-2x/L)$};
-\end{scope}
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 680 340" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <text x="20" y="22" font-size="13" font-weight="bold" fill="#111827">(a) Viga 3D y corte en x</text>
+  <polygon points="45,60 365,92 395,75 75,43" fill="#e5e7eb" stroke="#111827" stroke-width="1.4"/>
+  <polygon points="45,60 365,92 365,124 45,156" fill="#f3f4f6" stroke="#111827" stroke-width="1.4"/>
+  <polygon points="365,92 395,75 395,107 365,124" fill="#d1d5db" stroke="#111827" stroke-width="1.4"/>
+  <line x1="60" y1="28" x2="380" y2="28" stroke="#1d4ed8" stroke-width="1.6"/>
+  <line x1="380" y1="18" x2="380" y2="82" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR35)"/>
+  <text x="386" y="28" font-size="12" font-weight="bold" fill="#dc2626">3qL</text>
+  <polygon points="235,79 265,62 265,119 235,136" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="135" y="172" font-size="12" fill="#111827">x</text>
+  <text x="290" y="172" font-size="12" fill="#111827">L − x</text>
+  <text x="20" y="202" font-size="13" font-weight="bold" fill="#111827">(b) Tramo libre en equilibrio</text>
+  <polygon points="235,235 365,248 395,231 265,218" fill="#e5e7eb" stroke="#111827" stroke-width="1.4"/>
+  <polygon points="235,235 365,248 365,280 235,293" fill="#f3f4f6" stroke="#111827" stroke-width="1.4"/>
+  <polygon points="365,248 395,231 395,263 365,280" fill="#d1d5db" stroke="#111827" stroke-width="1.4"/>
+  <line x1="235" y1="264" x2="235" y2="320" stroke="#111827" stroke-width="1.8" marker-end="url(#arrK35)"/>
+  <text x="212" y="325" font-size="12" fill="#111827">Vₓ</text>
+  <path d="M 210,240 A 24 24 0 0 0 210,288" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrK35)"/>
+  <text x="180" y="268" font-size="12" fill="#111827">Mₓ</text>
+  <line x1="380" y1="196" x2="380" y2="238" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR35)"/>
+  <text x="386" y="206" font-size="12" font-weight="bold" fill="#dc2626">3qL</text>
+  <text x="485" y="65" font-size="13" font-weight="bold" fill="#111827">(c) Sección x–x</text>
+  <rect x="495" y="95" width="75" height="125" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
+  <text x="470" y="162" font-size="12" fill="#111827">hₓ</text>
+  <text x="528" y="238" font-size="12" fill="#111827">b</text>
+  <text x="472" y="260" font-size="12" fill="#111827">hₓ = h (3 − 2x/L)</text>
+</svg>
 
 Figura 9: Problema 36: (a) viga, cargas y corte en la sección $x$; (b) tramo libre en equilibrio con $V_x$ y $M_x$; (c) sección rectangular $x$–$x$.
 
@@ -575,17 +538,20 @@ Comparando con la viga prismática de altura $3h$ constante ($\sigma_{ref}=\frac
 
 $$\frac{\sigma_{max}}{\sigma_{ref}}=\frac{27/11}{7/3}=\frac{81}{77}\approx1{,}05. \tag{72}$$
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth,x=6cm,y=8cm]
-\draw[->] (0,0)--(1.05,0) node[right]{$\alpha=x/L$};
-\draw[->] (0,0)--(0,0.52) node[above]{$\sigma'=\sigma/(6qL^2/bh^2)$};
-\foreach \x in {0,0.2,0.4,0.6,0.8,1.0}{\draw (\x,0.006)--(\x,-0.006) node[below,font=\scriptsize,yshift=-2pt]{\x};}
-\foreach \y in {0,0.1,0.2,0.3,0.4,0.5}{\draw (0.006,\y)--(-0.006,\y) node[left,font=\scriptsize]{\y};}
-\draw[thick,blue] plot[smooth] coordinates {(0,0.3889)(0.1,0.3960)(0.2,0.4024)(0.3,0.4071)(0.4,0.4091)(0.5,0.4063)(0.6,0.3951)(0.7,0.3691)(0.8,0.3163)(0.9,0.2118)(1,0)};
-\fill[red] (0.4,0.4091) circle(1.8pt); \node[red,font=\small,above] at (0.4,0.415) {m\'aximo: $\alpha=\frac25$, $\sigma'=\frac9{22}$};
-\fill (0,0.3889) circle(1.8pt); \node[font=\small,below right] at (0.02,0.36) {empotramiento: $\sigma'=\frac7{18}$};
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 600 240" style="max-width:600px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <line x1="70" y1="195" x2="540" y2="195" stroke="#111827" stroke-width="1.4"/>
+  <line x1="70" y1="195" x2="70" y2="25" stroke="#111827" stroke-width="1.4"/>
+  <text x="546" y="199" font-size="12" fill="#111827">α = x/L</text>
+  <text x="20" y="20" font-size="12" fill="#111827">σ' = σ / (6qL²/bh²)</text>
+  <path d="M 70,68 C 145,62 215,58 246,58 C 365,58 455,110 510,195" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+  <circle cx="246" cy="58" r="4.5" fill="#dc2626"/>
+  <text x="195" y="44" font-size="12" font-weight="bold" fill="#dc2626">máximo: α = 2/5, σ' = 9/22</text>
+  <circle cx="70" cy="68" r="4" fill="#111827"/>
+  <text x="80" y="84" font-size="12" fill="#111827">empotramiento: σ' = 7/18</text>
+  <text x="65" y="212" font-size="11" fill="#374151">0</text>
+  <text x="238" y="212" font-size="11" fill="#374151">0,40</text>
+  <text x="505" y="212" font-size="11" fill="#374151">1,00</text>
+</svg>
 
 Figura 10: Problema 36: perfil de esfuerzos $\sigma'(\alpha)$.
 
@@ -627,29 +593,22 @@ $$\frac{\theta}{\theta_{ref}}=\frac{27}{20}\left(\frac34\ln3+\frac43\right)\appr
 
 **Datos.** Voladizo de sección circular, con diámetro $3d$ en $x=0$ y $d$ en $x=L$, que varía de forma lineal. Carga distribuida triangular $q(x)=q\,(x/L)$ hacia abajo. El módulo $E$ es constante.
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-% Placa de empotramiento 3D
-\fill[gray!28] (-0.3,-2.1)--(0.3,-1.7)--(0.3,2.3)--(-0.3,1.9)--cycle;
-\draw[thick] (-0.3,-2.1)--(0.3,-1.7)--(0.3,2.3)--(-0.3,1.9)--cycle;
-\foreach \y in {-1.8,-1.3,-0.8,-0.3,0.2,0.7,1.2,1.7}{\draw (-0.3,\y)--(-0.55,\y-0.25);}
-% Cuerpo del cono truncado 3D
-\fill[gray!14] (0,1.5)--(6,0.5) arc (90:-90:0.22 and 0.5)--(0,-1.5) arc (-90:90:0.45 and 1.5)--cycle;
-\draw[thick] (0,1.5)--(6,0.5); \draw[thick] (0,-1.5)--(6,-0.5);
-\draw[thick,fill=gray!22] (0,0) ellipse (0.45 and 1.5);
-\draw[thick,fill=gray!32] (6,0) ellipse (0.22 and 0.5);
-% Carga triangular superior
-\fill[blue!12] (0,1.6)--(6,0.6)--(6,2.8)--cycle;
-\draw[thick,blue] (0,1.6)--(6,2.8)--(6,0.6);
-\foreach \x in {1,2,3,4,5,6}{\draw[->,thick,blue] (\x,{1.6+1.2*\x/6})--(\x,{1.58-\x/6});}
-\node[blue] at (6.45,2.7) {$q$};
-% Cotas
-\draw[<->] (-0.85,1.5)--(-0.85,-1.5) node[midway,left]{$3d$};
-\draw[<->] (6.8,0.5)--(6.8,-0.5) node[midway,right]{$d$};
-\draw[<->] (0,-2.4)--(6,-2.4) node[midway,below]{$L$};
-\node at (3,-3.0) {Viga troncocónica: diámetro $3d$ en el empotramiento y $d$ en el extremo libre};
-\end{tikzpicture}
-</script>
+<svg viewBox="0 0 640 285" style="max-width:640px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <polygon points="85,65 115,80 115,245 85,230" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 100,95 L 510,138 A 14 22 0 0 1 510,182 L 100,225 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.6"/>
+  <ellipse cx="100" cy="160" rx="22" ry="65" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
+  <ellipse cx="510" cy="160" rx="14" ry="22" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="100,90 510,133 510,32" fill="#dbeafe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="1.6"/>
+  <line x1="182" y1="78" x2="182" y2="97" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="264" y1="67" x2="264" y2="106" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="346" y1="55" x2="346" y2="115" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="428" y1="44" x2="428" y2="124" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="510" y1="32" x2="510" y2="131" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <text x="520" y="38" font-size="14" font-weight="bold" fill="#1d4ed8">q</text>
+  <text x="48" y="165" font-size="13" fill="#111827">3d</text>
+  <text x="535" y="165" font-size="13" fill="#111827">d</text>
+  <text x="300" y="262" font-size="13" fill="#111827">L</text>
+</svg>
 
 Figura 11: Enunciado del Problema 37: voladizo troncocónico de longitud $L$, con diámetro $3d$ en el empotramiento y $d$ en el extremo libre, y carga triangular creciente de 0 a $q$ hacia el extremo libre.
 
@@ -661,388 +620,6 @@ $$M_x=\frac{q\,x\,(L-x)^2}{2L}+\frac{q\,(L-x)^3}{3L}=\frac{qL^2}6\left(1-\frac x
 
 El momento es máximo en el empotramiento, $x=0$: $M_{max}=qL^2/3$.
 
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-\node[anchor=west] at (-1,3.5) {\textbf{(a) Viga 3D, carga triangular y corte en $x$}};
-\fill[gray!12] (0,1.5)--(6,0.5) arc (90:-90:0.22 and 0.5)--(0,-1.5) arc (-90:90:0.45 and 1.5)--cycle;
-\draw[thick] (0,1.5)--(6,0.5); \draw[thick] (0,-1.5)--(6,-0.5);
-\draw[thick,fill=gray!22] (0,0) ellipse (0.45 and 1.5);
-\draw[thick,fill=gray!30] (6,0) ellipse (0.22 and 0.5);
-\draw[thick,blue] (0,1.6)--(6,2.8);
-\foreach \x in {1,2,3,4,5,6}{\draw[->,blue] (\x,{1.6+1.2*\x/6})--(\x,{1.58-\x/6});}
-\node[blue] at (6.4,2.7) {$q$};
-\draw[red,thick,dashed] (3.5,0) ellipse (0.31 and 0.92);
-\draw[<->] (0,-2.0)--(3.5,-2.0) node[midway,below]{$x$};
-\draw[<->] (3.5,-2.0)--(6,-2.0) node[midway,below]{$L-x$};
-\begin{scope}[yshift=-6.2cm]
-\node[anchor=west] at (-1,2.6) {\textbf{(b) Tramo libre en equilibrio}};
-\fill[gray!12] (3.5,0.92)--(6,0.5) arc (90:-90:0.22 and 0.5)--(3.5,-0.92) arc (-90:90:0.31 and 0.92)--cycle;
-\draw[thick] (3.5,0.92)--(6,0.5); \draw[thick] (3.5,-0.92)--(6,-0.5);
-\draw[thick,fill=gray!25] (3.5,0) ellipse (0.31 and 0.92);
-\draw[thick,fill=gray!32] (6,0) ellipse (0.22 and 0.5);
-\fill[blue!12] (3.5,1.05)--(6,0.65)--(6,2.1)--(3.5,1.6)--cycle;
-\draw[thick,blue] (3.5,1.6)--(6,2.1);
-\foreach \x in {3.8,4.4,5.0,5.6}{\draw[->,blue] (\x,{1.6+0.2*(\x-3.5)})--(\x,{1.05-0.16*(\x-3.5)});}
-\node[blue] at (6.35,2.0) {$q$};
-\draw[->,thick] (3.5,0)--(3.5,-1.5) node[below]{$V_x$};
-\draw[->,thick] (3.0,0.6) arc (130:-130:0.7) node[left]{$M_x$};
-\draw[<->] (3.5,-2.0)--(6,-2.0) node[midway,below]{$L-x$};
-\end{scope}
-\begin{scope}[xshift=9.5cm,yshift=-3.2cm]
-\node at (0,2.2) {\textbf{(c) Sección $x$-$x$}};
-\draw[thick,fill=gray!18] (0,0) circle(1);
-\draw[<->] (-1,-1.35)--(1,-1.35) node[midway,below]{$d_x$};
-\node at (0,-2.2) {$d_x=d\,(3-2x/L)$};
-\end{scope}
-\end{tikzpicture}
-</script>
-
-Figura 12: Problema 37: (a) viga, coordenadas y corte en la sección $x$; (b) tramo libre en equilibrio con $V_x$ y $M_x$; (c) sección transversal $x$–$x$.
-
-**Paso 2: variación de la sección.** El diámetro varía linealmente de $3d$ a $d$:
-
-$$d_x=3d-\frac{2d}{L}x=d\left(3-\frac{2x}{L}\right). \tag{86}$$
-
-$$A_x=\frac\pi4d^2\left(3-\frac{2x}L\right)^2,\qquad I_x=\frac\pi{64}d^4\left(3-\frac{2x}L\right)^4. \tag{87}$$
-
-**Paso 3: cálculo del esfuerzo.** Sustituyendo en (31) con $y=d_x/2$ y $\alpha=x/L$ (Tabla 6 y Fig. 13):
-
-$$\sigma_x=\frac{32\,qL^2}{\pi d^3}\cdot\frac{(1-x/L)^2(2+x/L)}{6\,(3-2x/L)^3}\ \Rightarrow\ \sigma'(\alpha)=\frac{\sigma_x}{32qL^2/(\pi d^3)}=\frac{(1-\alpha)^2(2+\alpha)}{6\,(3-2\alpha)^3},\quad0\le\alpha\le1. \tag{88}$$
-
-**Tabla 6:** Problema 37: perfil de esfuerzos $\sigma'(\alpha)$
-
-| $\alpha$ | 0 | 0,20 | 1/3 | 0,50 | 0,75 | 1,00 |
-|---|---|---|---|---|---|---|
-| $\sigma'$ | 0,01235 | 0,01335 | 0,01361 | 0,01302 | 0,00849 | 0 |
-
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth,x=6cm,y=250cm]
-\draw[->] (0,0)--(1.05,0) node[right]{$\alpha=x/L$};
-\draw[->] (0,0)--(0,0.0175) node[above]{$\sigma'=\sigma/(32qL^2/\pi d^3)$};
-\foreach \x in {0,0.2,0.4,0.6,0.8,1.0}{\draw (\x,0.0002)--(\x,-0.0002) node[below,font=\scriptsize,yshift=-2pt]{\x};}
-\foreach \y in {0,0.004,0.008,0.012,0.016}{\draw (0.006,\y)--(-0.006,\y) node[left,font=\scriptsize]{\y};}
-\draw[thick,blue] plot[smooth] coordinates {(0,0.01235)(0.1,0.01291)(0.2,0.01335)(0.3,0.01359)(0.3333,0.01361)(0.4,0.01352)(0.5,0.01302)(0.6,0.01189)(0.7,0.00989)(0.75,0.00849)(0.8,0.00680)(0.9,0.0028)(1,0)};
-\fill[red] (0.3333,0.01361) circle(1.8pt); \node[red,font=\small,above] at (0.45,0.0141) {m\'aximo: $\alpha=\frac13$, $\sigma'=\frac2{147}$};
-\fill (0,0.01235) circle(1.8pt); \node[font=\small,below right] at (0.02,0.0108) {empotramiento: $\sigma'=\frac1{81}$};
-\end{tikzpicture}
-</script>
-
-Figura 13: Problema 37: perfil de esfuerzos $\sigma'(\alpha)$.
-
-**Paso 4: sección del esfuerzo máximo.** Derivando (88) por la regla del cociente se obtiene un máximo en $\alpha=1/3$, donde $\sigma'(1/3)=2/147$:
-
-$$\frac{d\sigma'}{d\alpha}=\frac{-3(1-\alpha^2)\cdot6(3-2\alpha)^3-(1-\alpha)^2(2+\alpha)(-36)(3-2\alpha)^2}{36\,(3-2\alpha)^6}=\frac{(1-\alpha)(1-3\alpha)}{2\,(3-2\alpha)^4}=0\ \Rightarrow\ \alpha=\frac13\quad\left(x=\frac L3\right). \tag{89}$$
-
-$$\sigma_{max}=\frac{32\,qL^2}{\pi d^3}\cdot\frac2{147}=\frac{64\,qL^2}{147\,\pi d^3}\approx0{,}1386\,\frac{qL^2}{d^3}. \tag{90}$$
-
-**Paso 5: cálculo del giro.** Sustituyendo (85) y (87) en (32) con $u=x/L$ y $w=3-2u$:
-
-$$\theta=\frac{32\,qL^3}{3E\pi d^4}\int_0^1\frac{(1-u)^2(2+u)}{(3-2u)^4}\,du=\frac{32\,qL^3}{48\,E\pi d^4}\int_1^3\left(-\frac1w+\frac9{w^2}-\frac{15}{w^3}+\frac7{w^4}\right)dw=\left(\frac{256}{243}-\frac23\ln3\right)\frac{qL^3}{E\pi d^4}\approx0{,}1022\,\frac{qL^3}{Ed^4}\ \text{rad}. \tag{91}$$
-
-**Paso 6: cálculo de la deflexión.** Aplicando (33) con el brazo $L-x=L(1-u)$ y $w=3-2u$:
-
-$$\delta=\frac{32\,qL^4}{3E\pi d^4}\int_0^1\frac{(1-u)^3(2+u)}{(3-2u)^4}\,du=\frac{32\,qL^4}{96\,E\pi d^4}\int_1^3\left(-1+\frac{10}w-\frac{24}{w^2}+\frac{22}{w^3}-\frac7{w^4}\right)dw=\left(\frac{10}3\ln3-\frac{848}{243}\right)\frac{qL^4}{E\pi d^4}\approx0{,}05486\,\frac{qL^4}{Ed^4}. \tag{92}$$
-
-**Paso 7: comparación con la viga de sección constante ($D = 3d$).**
-
-$$\sigma_{ref}=\frac{32\,qL^2}{81\,\pi d^3},\qquad\delta_{ref}=\frac{11\,qL^4}{120\,EI_{ref}}=\frac{88}{1215}\frac{qL^4}{E\pi d^4},\qquad\theta_{ref}=\frac{qL^3}{8\,EI_{ref}}=\frac8{81}\frac{qL^3}{E\pi d^4}. \tag{93}$$
-
-$$\frac{\sigma_{max}}{\sigma_{ref}}=\frac{54}{49}\approx1{,}10,\qquad\frac{\delta_{max}}{\delta_{ref}}=\frac{2025}{44}\ln3-\frac{530}{11}\approx2{,}38,\qquad\frac\theta{\theta_{ref}}=\frac{32}3-\frac{27}4\ln3\approx3{,}25. \tag{94}$$
-
-## 6. Problema 38: viga simplemente apoyada de altura variable con carga uniforme
-
-**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{max}$, $|f|_{max}$ y $|\theta|_{max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro máximo.
-
-**Datos.** Viga simplemente apoyada de luz $L$ y sección rectangular de ancho $b$ constante, cuya altura crece linealmente de $h$ en los apoyos a $2h$ en el centro del claro ($x=L/2$). Carga uniforme $q$ en toda la longitud. Por simetría, se analiza el tramo izquierdo $0\le x\le L/2$.
-
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-% Cara superior en dos tramos 3D
-\fill[gray!20] (0,0.5)--(3,1.0)--(3.6,1.4)--(0.6,0.9)--cycle;
-\draw[thick] (0,0.5)--(3,1.0)--(3.6,1.4)--(0.6,0.9)--cycle;
-\fill[gray!26] (3,1.0)--(6,0.5)--(6.6,0.9)--(3.6,1.4)--cycle;
-\draw[thick] (3,1.0)--(6,0.5)--(6.6,0.9)--(3.6,1.4)--cycle;
-% Cara lateral derecha 3D
-\fill[gray!34] (6,0.5)--(6.6,0.9)--(6.6,-0.1)--(6,-0.5)--cycle;
-\draw[thick] (6,0.5)--(6.6,0.9)--(6.6,-0.1)--(6,-0.5)--cycle;
-% Cara frontal
-\fill[gray!10] (0,0.5)--(3,1.0)--(6,0.5)--(6,-0.5)--(3,-1.0)--(0,-0.5)--cycle;
-\draw[thick] (0,0.5)--(3,1.0)--(6,0.5)--(6,-0.5)--(3,-1.0)--(0,-0.5)--cycle;
-\draw[dash dot,gray!80] (-0.3,0)--(6.3,0);
-% Carga uniforme q
-\draw[thick,blue] (0.3,2.2)--(6.3,2.2);
-\foreach \x in {0.5,1.2,1.9,2.6,3.3,4.0,4.7,5.4,6.1}{\draw[->,blue] (\x,2.2)--(\x,1.35);}
-\node[blue] at (3.3,2.55) {$q$};
-% Apoyos
-\draw[thick,fill=gray!30] (0,-0.5)--(-0.3,-1.05)--(0.3,-1.05)--cycle;
-\draw[thick,fill=gray!30] (6,-0.5)--(5.7,-1.05)--(6.3,-1.05)--cycle;
-\draw[thick] (5.6,-1.15)--(6.4,-1.15);
-% Cotas
-\draw[<->] (-0.65,0.5)--(-0.65,-0.5) node[midway,left]{$h$};
-\draw[<->] (3.3,1.0)--(3.3,-1.0) node[midway,right]{$2h$};
-\draw[<->] (0,-1.6)--(6,-1.6) node[midway,below]{$L$};
-\node at (3,-2.3) {Viga simétrica rectangular de ancho $b$ constante; altura $h$ en los apoyos y $2h$ en el centro};
-\end{tikzpicture}
-</script>
-
-Figura 14: Enunciado del Problema 38: viga simplemente apoyada de sección rectangular y ancho $b$ constante, con altura $h$ en los apoyos y $2h$ en el centro del claro, bajo carga uniforme $q$.
-
-**Paso 1: esquema y fuerzas internas.** Por simetría, las reacciones verticales en los apoyos valen $R_A=R_B=qL/2$ (Fig. 15a). Cortando en $x\in[0,L/2]$ y equilibrando el segmento izquierdo (Fig. 15b):
-
-$$V_x=\frac{qL}2-q\,x=\frac{qL}2\left(1-\frac{2x}L\right),\qquad M_x=\frac{qL}2x-\frac{q\,x^2}2=\frac{qL^2}2\,\frac xL\left(1-\frac xL\right). \tag{95}$$
-
-En el centro del claro ($x=L/2$), el momento flector es máximo con valor $M_{max}=qL^2/8$.
-
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-\node[anchor=west] at (-1,2.8) {\textbf{(a) Viga simétrica 3D y corte en $x$}};
-\fill[gray!18] (0,0.5)--(3,1.0)--(6,0.5)--(6.5,0.85)--(3.5,1.35)--(0.5,0.85)--cycle;
-\draw[thick] (0,0.5)--(3,1.0)--(6,0.5)--(6.5,0.85)--(3.5,1.35)--(0.5,0.85)--cycle;
-\fill[gray!10] (0,0.5)--(3,1.0)--(6,0.5)--(6,-0.5)--(3,-1.0)--(0,-0.5)--cycle;
-\draw[thick] (0,0.5)--(3,1.0)--(6,0.5)--(6,-0.5)--(3,-1.0)--(0,-0.5)--cycle;
-\draw[thick,blue] (0.25,2.0)--(6.25,2.0);
-\foreach \x in {0.5,1.3,2.1,2.9,3.7,4.5,5.3,6.1}{\draw[->,blue] (\x,2.0)--(\x,1.25);}
-\node[blue] at (0.8,2.3) {$q$};
-\draw[thick] (0,-0.5)--(-0.3,-1.05)--(0.3,-1.05)--cycle; \draw[thick] (6,-0.5)--(5.7,-1.05)--(6.3,-1.05)--cycle;
-\draw[->,red,thick] (0,-1.9)--(0,-1.1) node[at start,below]{$qL/2$};
-\draw[->,red,thick] (6,-1.9)--(6,-1.1) node[at start,below]{$qL/2$};
-\draw[red,thick,dashed] (1.8,0.8)--(2.3,1.15)--(2.3,-0.45)--(1.8,-0.8)--cycle;
-\draw[<->] (0,-2.8)--(1.8,-2.8) node[midway,below]{$x$};
-\draw[<->] (3,-2.5)--(6,-2.5) node[midway,below]{$L/2$};
-\begin{scope}[yshift=-6.8cm]
-\node[anchor=west] at (-1,2.3) {\textbf{(b) Tramo izquierdo en equilibrio}};
-\fill[gray!18] (0,0.5)--(1.8,0.8)--(2.3,1.15)--(0.5,0.85)--cycle;
-\draw[thick] (0,0.5)--(1.8,0.8)--(2.3,1.15)--(0.5,0.85)--cycle;
-\fill[gray!32] (1.8,0.8)--(2.3,1.15)--(2.3,-0.45)--(1.8,-0.8)--cycle;
-\draw[thick] (1.8,0.8)--(2.3,1.15)--(2.3,-0.45)--(1.8,-0.8)--cycle;
-\fill[gray!10] (0,0.5)--(1.8,0.8)--(1.8,-0.8)--(0,-0.5)--cycle;
-\draw[thick] (0,0.5)--(1.8,0.8)--(1.8,-0.8)--(0,-0.5)--cycle;
-\draw[thick,blue] (0.25,1.6)--(2.05,1.6);
-\foreach \x in {0.4,1.0,1.6}{\draw[->,blue] (\x,1.6)--(\x,0.95);}
-\node[blue] at (1.0,1.95) {$q$};
-\draw[->,red,thick] (0,-1.6)--(0,-0.55) node[at start,below]{$qL/2$};
-\draw[->,thick] (1.8,0)--(1.8,1.3) node[above]{$V_x$};
-\draw[->,thick] (2.4,0.6) arc (50:-230:0.7) node[right]{$M_x$};
-\draw[<->] (0,-2.1)--(1.8,-2.1) node[midway,below]{$x$};
-\end{scope}
-\begin{scope}[xshift=9.5cm,yshift=-3.6cm]
-\node at (0,2.2) {\textbf{(c) Sección $x$-$x$}};
-\draw[thick,fill=gray!18] (-0.6,-1)rectangle(0.6,1);
-\draw[<->] (-0.9,-1)--(-0.9,1) node[midway,left]{$h_x$};
-\draw[<->] (-0.6,-1.35)--(0.6,-1.35) node[midway,below]{$b$};
-\node at (0,-2.2) {$h_x=h\,(1+2x/L)$};
-\end{scope}
-\end{tikzpicture}
-</script>
-
-Figura 15: Problema 38: (a) viga simétrica y corte en el tramo izquierdo; (b) tramo izquierdo en equilibrio con $V_x$ y $M_x$; (c) sección rectangular $x$–$x$.
-
-**Paso 2: variación del peralte ($0\le x\le L/2$).** La altura aumenta linealmente de $h$ en $x=0$ a $2h$ en $x=L/2$:
-
-$$h_x=h+\frac{2h-h}{L/2}x=h\left(1+\frac{2x}L\right),\qquad I_x=\frac1{12}b\,h_x^3=\frac{bh^3}{12}\left(1+\frac{2x}L\right)^3. \tag{96}$$
-
-**Paso 3: cálculo del esfuerzo normal.** Con $c=h_x/2$ y $\alpha=x/L$ (Tabla 7 y Fig. 16):
-
-$$\sigma_x=\frac{6\,M_x}{b\,h_x^2}=\frac{6\,qL^2}{b\,h^2}\cdot\frac{(x/L)(1-x/L)}{2\,(1+2x/L)^2}\ \Rightarrow\ \sigma'(\alpha)=\frac{\sigma_x}{6qL^2/(bh^2)}=\frac{\alpha(1-\alpha)}{2\,(1+2\alpha)^2},\quad0\le\alpha\le\frac12. \tag{97}$$
-
-**Tabla 7:** Problema 38: perfil simétrico de esfuerzos $\sigma'(\alpha)$
-
-| $\alpha$ | 0 | 0,10 | 0,25 | 0,40 | 0,50 | 0,75 | 1,00 |
-|---|---|---|---|---|---|---|---|
-| $\sigma'$ | 0 | 0,03125 | 0,04167 | 0,03704 | 0,03125 | 0,04167 | 0 |
-
-**Paso 4: secciones del esfuerzo máximo.** Derivando (97) en $[0,1/2]$ se obtiene $\alpha=1/4$, y por simetría el máximo ocurre en $x=L/4$ y $x=3L/4$, donde $\sigma'=1/24$:
-
-$$\frac{d\sigma'}{d\alpha}=\frac{(1-2\alpha)\cdot2(1+2\alpha)^2-(\alpha-\alpha^2)\cdot8(1+2\alpha)}{4\,(1+2\alpha)^4}=\frac{1-4\alpha}{2\,(1+2\alpha)^3}=0\ \Rightarrow\ \alpha=\frac14. \tag{98}$$
-
-$$\sigma_{max}=\frac{6\,qL^2}{b\,h^2}\cdot\frac1{24}=\frac{qL^2}{4\,b\,h^2}=0{,}2500\,\frac{qL^2}{bh^2}. \tag{99}$$
-
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth,x=6cm,y=80cm]
-\draw[->] (0,0)--(1.05,0) node[right]{$\alpha=x/L$};
-\draw[->] (0,0)--(0,0.055) node[above]{$\sigma'=\sigma/(6qL^2/bh^2)$};
-\foreach \x in {0,0.2,0.4,0.6,0.8,1.0}{\draw (\x,0.0007)--(\x,-0.0007) node[below,font=\scriptsize,yshift=-2pt]{\x};}
-\foreach \y in {0,0.01,0.02,0.03,0.04,0.05}{\draw (0.006,\y)--(-0.006,\y) node[left,font=\scriptsize]{\y};}
-\draw[thick,blue] plot[smooth] coordinates {(0,0)(0.05,0.01963)(0.1,0.03125)(0.15,0.03772)(0.2,0.04082)(0.25,0.04167)(0.3,0.04102)(0.35,0.03936)(0.4,0.03704)(0.45,0.03428)(0.5,0.03125)};
-\draw[thick,blue] plot[smooth] coordinates {(0.5,0.03125)(0.55,0.03428)(0.6,0.03704)(0.65,0.03936)(0.7,0.04102)(0.75,0.04167)(0.8,0.04082)(0.85,0.03772)(0.9,0.03125)(0.95,0.01963)(1,0)};
-\fill[red] (0.25,0.04167) circle(1.8pt); \node[red,font=\scriptsize,above left] at (0.25,0.0422) {m\'ax: $\alpha=\frac14$, $\sigma'=\frac1{24}$};
-\fill[red] (0.75,0.04167) circle(1.8pt); \node[red,font=\scriptsize,above right] at (0.75,0.0422) {m\'ax: $\alpha=\frac34$, $\sigma'=\frac1{24}$};
-\fill (0.5,0.03125) circle(1.8pt); \node[font=\scriptsize,below] at (0.5,0.0295) {centro: $\sigma'=\frac1{32}$};
-\end{tikzpicture}
-</script>
-
-Figura 16: Problema 38: perfil simétrico de esfuerzos $\sigma'(\alpha)$. Los máximos están en $\alpha=1/4$ y $\alpha=3/4$ ($\sigma'=1/24$).
-
-**Paso 5: cálculo del giro.** Aplicando (34) con $u=x/L$ y $w=1+2u$ ($du=dw/2$, límites $w=1$ a $w=2$):
-
-$$\theta_{max}=\frac{6\,qL^3}{Ebh^3}\int_0^{1/2}\frac{u(1-u)}{(1+2u)^3}\,du=\frac{6\,qL^3}{8\,Ebh^3}\int_1^2\left(-\frac1w+\frac4{w^2}-\frac3{w^3}\right)dw=\left(\frac{21}{32}-\frac34\ln2\right)\frac{qL^3}{Ebh^3}\approx0{,}1364\,\frac{qL^3}{Ebh^3}\ \text{rad}. \tag{100}$$
-
-**Paso 6: cálculo de la deflexión.** Aplicando (34) con el brazo $x=Lu$ y $w=1+2u$:
-
-$$\delta_{max}=\frac{6\,qL^4}{Ebh^3}\int_0^{1/2}\frac{u^2(1-u)}{(1+2u)^3}\,du=\frac{6\,qL^4}{16\,Ebh^3}\int_1^2\left(-1+\frac5w-\frac7{w^2}+\frac3{w^3}\right)dw=\left(\frac{15}8\ln2-\frac{81}{64}\right)\frac{qL^4}{Ebh^3}\approx0{,}03403\,\frac{qL^4}{Ebh^3}. \tag{101}$$
-
-**Paso 7: comparación con la viga de sección constante ($b\times2h$, $I_{ref}=2bh^3/3$).**
-
-$$\sigma_{ref}=\frac3{16}\frac{qL^2}{bh^2},\qquad\delta_{ref}=\frac5{256}\frac{qL^4}{Ebh^3},\qquad\theta_{ref}=\frac1{16}\frac{qL^3}{Ebh^3}. \tag{102}$$
-
-$$\frac{\sigma_{max}}{\sigma_{ref}}=\frac43\approx1{,}33,\qquad\frac{\delta_{max}}{\delta_{ref}}=96\ln2-\frac{324}5\approx1{,}74,\qquad\frac{\theta_{max}}{\theta_{ref}}=\frac{21}2-12\ln2\approx2{,}18. \tag{103}$$
-
-## 7. Problema 39: viga simplemente apoyada troncocónica con carga puntual
-
-**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{max}$, $|f|_{max}$ y $|\theta|_{max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro máximo.
-
-**Datos.** Viga simplemente apoyada de sección circular maciza de longitud $L$, con diámetro $d$ en los apoyos y $2d$ en el centro del claro ($x=L/2$). Carga puntual $P$ en el centro del claro. Módulo $E$ constante.
-
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-% Tramo izquierdo conico 3D
-\fill[gray!14] (0,0.5)--(3,1.0) arc (90:-90:0.32 and 1.0)--(0,-0.5) arc (-90:90:0.20 and 0.5)--cycle;
-% Tramo derecho conico 3D
-\fill[gray!20] (3,1.0)--(6,0.5) arc (90:-90:0.20 and 0.5)--(3,-1.0) arc (-90:90:0.32 and 1.0)--cycle;
-\draw[thick] (0,0.5)--(3,1.0)--(6,0.5);
-\draw[thick] (0,-0.5)--(3,-1.0)--(6,-0.5);
-% Elipses de seccion
-\draw[thick,fill=gray!24] (0,0) ellipse (0.20 and 0.5);
-\draw[dashed,gray!85] (3,0) ellipse (0.32 and 1.0);
-\draw[thick,fill=gray!32] (6,0) ellipse (0.20 and 0.5);
-\draw[dash dot,gray!80] (-0.4,0)--(6.4,0);
-% Carga puntual P
-\draw[->,very thick,red] (3,2.3)--(3,1.05) node[at start,above]{$P$};
-% Apoyos
-\draw[thick,fill=gray!30] (0,-0.5)--(-0.3,-1.05)--(0.3,-1.05)--cycle;
-\draw[thick,fill=gray!30] (6,-0.5)--(5.7,-1.05)--(6.3,-1.05)--cycle;
-\draw[thick] (5.6,-1.15)--(6.4,-1.15);
-% Cotas
-\draw[<->] (-0.65,0.5)--(-0.65,-0.5) node[midway,left]{$d$};
-\draw[<->] (3.45,1.0)--(3.45,-1.0) node[midway,right]{$2d$};
-\draw[<->] (0,-1.6)--(6,-1.6) node[midway,below]{$L$};
-\node at (3,-2.3) {Viga simétrica circular: diámetro $d$ en los apoyos y $2d$ en el centro del claro};
-\end{tikzpicture}
-</script>
-
-Figura 17: Enunciado del Problema 39: viga simplemente apoyada troncocónica simétrica de longitud $L$, con diámetro $d$ en los apoyos y $2d$ en el centro del claro, y carga puntual $P$ en el centro.
-
-**Paso 1: esquema y fuerzas internas.** Por simetría, las reacciones valen $R_A=R_B=P/2$ (Fig. 18a). En el tramo izquierdo $0\le x\le L/2$ (Fig. 18b):
-
-$$V_x=\frac P2,\qquad M_x=\frac P2x=\frac{PL}2\left(\frac xL\right),\qquad M_{max}=\frac{PL}4. \tag{104}$$
-
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth]
-\node[anchor=west] at (-1,2.8) {\textbf{(a) Viga simétrica 3D y corte en $x$}};
-\fill[gray!14] (0,0.5)--(3,1.0)--(6,0.5) arc (90:-90:0.20 and 0.5)--(3,-1.0)--(0,-0.5) arc (-90:90:0.20 and 0.5)--cycle;
-\draw[thick] (0,0.5)--(3,1.0)--(6,0.5); \draw[thick] (0,-0.5)--(3,-1.0)--(6,-0.5);
-\draw[thick,fill=gray!24] (0,0) ellipse (0.20 and 0.5);
-\draw[thick,fill=gray!32] (6,0) ellipse (0.20 and 0.5);
-\draw[->,very thick,red] (3,2.1)--(3,1.05) node[at start,above]{$P$};
-\draw[thick] (0,-0.5)--(-0.3,-1.05)--(0.3,-1.05)--cycle; \draw[thick] (6,-0.5)--(5.7,-1.05)--(6.3,-1.05)--cycle;
-\draw[->,red,thick] (0,-1.9)--(0,-1.1) node[at start,below]{$P/2$};
-\draw[->,red,thick] (6,-1.9)--(6,-1.1) node[at start,below]{$P/2$};
-\draw[red,thick,dashed] (1.8,0) ellipse (0.27 and 0.8);
-\draw[<->] (0,-2.8)--(1.8,-2.8) node[midway,below]{$x$};
-\draw[<->] (0,-3.5)--(6,-3.5) node[midway,below]{$L$};
-\begin{scope}[yshift=-7.2cm]
-\node[anchor=west] at (-1,2.0) {\textbf{(b) Tramo izquierdo en equilibrio}};
-\fill[gray!14] (0,0.5)--(1.8,0.8) arc (90:-90:0.27 and 0.8)--(0,-0.5) arc (-90:90:0.20 and 0.5)--cycle;
-\draw[thick] (0,0.5)--(1.8,0.8); \draw[thick] (0,-0.5)--(1.8,-0.8);
-\draw[thick,fill=gray!24] (0,0) ellipse (0.20 and 0.5);
-\draw[thick,fill=gray!32] (1.8,0) ellipse (0.27 and 0.8);
-\draw[->,red,thick] (0,-1.6)--(0,-0.55) node[at start,below]{$P/2$};
-\draw[->,thick] (1.8,0)--(1.8,1.3) node[above]{$V_x$};
-\draw[->,thick] (2.4,0.6) arc (50:-230:0.7) node[right]{$M_x$};
-\draw[<->] (0,-2.1)--(1.8,-2.1) node[midway,below]{$x$};
-\end{scope}
-\begin{scope}[xshift=9.5cm,yshift=-3.8cm]
-\node at (0,2.2) {\textbf{(c) Sección $x$-$x$}};
-\draw[thick,fill=gray!18] (0,0) circle(1);
-\draw[<->] (-1,-1.35)--(1,-1.35) node[midway,below]{$d_x$};
-\node at (0,-2.2) {$d_x=d\,(1+2x/L)$};
-\end{scope}
-\end{tikzpicture}
-</script>
-
-Figura 18: Problema 39: (a) viga simétrica y corte en el tramo izquierdo; (b) tramo izquierdo en equilibrio con $V_x$ y $M_x$; (c) sección transversal $x$–$x$.
-
-**Paso 2: variación de la sección ($0\le x\le L/2$).** El diámetro crece linealmente desde $d$ en $x=0$ hasta $2d$ en $x=L/2$:
-
-$$d_x=d+\frac{2d-d}{L/2}x=d\left(1+\frac{2x}L\right),\qquad I_x=\frac\pi{64}d^4\left(1+\frac{2x}L\right)^4. \tag{105}$$
-
-**Paso 3: cálculo del esfuerzo.** Sustituyendo en (31) con $c=d_x/2$ y $\alpha=x/L$ (Tabla 8 y Fig. 19):
-
-$$\sigma_x=\frac{32\,M_x}{\pi d_x^3}=\frac{32\,PL}{\pi d^3}\cdot\frac{x/L}{2\,(1+2x/L)^3}\ \Rightarrow\ \sigma'(\alpha)=\frac{\sigma_x}{32PL/(\pi d^3)}=\frac{\alpha}{2\,(1+2\alpha)^3},\quad0\le\alpha\le\frac12. \tag{106}$$
-
-**Tabla 8:** Problema 39: perfil simétrico de esfuerzos $\sigma'(\alpha)$
-
-| $\alpha$ | 0 | 0,10 | 0,25 | 0,40 | 0,50 | 0,75 | 1,00 |
-|---|---|---|---|---|---|---|---|
-| $\sigma'$ | 0 | 0,02894 | 0,03704 | 0,03429 | 0,03125 | 0,03704 | 0 |
-
-**Paso 4: secciones del esfuerzo máximo.** Derivando (106) en $[0,1/2]$ se obtiene $\alpha=1/4$, y por simetría el máximo actúa en $x=L/4$ y $x=3L/4$, donde $\sigma'=1/27$:
-
-$$\frac{d\sigma'}{d\alpha}=\frac{2(1+2\alpha)^3-12\alpha(1+2\alpha)^2}{4\,(1+2\alpha)^6}=\frac{1-4\alpha}{2\,(1+2\alpha)^4}=0\ \Rightarrow\ \alpha=\frac14. \tag{107}$$
-
-$$\sigma_{max}=\frac{32\,PL}{\pi d^3}\cdot\frac1{27}=\frac{32\,PL}{27\,\pi d^3}\approx0{,}3773\,\frac{PL}{d^3}. \tag{108}$$
-
-<script type="text/tikz">
-\begin{tikzpicture}[>=stealth,x=6cm,y=90cm]
-\draw[->] (0,0)--(1.05,0) node[right]{$\alpha=x/L$};
-\draw[->] (0,0)--(0,0.05) node[above]{$\sigma'=\sigma/(32PL/\pi d^3)$};
-\foreach \x in {0,0.2,0.4,0.6,0.8,1.0}{\draw (\x,0.0006)--(\x,-0.0006) node[below,font=\scriptsize,yshift=-2pt]{\x};}
-\foreach \y in {0,0.015,0.030,0.045}{\draw (0.006,\y)--(-0.006,\y) node[left,font=\scriptsize]{\y};}
-\draw[thick,blue] plot[smooth] coordinates {(0,0)(0.05,0.01878)(0.1,0.02894)(0.15,0.03414)(0.2,0.03644)(0.25,0.03704)(0.3,0.03662)(0.35,0.03562)(0.4,0.03430)(0.45,0.03280)(0.5,0.03125)};
-\draw[thick,blue] plot[smooth] coordinates {(0.5,0.03125)(0.55,0.03280)(0.6,0.03430)(0.65,0.03562)(0.7,0.03662)(0.75,0.03704)(0.8,0.03644)(0.85,0.03414)(0.9,0.02894)(0.95,0.01878)(1,0)};
-\fill[red] (0.25,0.03704) circle(1.8pt); \node[red,font=\scriptsize,above left] at (0.25,0.0376) {m\'ax: $\alpha=\frac14$, $\sigma'=\frac1{27}$};
-\fill[red] (0.75,0.03704) circle(1.8pt); \node[red,font=\scriptsize,above right] at (0.75,0.0376) {m\'ax: $\alpha=\frac34$, $\sigma'=\frac1{27}$};
-\fill (0.5,0.03125) circle(1.8pt); \node[font=\scriptsize,below] at (0.5,0.0295) {centro: $\sigma'=\frac1{32}$};
-\end{tikzpicture}
-</script>
-
-Figura 19: Problema 39: perfil simétrico de esfuerzos $\sigma'(\alpha)$. Los máximos están en $\alpha=1/4$ y $\alpha=3/4$ ($\sigma'=1/27$).
-
-**Paso 5: cálculo del giro.** Aplicando (34) con $u=x/L$ y $w=1+2u$:
-
-$$\theta_{max}=\frac{32\,PL^2}{E\pi d^4}\int_0^{1/2}\frac{u}{(1+2u)^4}\,du=\frac{32\,PL^2}{4\,E\pi d^4}\int_1^2\left(w^{-3}-w^{-4}\right)dw=\frac23\frac{PL^2}{E\pi d^4}\approx0{,}2122\,\frac{PL^2}{Ed^4}\ \text{rad}. \tag{109}$$
-
-**Paso 6: cálculo de la deflexión.** Aplicando (34) con el brazo $x=Lu$ y $w=1+2u$:
-
-$$\delta_{max}=\frac{32\,PL^3}{E\pi d^4}\int_0^{1/2}\frac{u^2}{(1+2u)^4}\,du=\frac{32\,PL^3}{8\,E\pi d^4}\int_1^2\left(w^{-2}-2w^{-3}+w^{-4}\right)dw=\frac16\frac{PL^3}{E\pi d^4}\approx0{,}05305\,\frac{PL^3}{Ed^4}. \tag{110}$$
-
-**Paso 7: comparación con la viga de sección constante ($D = 2d$, $I_{ref}=\pi d^4/4$).**
-
-$$\sigma_{ref}=\frac{PL}{\pi d^3},\qquad\delta_{ref}=\frac1{12}\frac{PL^3}{E\pi d^4},\qquad\theta_{ref}=\frac14\frac{PL^2}{E\pi d^4}. \tag{111}$$
-
-$$\frac{\sigma_{max}}{\sigma_{ref}}=\frac{32}{27}\approx1{,}19,\qquad\frac{\delta_{max}}{\delta_{ref}}=\frac{1/6}{1/12}=2{,}00,\qquad\frac{\theta_{max}}{\theta_{ref}}=\frac{2/3}{1/4}=\frac83\approx2{,}67. \tag{112}$$
-
-## 8. Verificación, errores frecuentes y resumen comparativo (Problemas 35 a 39)
-
-**Verificaciones realizadas**
-
-1. **Integración numérica directa:** Los resultados analíticos coinciden hasta la sexta cifra con la cuadratura numérica: $160/81=1{,}975309$ y $64/81=0{,}790123$ (P35); $2{,}157293$ y $1{,}041150$ (P36); $0{,}321090$ y $0{,}172329$ en unidades de $qL^3/(E\pi d^4)$ y $qL^4/(E\pi d^4)$ (P37); $0{,}136390$ y $0{,}034026$ en unidades de $qL^3/(Ebh^3)$ y $qL^4/(Ebh^3)$ (P38); y $2/3$ y $1/6$ en unidades de $PL^2/(E\pi d^4)$ y $PL^3/(E\pi d^4)$ (P39).
-2. **Prueba de la sección máxima:** En la sección donde la viga variable alcanza su dimensión máxima ($\alpha=0$ en voladizos, $\alpha=1/2$ en vigas apoyadas), $\sigma'(\alpha)$ reproduce exactamente $\sigma_{ref}$.
-3. **Consistencia dimensional:** Todas las expresiones de $\theta$ son adimensionales (radianes) y todas las de $\delta$ tienen dimensión de longitud.
-
-> **Errores frecuentes a evitar.** (a) **Perder un exponente:** en sección circular $I \propto d_x^4$ y $S \propto d_x^3$; en sección rectangular $I \propto h_x^3$ y $S \propto h_x^2$. (b) **Usar un brazo equivocado en la deflexión:** en voladizos con origen en el empotramiento el brazo hasta el extremo libre es $L-x$, mientras que en vigas apoyadas simétricas integradas en $[0, L/2]$ el brazo desde el apoyo es $x$.
-
-**Tabla 9:** Resumen comparativo de los Problemas 35 a 39
-
-| Problema | Magnitud | Valor exacto / decimal | Razón respecto a viga constante |
-|---|---|---|---|
-| **35** | Sección de $\sigma_{max}$ | $x=\dfrac{3L}{4}$ | – |
-| **35** | $\sigma_{max}$ | $\dfrac{64\,PL}{27\pi d^3} \approx 0{,}7545\,\dfrac{PL}{d^3}$ | $2{,}00$ |
-| **35** | $\delta_{max}$ | $\dfrac{64}{81}\dfrac{PL^3}{E\pi d^4} \approx 0{,}2515\,\dfrac{PL^3}{Ed^4}$ | $3{,}00$ |
-| **35** | $\theta$ | $\dfrac{160}{81}\dfrac{PL^2}{E\pi d^4} \approx 0{,}6287\,\dfrac{PL^2}{Ed^4}$ | $5{,}00$ |
-| **36** | Sección de $\sigma_{max}$ | $x=0{,}4L$ | – |
-| **36** | $\sigma_{max}$ | $\dfrac{27\,qL^2}{11\,bh^2} \approx 2{,}455\,\dfrac{qL^2}{bh^2}$ | $1{,}05$ |
-| **36** | $\delta_{max}$ | $\left(\dfrac{27}{8}\ln3-\dfrac{8}{3}\right)\dfrac{qL^4}{Ebh^3} \approx 1{,}041\,\dfrac{qL^4}{Ebh^3}$ | $2{,}08$ |
-| **36** | $\theta$ | $\left(\dfrac{3}{4}\ln3+\dfrac{4}{3}\right)\dfrac{qL^3}{Ebh^3} \approx 2{,}157\,\dfrac{qL^3}{Ebh^3}$ | $2{,}91$ |
-| **37** | Sección de $\sigma_{max}$ | $x=\dfrac{L}{3}$ | – |
-| **37** | $\sigma_{max}$ | $\dfrac{64\,qL^2}{147\,\pi d^3} \approx 0{,}1386\,\dfrac{qL^2}{d^3}$ | $1{,}10$ |
-| **37** | $\delta_{max}$ | $\left(\dfrac{10}{3}\ln3-\dfrac{848}{243}\right)\dfrac{qL^4}{E\pi d^4} \approx 0{,}05486\,\dfrac{qL^4}{Ed^4}$ | $2{,}38$ |
-| **37** | $\theta$ | $\left(\dfrac{256}{243}-\dfrac{2}{3}\ln3\right)\dfrac{qL^3}{E\pi d^4} \approx 0{,}1022\,\dfrac{qL^3}{Ed^4}$ | $3{,}25$ |
-| **38** | Secciones de $\sigma_{max}$ | $x=\dfrac{L}{4},\ \dfrac{3L}{4}$ | – |
-| **38** | $\sigma_{max}$ | $\dfrac{qL^2}{4\,bh^2} = 0{,}2500\,\dfrac{qL^2}{bh^2}$ | $1{,}33$ |
-| **38** | $\delta_{max}$ | $\left(\dfrac{15}{8}\ln2-\dfrac{81}{64}\right)\dfrac{qL^4}{Ebh^3} \approx 0{,}03403\,\dfrac{qL^4}{Ebh^3}$ | $1{,}74$ |
-| **38** | $\theta_{max}$ | $\left(\dfrac{21}{32}-\dfrac{3}{4}\ln2\right)\dfrac{qL^3}{Ebh^3} \approx 0{,}1364\,\dfrac{qL^3}{Ebh^3}$ | $2{,}18$ |
-| **39** | Secciones de $\sigma_{max}$ | $x=\dfrac{L}{4},\ \dfrac{3L}{4}$ | – |
-| **39** | $\sigma_{max}$ | $\dfrac{32\,PL}{27\,\pi d^3} \approx 0{,}3773\,\dfrac{PL}{d^3}$ | $1{,}19$ |
-| **39** | $\delta_{max}$ | $\dfrac{PL^3}{6E\pi d^4} \approx 0{,}05305\,\dfrac{PL^3}{Ed^4}$ | $2{,}00$ |
-| **39** | $\theta_{max}$ | $\dfrac{2\,PL^2}{3E\pi d^4} \approx 0{,}2122\,\dfrac{PL^2}{Ed^4}$ | $2{,}67$ |
+<svg viewBox="0 0 680 340" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
+  <text x="20" y="22" font-size="13" font-weight="bold" fill="#111827">(a) Carga triangular y corte en x</text>
+  <path d="M 45,65 L 365,98 A 10 16 0 0 1 365,130 L 45,163 Z" fill="#f3f4f6" stroke
