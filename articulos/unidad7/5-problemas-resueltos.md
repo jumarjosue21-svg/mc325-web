@@ -485,9 +485,7 @@ $$V_x = P, \qquad M_x = P\,(L - x). \tag{34}$$
 El momento es máximo en el empotramiento, $x = 0$:
 
 $$M_{\text{máx}} = PL. \tag{35}$$
-````[cite: 63]
 
-> **Nota:** Si tu plataforma te permite crear **subcapítulos** o capítulos separados para evitar que un solo bloque supere el límite de caracteres del formulario web, te conviene dividir el Capítulo 5 en tres capítulos independientes: **5.1 Ejemplo (viga simplemente apoyada)**, **5.2–5.3 Marco de cálculo y Problema 35**, y **5.4–5.5 Problema 36 y Verificación**[cite: 63, 64, 65].
 <script type="text/tikz">
 \begin{tikzpicture}[>=latex, x=1cm, y=1cm]
   % ===== (a) Viga y sistema de coordenadas =====
