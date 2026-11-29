@@ -1,625 +1,726 @@
-> **Resumen.** Se resuelven seis problemas completos de vigas de sección variable: (1) una viga simplemente apoyada con carga triangular resuelta mediante integración numérica (con su tabla completa de 40 tramos y diagramas), y (2) cinco problemas resueltos en forma analítica cerrada mediante cambio de variable adimensional (Problemas 35 a 39), abarcando voladizos y vigas simplemente apoyadas simétricas de sección circular troncocónica y rectangular de peralte variable.
+> **Resumen.** Se resuelven paso a paso doce problemas completos de vigas de sección variable: (1) un ejemplo numérico de viga simplemente apoyada con carga triangular resuelto por integración numérica con 40 tramos; (2) cinco problemas resueltos en forma analítica cerrada mediante cambio de variable adimensional (Problemas 35 a 39); (3) tres problemas con carga por peso propio (Problemas 40 a 42); (4) una viga con rigidez escalonada por tramos (Problema 43); y (5) dos problemas inversos de vigas de resistencia constante (Problemas 44 y 45).
 
-## 1. Ejemplo: viga simplemente apoyada con carga triangular (integración numérica)
+---
 
-Calcular la deflexión máxima de la viga de sección variablemente continua mostrada en la Fig. 1, que está sometida a la acción de una carga que varía linealmente desde $q_1$ hasta $q_2$. Considere los siguientes valores: $q_1=0$, $q_2=20$ kN/m, $h_1=0{,}20$ m, $h_2=0{,}5$ m, $L=5$ m, $E=200$ GPa.
+## 1. Ejemplo numérico: viga simplemente apoyada con carga triangular
 
-<svg viewBox="0 0 680 390" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <defs>
-    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
-    </marker>
-    <marker id="arrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
-    </marker>
-  </defs>
-  <text x="40" y="26" font-size="14" font-weight="bold" fill="#111827">(a) Viga 3D y carga distribuida triangular</text>
-  <polygon points="120,105 560,105 560,175 120,135" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
-  <polygon points="80,125 520,125 560,105 120,105" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
-  <polygon points="520,125 560,105 560,175 520,195" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
-  <polygon points="80,125 520,125 520,195 80,155" fill="#f9fafb" stroke="#111827" stroke-width="1.6"/>
-  <polygon points="100,115 540,115 540,42" fill="#dbeafe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="1.6"/>
-  <line x1="173" y1="103" x2="173" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="246" y1="91" x2="246" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="320" y1="78" x2="320" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="393" y1="66" x2="393" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="466" y1="54" x2="466" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="540" y1="42" x2="540" y2="113" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <text x="52" y="112" font-size="13" fill="#1d4ed8">q₁ = 0</text>
-  <text x="548" y="46" font-size="13" font-weight="bold" fill="#1d4ed8">q₂</text>
-  <polygon points="80,155 66,180 94,180" fill="#d1d5db" stroke="#111827" stroke-width="1.5"/>
-  <polygon points="520,195 506,220 534,220" fill="#d1d5db" stroke="#111827" stroke-width="1.5"/>
-  <line x1="502" y1="225" x2="538" y2="225" stroke="#111827" stroke-width="1.8"/>
-  <line x1="50" y1="125" x2="50" y2="155" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK)" marker-end="url(#arrK)"/>
-  <text x="28" y="144" font-size="13" fill="#111827">h₁</text>
-  <line x1="580" y1="105" x2="580" y2="175" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK)" marker-end="url(#arrK)"/>
-  <text x="588" y="144" font-size="13" fill="#111827">h₂</text>
-  <line x1="80" y1="242" x2="520" y2="242" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK)" marker-end="url(#arrK)"/>
-  <text x="295" y="258" font-size="13" fill="#111827">L</text>
-  <text x="40" y="286" font-size="14" font-weight="bold" fill="#111827">(b) Discretización en n = 40 tramos de longitud Δx</text>
-  <polygon points="80,310 520,310 520,365 80,335" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
-  <line x1="135" y1="310" x2="135" y2="339" stroke="#6b7280" stroke-dasharray="4,3"/>
-  <line x1="190" y1="310" x2="190" y2="342" stroke="#6b7280" stroke-dasharray="4,3"/>
-  <line x1="245" y1="310" x2="245" y2="346" stroke="#6b7280" stroke-dasharray="4,3"/>
-  <line x1="300" y1="310" x2="300" y2="350" stroke="#6b7280" stroke-dasharray="4,3"/>
-  <line x1="355" y1="310" x2="355" y2="354" stroke="#6b7280" stroke-dasharray="4,3"/>
-  <line x1="410" y1="310" x2="410" y2="357" stroke="#6b7280" stroke-dasharray="4,3"/>
-  <line x1="465" y1="310" x2="465" y2="361" stroke="#6b7280" stroke-dasharray="4,3"/>
-  <line x1="80" y1="298" x2="135" y2="298" stroke="#111827" stroke-width="1.1" marker-start="url(#arrK)" marker-end="url(#arrK)"/>
-  <text x="98" y="293" font-size="12" fill="#111827">Δx</text>
-  <text x="240" y="295" font-size="12" fill="#374151">Δx   Δx   ⋯   Δx  (40 tramos)</text>
-</svg>
+**Enunciado.** Calcular la deflexión máxima de la viga de sección variablemente continua mostrada en la Fig. 4, que está sometida a la acción de una carga que varía linealmente desde $q_1$ hasta $q_2$. Considere los siguientes valores: $q_1 = 0$, $q_2 = 20\text{ kN/m}$, $h_1 = 0{,}20\text{ m}$, $h_2 = 0{,}50\text{ m}$, $L = 5\text{ m}$, $E = 200\text{ GPa}$.
 
-Figura 1: Viga del ejemplo: (a) vista tridimensional con la carga triangular; (b) discretización en tramos de longitud $\Delta x$.
+![Figura 4: Viga del ejemplo: (a) viga con la carga triangular; (b) discretización en tramos de longitud dx](imagen/fig4.png)
 
-**Solución.** La viga se divide en 40 tramos de $\Delta x=0{,}125$ m y se aplican las ecuaciones de integración numérica por trapecios y la corrección del giro inicial, con $q(x)=4x$ kN/m, $h(x)=0{,}20+0{,}06\,x$ m e $I(x)=bh^3/12$. La tabla completa de resultados se presenta en la Tabla 2 al final de esta sección. Los diagramas de carga, cortante, momento flector, momento reducido, giro y deflexión se muestran en las Figs. 2, 3 y 4.
+*El ancho $b = 0{,}25\text{ m}$ no figura en el enunciado; se dedujo de $I(0) = 1{,}667 \times 10^{-4}\text{ m}^4$ de la tabla.*
 
-**Resultados obtenidos.** De la tabla: $V_0=16{,}6719$ kN; momento máximo $M=32{,}0742$ kN·m en $x=2{,}875$ m (donde $V$ cambia de signo); giro en el apoyo izquierdo $\theta(0)=-4{,}058\mathrm{E}{-07}$; giro en el apoyo derecho $\theta(L)=+2{,}697\mathrm{E}{-07}$; deflexión máxima $|w|=5{,}045\mathrm{E}{-07}$ en $x=2{,}25$ m, donde el giro se anula (interpolando, $x\approx2{,}21$ m).
+**Solución.** La viga se divide en $40$ tramos de $\Delta x = 0{,}125\text{ m}$ y se aplican las ecuaciones de recurrencia del trapecio junto con la corrección del giro inicial, con $q(x) = 4x\text{ kN/m}$, $h(x) = 0{,}20 + 0{,}06x\text{ m}$ e $I(x) = bh^3/12$. La tabla completa de los 40 tramos se presenta en el Apéndice al final de este capítulo. Los diagramas de carga, cortante, momento flector, momento reducido, giro y deflexión se muestran en las Figs. 5, 6 y 7.
 
-> **Comentario sobre unidades.** $M/EI=5{,}593\mathrm{E}{-08}$ en $x=0{,}125$ m solo se obtiene con $M$ en kN·m y $EI$ en N·m² ($E=200\mathrm{E}9$ Pa): las columnas $M/EI$, $\theta'$, $w'$, $\theta$ y $w$ de la tabla están en unidades mixtas y deben multiplicarse por $10^3$ para expresarse en rad y m. Con unidades coherentes, la deflexión máxima es $5{,}045\mathrm{E}{-04}$ m $=0{,}505$ mm (Tabla 1). El ancho $b=0{,}25$ m no figura en el enunciado; se dedujo de $I(0)=1{,}667\times10^{-4}$ m⁴ de la tabla.
+![Figura 5: Diagrama de cargas y diagrama de fuerzas cortantes](imagen/fig5.png)
 
-<svg viewBox="0 0 680 230" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <text x="90" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Carga q(x) [kN/m]</text>
-  <polygon points="60,180 280,180 280,45" fill="#dbeafe"/>
-  <polyline points="60,180 280,45" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-  <line x1="60" y1="180" x2="305" y2="180" stroke="#111827" stroke-width="1.3"/>
-  <line x1="60" y1="180" x2="60" y2="30" stroke="#111827" stroke-width="1.3"/>
-  <text x="55" y="196" font-size="11" fill="#374151">0</text>
-  <text x="167" y="196" font-size="11" fill="#374151">2,5</text>
-  <text x="275" y="196" font-size="11" fill="#374151">5 m</text>
-  <text x="36" y="50" font-size="11" fill="#374151">20</text>
-  <text x="415" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Cortante V(x) [kN]</text>
-  <line x1="390" y1="100" x2="640" y2="100" stroke="#6b7280" stroke-width="1.2"/>
-  <line x1="390" y1="195" x2="390" y2="30" stroke="#111827" stroke-width="1.3"/>
-  <path d="M 390,55 Q 505,68 620,188" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-  <circle cx="517" cy="100" r="3.5" fill="#dc2626"/>
-  <text x="480" y="122" font-size="11" fill="#dc2626">V=0 en x=2,88 m</text>
-  <text x="355" y="58" font-size="11" fill="#374151">+16,7</text>
-  <text x="355" y="192" font-size="11" fill="#374151">-33,3</text>
-</svg>
+![Figura 6: Diagrama de momentos flectores y de momentos reducidos (unidades de la tabla)](imagen/fig6.png)
 
-Figura 2: Diagrama de cargas y diagrama de fuerzas cortantes.
-
-**Tabla 1:** Resultados del ejemplo
+> **Nota sobre unidades.** $M/EI = 5{,}593 \times 10^{-8}$ en $x = 0{,}125\text{ m}$ solo se obtiene con $M$ en $\text{kN}\cdot\text{m}$ y $EI$ en $\text{N}\cdot\text{m}^2$ ($E = 200 \times 10^9\text{ Pa}$): las columnas $M/EI$, $\theta'$, $w'$, $\theta$ y $w$ de la tabla están en unidades mixtas y deben multiplicarse por $10^3$ para expresarse en $\text{rad}$ y $\text{m}$. Con unidades coherentes, la deflexión máxima es $5{,}045 \times 10^{-4}\text{ m} = 0{,}505\text{ mm}$.
 
 | Magnitud | Valor de la tabla | Con unidades coherentes | Unidad |
-|---|---|---|---|
-| $V_0$ | 16,6719 | 16,6719 | kN |
-| $M_{max}$ | 32,0742 | 32,0742 | kN·m |
-| $\theta(0)$ | −4,058E−07 | −4,058E−04 | rad |
-| $\theta(L)$ | +2,697E−07 | +2,697E−04 | rad |
-| $\lvert w\rvert_{max}$ ($n=40$) | 5,045E−07 | 5,045E−04 (0,505 mm) | m |
+| :--- | :---: | :---: | :---: |
+| $V_0$ | $16{,}6719$ | $16{,}6719$ | $\text{kN}$ |
+| $M_{\max}$ | $32{,}0742$ | $32{,}0742$ | $\text{kN}\cdot\text{m}$ |
+| $\theta(0)$ | $-4{,}058\text{E-}07$ | $-4{,}058\text{E-}04$ | $\text{rad}$ |
+| $\theta(L)$ | $+2{,}697\text{E-}07$ | $+2{,}697\text{E-}04$ | $\text{rad}$ |
+| $\vert{}w\vert{}_{\max}$ ($n=40$) | $5{,}045\text{E-}07$ | $5{,}045\text{E-}04$ ($0{,}505\text{ mm}$) | $\text{m}$ |
 
-<svg viewBox="0 0 680 230" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <text x="85" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Momento flector M(x) [kN·m]</text>
-  <line x1="60" y1="185" x2="305" y2="185" stroke="#111827" stroke-width="1.3"/>
-  <line x1="60" y1="185" x2="60" y2="30" stroke="#111827" stroke-width="1.3"/>
-  <path d="M 60,185 Q 195,12 280,185" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-  <circle cx="186" cy="52" r="3.5" fill="#dc2626"/>
-  <text x="150" y="42" font-size="11" fill="#dc2626">M_max = 32,07</text>
-  <text x="55" y="201" font-size="11" fill="#374151">0</text>
-  <text x="275" y="201" font-size="11" fill="#374151">5 m</text>
-  <text x="415" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Momento reducido M/EI (×10⁻⁷)</text>
-  <line x1="390" y1="185" x2="640" y2="185" stroke="#111827" stroke-width="1.3"/>
-  <line x1="390" y1="185" x2="390" y2="30" stroke="#111827" stroke-width="1.3"/>
-  <path d="M 390,185 C 415,40 475,45 620,185" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-  <circle cx="453" cy="58" r="3.5" fill="#dc2626"/>
-  <text x="458" y="54" font-size="11" fill="#dc2626">máx en x=1,38 m</text>
-  <text x="385" y="201" font-size="11" fill="#374151">0</text>
-  <text x="615" y="201" font-size="11" fill="#374151">5 m</text>
-</svg>
+### Una fila calculada a mano ($x_1 = 0{,}125\text{ m}$)
 
-Figura 3: Diagrama de momentos flectores y de momentos reducidos (unidades de la tabla).
+Para comprobar el método se repite la fila $x = 0{,}125\text{ m}$ de la tabla ($\Delta x = 0{,}125\text{ m}$; $q_1 = 0{,}5\text{ kN/m}$; $V_0 = 16{,}6719\text{ kN}$). Primero el cortante y el momento:
 
-<svg viewBox="0 0 680 230" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <text x="115" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Giro θ(x) (×10⁻⁷)</text>
-  <line x1="60" y1="115" x2="305" y2="115" stroke="#6b7280" stroke-width="1.2"/>
-  <line x1="60" y1="195" x2="60" y2="30" stroke="#111827" stroke-width="1.3"/>
-  <path d="M 60,182 C 125,165 180,75 280,68" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-  <circle cx="157" cy="115" r="3.5" fill="#dc2626"/>
-  <text x="164" y="132" font-size="11" fill="#dc2626">θ=0 en x=2,21 m</text>
-  <text x="30" y="185" font-size="11" fill="#374151">-4,06</text>
-  <text x="32" y="72" font-size="11" fill="#374151">+2,70</text>
-  <text x="435" y="22" font-size="13" font-weight="bold" fill="#1d4ed8">Deflexión w(x) (×10⁻⁷)</text>
-  <line x1="390" y1="55" x2="640" y2="55" stroke="#6b7280" stroke-width="1.2"/>
-  <line x1="390" y1="195" x2="390" y2="30" stroke="#111827" stroke-width="1.3"/>
-  <path d="M 390,55 Q 492,235 620,55" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-  <circle cx="493" cy="152" r="3.5" fill="#dc2626"/>
-  <text x="445" y="172" font-size="11" fill="#dc2626">|w|_max = 5,045E-07</text>
-</svg>
+$$V_1 = 16{,}6719 - 0{,}5(0{,}5 + 0)(0{,}125) = 16{,}6406\text{ kN}$$
 
-Figura 4: Diagrama de giros y de deflexiones (unidades de la tabla).
-
-**Verificación manual de una fila ($x = 0{,}125\text{ m}$)**
-
-Para comprobar el algoritmo con $\Delta x=0{,}125$ m, $q_1=0{,}5$ kN/m y $V_0=16{,}6719$ kN:
-
-$$V_1=16{,}6719-0{,}5\,(0{,}5+0)(0{,}125)=16{,}6406\ \text{kN}$$
-
-$$M_1=0+0{,}5\,(16{,}6406+16{,}6719)(0{,}125)=2{,}0820\ \text{kN·m}$$
+$$M_1 = 0 + 0{,}5(16{,}6406 + 16{,}6719)(0{,}125) = 2{,}0820\text{ kN}\cdot\text{m}$$
 
 Luego la altura y la inercia en $x_1$:
 
-$$h(x_1)=0{,}20+0{,}06\,(0{,}125)=0{,}2075\ \text{m};\qquad I(x_1)=\frac{0{,}25\,(0{,}2075)^3}{12}=1{,}861\times10^{-4}\ \text{m}^4$$
-
-El momento reducido, con $EI=200\times10^9\times1{,}861\times10^{-4}=3{,}722\times10^{7}$ N·m² (en las unidades de la tabla, con $M$ en kN·m):
-
-$$\left(\frac{M}{EI}\right)_1=\frac{2{,}0820}{3{,}722\times10^{7}}=5{,}593\times10^{-8}$$
-
-Como en el punto 0 el momento es nulo, $(M/EI)_0=0$ y los valores provisionales de giro y deflexión, con $\theta'_0=w'_0=0$, son:
-
-$$\theta'_1=0+0{,}5\,(5{,}593\times10^{-8}+0)(0{,}125)=3{,}496\times10^{-9}$$
-
-$$w'_1=0+0{,}5\,(3{,}496\times10^{-9}+0)(0{,}125)=2{,}185\times10^{-10}$$
-
-Para el giro inicial se necesita la deflexión provisional en el apoyo derecho, $w'(L)=2{,}029\times10^{-6}$ (última fila de la Tabla 2), de modo que $b=w'(L)/L=2{,}029\times10^{-6}/5=4{,}058\times10^{-7}$ y $\theta_0=-b$. Los valores corregidos son:
-
-$$\theta_1=\theta'_1-b=3{,}496\times10^{-9}-4{,}058\times10^{-7}=-4{,}023\times10^{-7}$$
+$$h(x_1) = 0{,}20 + 0{,}06(0{,}125) = 0{,}2075\text{ m}; \qquad I(x_1) = \frac{0{,}25(0{,}2075)^3}{12} = 1{,}861 \times 10^{-4}\text{ m}^4$$
 
-$$w_1=w'_1-b\,x_1=2{,}185\times10^{-10}-4{,}058\times10^{-7}(0{,}125)=-5{,}050\times10^{-8}$$
-
-> **Comentario físico.** El máximo de $M/EI$ ($\approx2{,}255\mathrm{E}{-07}$ en $x\approx1{,}375$ m) no coincide con el máximo de $M$ ($32{,}0742$ kN·m en $x=2{,}875$ m): en la mitad izquierda la sección es más delgada y la curvatura crece. Por otra parte, el valor de $V_0$ de la tabla (16,6719 kN) difiere apenas 0,03 % del analítico $q_2L/6=16{,}6667$ kN por la discretización en 40 tramos.
-
-**Tabla 2:** Tabla completa del ejemplo ($n=40$ tramos de $\Delta x=0{,}125$ m)
-
-<div style="overflow-x: auto;">
-<table style="font-size: 0.78em; white-space: nowrap;">
-  <thead>
-    <tr><th>x/L</th><th>x</th><th>q</th><th>V</th><th>M</th><th>h</th><th>I</th><th>M/EI</th><th>θ′</th><th>w′</th><th>θ</th><th>w</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>0,000</td><td>0,000</td><td>0,000</td><td>16,6719</td><td>0,0000</td><td>0,2000</td><td>0,000167</td><td>0,000E+00</td><td>0,000E+00</td><td>0,000E+00</td><td>&minus;4,058E&minus;07</td><td>0,000E+00</td></tr>
-    <tr><td>0,025</td><td>0,125</td><td>0,500</td><td>16,6406</td><td>2,0820</td><td>0,2075</td><td>0,000186</td><td>5,593E&minus;08</td><td>3,496E&minus;09</td><td>2,185E&minus;10</td><td>&minus;4,023E&minus;07</td><td>&minus;5,050E&minus;08</td></tr>
-    <tr><td>0,050</td><td>0,250</td><td>1,000</td><td>16,5469</td><td>4,1562</td><td>0,2150</td><td>0,000207</td><td>1,004E&minus;07</td><td>1,326E&minus;08</td><td>1,266E&minus;09</td><td>&minus;3,925E&minus;07</td><td>&minus;1,002E&minus;07</td></tr>
-    <tr><td>0,075</td><td>0,375</td><td>1,500</td><td>16,3906</td><td>6,2148</td><td>0,2225</td><td>0,000229</td><td>1,354E&minus;07</td><td>2,800E&minus;08</td><td>3,845E&minus;09</td><td>&minus;3,778E&minus;07</td><td>&minus;1,483E&minus;07</td></tr>
-    <tr><td>0,100</td><td>0,500</td><td>2,000</td><td>16,1719</td><td>8,2500</td><td>0,2300</td><td>0,000253</td><td>1,627E&minus;07</td><td>4,663E&minus;08</td><td>8,510E&minus;09</td><td>&minus;3,591E&minus;07</td><td>&minus;1,944E&minus;07</td></tr>
-    <tr><td>0,125</td><td>0,625</td><td>2,500</td><td>15,8906</td><td>10,2539</td><td>0,2375</td><td>0,000279</td><td>1,837E&minus;07</td><td>6,829E&minus;08</td><td>1,569E&minus;08</td><td>&minus;3,375E&minus;07</td><td>&minus;2,379E&minus;07</td></tr>
-    <tr><td>0,150</td><td>0,750</td><td>3,000</td><td>15,5469</td><td>12,2188</td><td>0,2450</td><td>0,000306</td><td>1,994E&minus;07</td><td>9,223E&minus;08</td><td>2,572E&minus;08</td><td>&minus;3,135E&minus;07</td><td>&minus;2,786E&minus;07</td></tr>
-    <tr><td>0,175</td><td>0,875</td><td>3,500</td><td>15,1406</td><td>14,1367</td><td>0,2525</td><td>0,000335</td><td>2,108E&minus;07</td><td>1,179E&minus;07</td><td>3,886E&minus;08</td><td>&minus;2,879E&minus;07</td><td>&minus;3,162E&minus;07</td></tr>
-    <tr><td>0,200</td><td>1,000</td><td>4,000</td><td>14,6719</td><td>16,0000</td><td>0,2600</td><td>0,000366</td><td>2,185E&minus;07</td><td>1,447E&minus;07</td><td>5,527E&minus;08</td><td>&minus;2,611E&minus;07</td><td>&minus;3,505E&minus;07</td></tr>
-    <tr><td>0,225</td><td>1,125</td><td>4,500</td><td>14,1406</td><td>17,8008</td><td>0,2675</td><td>0,000399</td><td>2,232E&minus;07</td><td>1,723E&minus;07</td><td>7,508E&minus;08</td><td>&minus;2,335E&minus;07</td><td>&minus;3,814E&minus;07</td></tr>
-    <tr><td>0,250</td><td>1,250</td><td>5,000</td><td>13,5469</td><td>19,5312</td><td>0,2750</td><td>0,000433</td><td>2,254E&minus;07</td><td>2,003E&minus;07</td><td>9,837E&minus;08</td><td>&minus;2,054E&minus;07</td><td>&minus;4,088E&minus;07</td></tr>
-    <tr><td>0,275</td><td>1,375</td><td>5,500</td><td>12,8906</td><td>21,1836</td><td>0,2825</td><td>0,000470</td><td>2,255E&minus;07</td><td>2,285E&minus;07</td><td>1,252E&minus;07</td><td>&minus;1,773E&minus;07</td><td>&minus;4,328E&minus;07</td></tr>
-    <tr><td>0,300</td><td>1,500</td><td>6,000</td><td>12,1719</td><td>22,7500</td><td>0,2900</td><td>0,000508</td><td>2,239E&minus;07</td><td>2,566E&minus;07</td><td>1,555E&minus;07</td><td>&minus;1,492E&minus;07</td><td>&minus;4,532E&minus;07</td></tr>
-    <tr><td>0,325</td><td>1,625</td><td>6,500</td><td>11,3906</td><td>24,2227</td><td>0,2975</td><td>0,000549</td><td>2,208E&minus;07</td><td>2,844E&minus;07</td><td>1,893E&minus;07</td><td>&minus;1,214E&minus;07</td><td>&minus;4,701E&minus;07</td></tr>
-    <tr><td>0,350</td><td>1,750</td><td>7,000</td><td>10,5469</td><td>25,5938</td><td>0,3050</td><td>0,000591</td><td>2,165E&minus;07</td><td>3,117E&minus;07</td><td>2,266E&minus;07</td><td>&minus;9,404E&minus;08</td><td>&minus;4,835E&minus;07</td></tr>
-    <tr><td>0,375</td><td>1,875</td><td>7,500</td><td>9,6406</td><td>26,8555</td><td>0,3125</td><td>0,000636</td><td>2,112E&minus;07</td><td>3,385E&minus;07</td><td>2,672E&minus;07</td><td>&minus;6,731E&minus;08</td><td>&minus;4,936E&minus;07</td></tr>
-    <tr><td>0,400</td><td>2,000</td><td>8,000</td><td>8,6719</td><td>28,0000</td><td>0,3200</td><td>0,000683</td><td>2,051E&minus;07</td><td>3,645E&minus;07</td><td>3,111E&minus;07</td><td>&minus;4,130E&minus;08</td><td>&minus;5,004E&minus;07</td></tr>
-    <tr><td>0,425</td><td>2,125</td><td>8,500</td><td>7,6406</td><td>29,0195</td><td>0,3275</td><td>0,000732</td><td>1,983E&minus;07</td><td>3,897E&minus;07</td><td>3,583E&minus;07</td><td>&minus;1,609E&minus;08</td><td>&minus;5,040E&minus;07</td></tr>
-    <tr><td>0,450</td><td>2,250</td><td>9,000</td><td>6,5469</td><td>29,9062</td><td>0,3350</td><td>0,000783</td><td>1,909E&minus;07</td><td>4,140E&minus;07</td><td>4,085E&minus;07</td><td>8,238E&minus;09</td><td>&minus;5,045E&minus;07</td></tr>
-    <tr><td>0,475</td><td>2,375</td><td>9,500</td><td>5,3906</td><td>30,6523</td><td>0,3425</td><td>0,000837</td><td>1,831E&minus;07</td><td>4,374E&minus;07</td><td>4,617E&minus;07</td><td>3,161E&minus;08</td><td>&minus;5,020E&minus;07</td></tr>
-    <tr><td>0,500</td><td>2,500</td><td>10,000</td><td>4,1719</td><td>31,2500</td><td>0,3500</td><td>0,000893</td><td>1,749E&minus;07</td><td>4,598E&minus;07</td><td>5,178E&minus;07</td><td>5,399E&minus;08</td><td>&minus;4,966E&minus;07</td></tr>
-    <tr><td>0,525</td><td>2,625</td><td>10,500</td><td>2,8906</td><td>31,6914</td><td>0,3575</td><td>0,000952</td><td>1,665E&minus;07</td><td>4,811E&minus;07</td><td>5,766E&minus;07</td><td>7,533E&minus;08</td><td>&minus;4,886E&minus;07</td></tr>
-    <tr><td>0,550</td><td>2,750</td><td>11,000</td><td>1,5469</td><td>31,9688</td><td>0,3650</td><td>0,001013</td><td>1,578E&minus;07</td><td>5,014E&minus;07</td><td>6,380E&minus;07</td><td>9,559E&minus;08</td><td>&minus;4,779E&minus;07</td></tr>
-    <tr><td>0,575</td><td>2,875</td><td>11,500</td><td>0,1406</td><td>32,0742</td><td>0,3725</td><td>0,001077</td><td>1,489E&minus;07</td><td>5,205E&minus;07</td><td>7,019E&minus;07</td><td>1,148E&minus;07</td><td>&minus;4,647E&minus;07</td></tr>
-    <tr><td>0,600</td><td>3,000</td><td>12,000</td><td>&minus;1,3281</td><td>32,0000</td><td>0,3800</td><td>0,001143</td><td>1,400E&minus;07</td><td>5,386E&minus;07</td><td>7,680E&minus;07</td><td>1,328E&minus;07</td><td>&minus;4,493E&minus;07</td></tr>
-    <tr><td>0,625</td><td>3,125</td><td>12,500</td><td>&minus;2,8594</td><td>31,7383</td><td>0,3875</td><td>0,001212</td><td>1,309E&minus;07</td><td>5,555E&minus;07</td><td>8,364E&minus;07</td><td>1,497E&minus;07</td><td>&minus;4,316E&minus;07</td></tr>
-    <tr><td>0,650</td><td>3,250</td><td>13,000</td><td>&minus;4,4531</td><td>31,2812</td><td>0,3950</td><td>0,001284</td><td>1,218E&minus;07</td><td>5,713E&minus;07</td><td>9,069E&minus;07</td><td>1,655E&minus;07</td><td>&minus;4,119E&minus;07</td></tr>
-    <tr><td>0,675</td><td>3,375</td><td>13,500</td><td>&minus;6,1094</td><td>30,6211</td><td>0,4025</td><td>0,001358</td><td>1,127E&minus;07</td><td>5,860E&minus;07</td><td>9,792E&minus;07</td><td>1,802E&minus;07</td><td>&minus;3,903E&minus;07</td></tr>
-    <tr><td>0,700</td><td>3,500</td><td>14,000</td><td>&minus;7,8281</td><td>29,7500</td><td>0,4100</td><td>0,001436</td><td>1,036E&minus;07</td><td>5,995E&minus;07</td><td>1,053E&minus;06</td><td>1,937E&minus;07</td><td>&minus;3,669E&minus;07</td></tr>
-    <tr><td>0,725</td><td>3,625</td><td>14,500</td><td>&minus;9,6094</td><td>28,6602</td><td>0,4175</td><td>0,001516</td><td>9,452E&minus;08</td><td>6,119E&minus;07</td><td>1,129E&minus;06</td><td>2,061E&minus;07</td><td>&minus;3,419E&minus;07</td></tr>
-    <tr><td>0,750</td><td>3,750</td><td>15,000</td><td>&minus;11,4531</td><td>27,3438</td><td>0,4250</td><td>0,001599</td><td>8,549E&minus;08</td><td>6,231E&minus;07</td><td>1,206E&minus;06</td><td>2,174E&minus;07</td><td>&minus;3,155E&minus;07</td></tr>
-    <tr><td>0,775</td><td>3,875</td><td>15,500</td><td>&minus;13,3594</td><td>25,7930</td><td>0,4325</td><td>0,001685</td><td>7,652E&minus;08</td><td>6,332E&minus;07</td><td>1,285E&minus;06</td><td>2,275E&minus;07</td><td>&minus;2,877E&minus;07</td></tr>
-    <tr><td>0,800</td><td>4,000</td><td>16,000</td><td>&minus;15,3281</td><td>24,0000</td><td>0,4400</td><td>0,001775</td><td>6,762E&minus;08</td><td>6,423E&minus;07</td><td>1,364E&minus;06</td><td>2,365E&minus;07</td><td>&minus;2,587E&minus;07</td></tr>
-    <tr><td>0,825</td><td>4,125</td><td>16,500</td><td>&minus;17,3594</td><td>21,9570</td><td>0,4475</td><td>0,001867</td><td>5,880E&minus;08</td><td>6,502E&minus;07</td><td>1,445E&minus;06</td><td>2,444E&minus;07</td><td>&minus;2,286E&minus;07</td></tr>
-    <tr><td>0,850</td><td>4,250</td><td>17,000</td><td>&minus;19,4531</td><td>19,6562</td><td>0,4550</td><td>0,001962</td><td>5,008E&minus;08</td><td>6,570E&minus;07</td><td>1,527E&minus;06</td><td>2,512E&minus;07</td><td>&minus;1,976E&minus;07</td></tr>
-    <tr><td>0,875</td><td>4,375</td><td>17,500</td><td>&minus;21,6094</td><td>17,0898</td><td>0,4625</td><td>0,002061</td><td>4,146E&minus;08</td><td>6,627E&minus;07</td><td>1,609E&minus;06</td><td>2,569E&minus;07</td><td>&minus;1,659E&minus;07</td></tr>
-    <tr><td>0,900</td><td>4,500</td><td>18,000</td><td>&minus;23,8281</td><td>14,2500</td><td>0,4700</td><td>0,002163</td><td>3,294E&minus;08</td><td>6,673E&minus;07</td><td>1,692E&minus;06</td><td>2,616E&minus;07</td><td>&minus;1,335E&minus;07</td></tr>
-    <tr><td>0,925</td><td>4,625</td><td>18,500</td><td>&minus;26,1094</td><td>11,1289</td><td>0,4775</td><td>0,002268</td><td>2,453E&minus;08</td><td>6,709E&minus;07</td><td>1,776E&minus;06</td><td>2,652E&minus;07</td><td>&minus;1,005E&minus;07</td></tr>
-    <tr><td>0,950</td><td>4,750</td><td>19,000</td><td>&minus;28,4531</td><td>7,7188</td><td>0,4850</td><td>0,002377</td><td>1,624E&minus;08</td><td>6,735E&minus;07</td><td>1,860E&minus;06</td><td>2,677E&minus;07</td><td>&minus;6,724E&minus;08</td></tr>
-    <tr><td>0,975</td><td>4,875</td><td>19,500</td><td>&minus;30,8594</td><td>4,0117</td><td>0,4925</td><td>0,002489</td><td>8,060E&minus;09</td><td>6,750E&minus;07</td><td>1,944E&minus;06</td><td>2,692E&minus;07</td><td>&minus;3,368E&minus;08</td></tr>
-    <tr><td>1,000</td><td>5,000</td><td>20,000</td><td>&minus;33,3281</td><td>0,0000</td><td>0,5000</td><td>0,002604</td><td>0,000E+00</td><td>6,755E&minus;07</td><td>2,029E&minus;06</td><td>2,697E&minus;07</td><td>&approx; 0</td></tr>
-  </tbody>
-</table>
-</div>
-
-## 2. Marco de cálculo analítico (Problemas 35 a 39)
-
-En los cinco problemas que siguen se resuelven vigas de sección variable en forma cerrada: tres voladizos (Problemas 35, 36 y 37) y dos vigas simplemente apoyadas simétricas (Problemas 38 y 39). En todos se pide:
-
-1. determinar en qué secciones transversales se desarrollan los esfuerzos normales máximos;
-2. establecer cuántas veces son mayores $\sigma_{max}$, $|f|_{max}$ y $|\theta|_{max}$ que en vigas similares de sección transversal constante (la máxima);
-3. calcular la máxima deflexión de la viga y el giro máximo.
-
-**Notación y ecuaciones base**
-
-El eje $x$ se mide desde el empotramiento (Problemas 35–37) o desde el apoyo izquierdo (Problemas 38–39); $L$ es la longitud de la viga y $\alpha = u = x/L$ ($0 \le \alpha \le 1$) es la coordenada adimensional. Por equilibrio del tramo cortado (método de las secciones) y teoría de flexión:
-
-$$V_x=\sum F_y,\qquad M_x=\sum M. \tag{30}$$
-
-$$\sigma_x=\frac{M_x\,c}{I_x}. \tag{31}$$
-
-Para los voladizos (giro nulo en $x=0$ y brazo $L-x$ hasta el extremo libre):
-
-$$\theta=\int_0^L\frac{M}{EI}\,dx. \tag{32}$$
-
-$$\delta=\int_0^L(L-x)\frac{M}{EI}\,dx. \tag{33}$$
-
-Para vigas simplemente apoyadas simétricas respecto a $x=L/2$ (tangente horizontal en el centro del claro y brazo $x$ desde el apoyo izquierdo):
-
-$$\theta_{max}=\int_0^{L/2}\frac{M}{EI}\,dx,\qquad \delta_{max}=\int_0^{L/2}x\,\frac{M}{EI}\,dx. \tag{34}$$
-
-**Tabla 3:** Formulario rápido de vigas prismáticas de referencia ($EI_{ref} = \text{cte.}$)
-
-| Tipo de viga y carga | Momento máximo $M_{ref}$ | Giro máximo $\theta_{ref}$ | Deflexión máxima $\delta_{ref}$ |
-|---|---|---|---|
-| **Voladizo** con carga puntual $P$ en extremo | $PL$ | $\dfrac{PL^2}{2\,EI_{ref}}$ | $\dfrac{PL^3}{3\,EI_{ref}}$ |
-| **Voladizo** con carga uniforme $q$ | $\dfrac{qL^2}{2}$ | $\dfrac{qL^3}{6\,EI_{ref}}$ | $\dfrac{qL^4}{8\,EI_{ref}}$ |
-| **Voladizo** con carga triangular ($0$ en empotramiento, $q$ en extremo) | $\dfrac{qL^2}{3}$ | $\dfrac{qL^3}{8\,EI_{ref}}$ | $\dfrac{11\,qL^4}{120\,EI_{ref}}$ |
-| **Simplemente apoyada** con carga uniforme $q$ | $\dfrac{qL^2}{8}$ | $\dfrac{qL^3}{24\,EI_{ref}}$ | $\dfrac{5\,qL^4}{384\,EI_{ref}}$ |
-| **Simplemente apoyada** con carga puntual $P$ central | $\dfrac{PL}{4}$ | $\dfrac{PL^2}{16\,EI_{ref}}$ | $\dfrac{PL^3}{48\,EI_{ref}}$ |
+El momento reducido, con $EI = 200 \times 10^9 \times 1{,}861 \times 10^{-4} = 3{,}722 \times 10^7\text{ N}\cdot\text{m}^2$ (en las unidades de la tabla, con $M$ en $\text{kN}\cdot\text{m}$):
 
-## 3. Problema 35: voladizo troncocónico con carga puntual
+$$\left(\frac{M}{EI}\right)_1 = \frac{2{,}0820}{3{,}722 \times 10^7} = 5{,}593 \times 10^{-8}$$
 
-**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{max}$, $|f|_{max}$ y $|\theta|_{max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro en el extremo libre.
+Como en el punto $0$ el momento es nulo, $(M/EI)_0 = 0$ y los valores provisionales de giro y deflexión, con $\theta'_0 = w'_0 = 0$, son:
 
-**Datos.** Voladizo de sección circular, con diámetro $3d$ en $x=0$ y $d$ en $x=L$, que varía de forma lineal. Carga concentrada $P$ en el extremo libre. El módulo $E$ es constante.
+$$\theta'_1 = 0 + 0{,}5(5{,}593 \times 10^{-8} + 0)(0{,}125) = 3{,}496 \times 10^{-9}$$
 
-<svg viewBox="0 0 640 265" style="max-width:640px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <defs>
-    <marker id="arrR35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-    <marker id="arrK35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
-    </marker>
-  </defs>
-  <polygon points="85,35 115,50 115,215 85,200" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
-  <path d="M 100,65 L 510,108 A 14 22 0 0 1 510,152 L 100,195 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.6"/>
-  <ellipse cx="100" cy="130" rx="22" ry="65" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
-  <ellipse cx="510" cy="130" rx="14" ry="22" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
-  <line x1="70" y1="130" x2="545" y2="130" stroke="#6b7280" stroke-dasharray="6,3,2,3"/>
-  <line x1="510" y1="45" x2="510" y2="105" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR35)"/>
-  <text x="505" y="38" font-size="14" font-weight="bold" fill="#dc2626">P</text>
-  <line x1="52" y1="65" x2="52" y2="195" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK35)" marker-end="url(#arrK35)"/>
-  <text x="26" y="135" font-size="13" fill="#111827">3d</text>
-  <line x1="542" y1="108" x2="542" y2="152" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK35)" marker-end="url(#arrK35)"/>
-  <text x="550" y="135" font-size="13" fill="#111827">d</text>
-  <line x1="100" y1="228" x2="510" y2="228" stroke="#111827" stroke-width="1.2" marker-start="url(#arrK35)" marker-end="url(#arrK35)"/>
-  <text x="300" y="246" font-size="13" fill="#111827">L</text>
-</svg>
+$$w'_1 = 0 + 0{,}5(3{,}496 \times 10^{-9} + 0)(0{,}125) = 2{,}185 \times 10^{-10}$$
 
-Figura 5: Enunciado del Problema 35: voladizo troncocónico de longitud $L$, con diámetro $3d$ en el empotramiento y $d$ en el extremo libre, y carga $P$ en el extremo libre.
+Para el giro inicial se necesita la deflexión provisional en el apoyo derecho, $w'(L) = 2{,}029 \times 10^{-6}$ (última fila de la tabla), de modo que $b = w'(L)/L = 2{,}029 \times 10^{-6}/5 = 4{,}058 \times 10^{-7}$ y $\theta_0 = -b$. Los valores corregidos son:
 
-**Paso 1: esquema y fuerzas internas.** Se coloca el eje $x$ desde el empotramiento y se corta la viga en la sección $x$ (Fig. 6a). El tramo libre tiene longitud $L-x$ y sobre él solo actúa $P$, aplicada en el extremo libre, a la distancia $L-x$ de la sección (Fig. 6b). El equilibrio de fuerzas y de momentos da:
+$$\theta_1 = \theta'_1 - b = 3{,}496 \times 10^{-9} - 4{,}058 \times 10^{-7} = -4{,}023 \times 10^{-7}$$
 
-$$V_x=P,\qquad M_x=P\,(L-x). \tag{35}$$
+$$w_1 = w'_1 - b\,x_1 = 2{,}185 \times 10^{-10} - 4{,}058 \times 10^{-7}(0{,}125) = -5{,}050 \times 10^{-8}$$
 
-El momento es máximo en el empotramiento, $x=0$:
+![Figura 7: Diagrama de giros y de deflexiones (unidades de la tabla)](imagen/fig7.png)
 
-$$M_{max}=P\,L. \tag{36}$$
+> **Observación física.** El máximo de $M/EI$ no coincide con el máximo de $M$. En la tabla, $M/EI$ alcanza su mayor valor ($\approx 2{,}255 \times 10^{-7}$) hacia $x \approx 1{,}375\text{ m}$, mientras que $M$ es máximo en $x = 2{,}875\text{ m}$: en esa zona la sección es más delgada y la curvatura crece. Además, $V_0 = 16{,}6719\text{ kN}$ difiere solo $0{,}03\%$ del valor analítico $q_2 L/6 = 16{,}6667\text{ kN}$ por la discretización del trapecio.
 
-<svg viewBox="0 0 680 340" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <text x="20" y="22" font-size="13" font-weight="bold" fill="#111827">(a) Corte en sección x</text>
-  <path d="M 45,50 L 365,84 A 10 16 0 0 1 365,116 L 45,150 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
-  <ellipse cx="45" cy="100" rx="16" ry="50" fill="#e5e7eb" stroke="#111827" stroke-width="1.5"/>
-  <ellipse cx="365" cy="100" rx="10" ry="16" fill="#d1d5db" stroke="#111827" stroke-width="1.5"/>
-  <ellipse cx="235" cy="100" rx="12" ry="30" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
-  <line x1="365" y1="35" x2="365" y2="82" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR35)"/>
-  <text x="360" y="28" font-size="13" font-weight="bold" fill="#dc2626">P</text>
-  <text x="135" y="166" font-size="12" fill="#111827">x</text>
-  <text x="290" y="166" font-size="12" fill="#111827">L − x</text>
-  <text x="20" y="198" font-size="13" font-weight="bold" fill="#111827">(b) Tramo libre en equilibrio</text>
-  <path d="M 235,230 L 365,244 A 10 16 0 0 1 365,276 L 235,290 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
-  <ellipse cx="235" cy="260" rx="12" ry="30" fill="#e5e7eb" stroke="#111827" stroke-width="1.5"/>
-  <ellipse cx="365" cy="260" rx="10" ry="16" fill="#d1d5db" stroke="#111827" stroke-width="1.5"/>
-  <line x1="235" y1="260" x2="235" y2="318" stroke="#111827" stroke-width="1.8" marker-end="url(#arrK35)"/>
-  <text x="212" y="325" font-size="12" fill="#111827">Vₓ</text>
-  <path d="M 210,235 A 25 25 0 0 0 210,285" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrK35)"/>
-  <text x="180" y="264" font-size="12" fill="#111827">Mₓ</text>
-  <line x1="365" y1="202" x2="365" y2="242" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR35)"/>
-  <text x="360" y="196" font-size="13" font-weight="bold" fill="#dc2626">P</text>
-  <text x="485" y="65" font-size="13" font-weight="bold" fill="#111827">(c) Sección x–x</text>
-  <circle cx="535" cy="165" r="55" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
-  <line x1="470" y1="165" x2="600" y2="165" stroke="#6b7280" stroke-dasharray="5,3"/>
-  <line x1="535" y1="100" x2="535" y2="230" stroke="#6b7280" stroke-dasharray="5,3"/>
-  <text x="472" y="252" font-size="12" fill="#111827">dₓ = d (3 − 2x/L)</text>
-</svg>
+**Resultados del ejemplo numérico:**
+* $V_0 = 16{,}6719\text{ kN}$, $M_{\max} = 32{,}0742\text{ kN}\cdot\text{m}$ en $x = 2{,}875\text{ m}$.
+* $\theta(0) = -4{,}058 \times 10^{-4}\text{ rad}$ y $\theta(L) = +2{,}697 \times 10^{-4}\text{ rad}$.
+* $\vert{}w\vert{}_{\max} = 5{,}045 \times 10^{-4}\text{ m} = 0{,}505\text{ mm}$ en $x \approx 2{,}21\text{–}2{,}25\text{ m}$, donde el giro se anula.
 
-Figura 6: Problema 35: (a) viga, coordenadas y corte en la sección $x$; (b) tramo libre en equilibrio con $V_x$ y $M_x$; (c) sección transversal $x$–$x$.
+---
 
-**Paso 2: variación de la sección.** El diámetro varía linealmente de $3d$ a $d$ a lo largo de $L$, es decir, disminuye $2d$ en la longitud $L$:
+## 2. Problema 35: viga troncocónica con carga puntual en el extremo
 
-$$d_x=3d-\frac{2d}{L}x=d\left(3-\frac{2x}{L}\right). \tag{37}$$
+**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{\max}$, $|f|_{\max}$ y $|\theta|_{\max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro en el extremo libre.
 
-Comprobación: en $x=0$ da $3d$ y en $x=L$ da $d$. El área y el momento de inercia de la sección circular de diámetro $d_x$ son:
+![Figura 8: Enunciado del Problema 35: voladizo troncocónico de longitud L, diámetro 3d en el empotramiento y d en el extremo libre](imagen/fig8.png)
 
-$$A_x=\frac{\pi}{4}d_x^2=\frac{\pi}{4}d^2\left(3-\frac{2x}{L}\right)^2, \tag{38}$$
+**Datos.** Voladizo de sección circular, con diámetro $3d$ en $x = 0$ y $d$ en $x = L$ que varía de forma lineal. Carga concentrada $P$ en el extremo libre. Módulo $E$ constante.
 
-$$I_x=\frac{\pi}{64}d_x^4=\frac{\pi}{64}d^4\left(3-\frac{2x}{L}\right)^4. \tag{39}$$
+**Paso 1: esquema y fuerzas internas.** Se coloca el eje $x$ desde el empotramiento y se corta la viga en la sección $x$ (Fig. 9a). El tramo libre tiene longitud $L - x$ y sobre él solo actúa $P$ en el extremo libre, a distancia $L - x$ de la sección (Fig. 9b):
 
-Obsérvese el exponente 4 de $I_x$: el momento de inercia depende de la cuarta potencia del diámetro.
+$$V_x = P, \qquad M_x = P(L - x)$$
 
-**Paso 3: cálculo del esfuerzo.** La fibra extrema está a $y=d_x/2=\dfrac{d}{2}\left(3-\dfrac{2x}{L}\right)$. Entonces:
+El momento es máximo en el empotramiento, $x = 0$: $M_{\max} = PL$.
 
-$$\sigma=\frac{M\,y}{I}=\frac{M_x\,\dfrac{d}{2}\left(3-\dfrac{2x}{L}\right)}{\dfrac{\pi}{64}d^4\left(3-\dfrac{2x}{L}\right)^4}. \tag{40}$$
+![Figura 9: Problema 35: (a) viga, coordenadas y corte en la sección x; (b) tramo libre en equilibrio; (c) sección transversal x-x](imagen/fig9.png)
 
-Agrupando constantes y potencias de $(3-2x/L)$:
+**Paso 2: variación de la sección.** El diámetro varía linealmente de $3d$ a $d$ a lo largo de $L$:
 
-$$\sigma=\frac{32\,M_x}{\pi d^3\left(3-\dfrac{2x}{L}\right)^3}=\frac{32\,P\,(L-x)}{\pi d^3\left(3-\dfrac{2x}{L}\right)^3}. \tag{41}$$
+$$d_x = 3d - \frac{2d}{L}x = d\left(3 - \frac{2x}{L}\right)$$
 
-Extrayendo $L$ del numerador, $L-x=L(1-x/L)$:
+$$A_x = \frac{\pi}{4}d_x^2 = \frac{\pi}{4}d^2\left(3 - \frac{2x}{L}\right)^2, \qquad I_x = \frac{\pi}{64}d_x^4 = \frac{\pi}{64}d^4\left(3 - \frac{2x}{L}\right)^4$$
 
-$$\sigma_x=\frac{32\,PL}{\pi d^3}\cdot\frac{1-\dfrac{x}{L}}{\left(3-\dfrac{2x}{L}\right)^3}. \tag{42}$$
+**Paso 3: cálculo del esfuerzo.** La fibra extrema está a $y = d_x/2 = \frac{d}{2}(3 - 2x/L)$. Entonces:
 
-Con $\alpha=x/L$ se define el esfuerzo adimensional, dividiendo entre la constante $32PL/(\pi d^3)$ (Tabla 4 y Fig. 7):
+$$\sigma_x = \frac{M_x y}{I_x} = \frac{P(L - x)\,\frac{d}{2}\left(3 - \frac{2x}{L}\right)}{\frac{\pi}{64}d^4\left(3 - \frac{2x}{L}\right)^4} = \frac{32PL}{\pi d^3} \cdot \frac{1 - \frac{x}{L}}{\left(3 - \frac{2x}{L}\right)^3}$$
 
-$$\sigma'=\frac{\sigma_x}{\dfrac{32PL}{\pi d^3}}=\frac{1-\alpha}{(3-2\alpha)^3},\qquad 0\le\alpha\le1. \tag{43}$$
+Con $\alpha = x/L$ se define el esfuerzo adimensional dividiendo entre $32PL/(\pi d^3)$:
 
-**Tabla 4:** Problema 35: perfil de esfuerzos $\sigma'(\alpha)$
+$$\sigma'(\alpha) = \frac{\sigma_x}{32PL/(\pi d^3)} = \frac{1 - \alpha}{(3 - 2\alpha)^3}, \qquad 0 \le \alpha \le 1$$
 
-| $\alpha$ | 0 | 0,25 | 0,50 | 0,75 | 0,90 | 1,00 |
-|---|---|---|---|---|---|---|
-| $\sigma'$ | 0,0370 | 0,0480 | 0,0625 | 0,0741 | 0,0579 | 0 |
+| $\alpha$ | $0$ | $0{,}25$ | $0{,}50$ | $0{,}75$ | $0{,}90$ | $1{,}00$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\sigma'$ | $0{,}0370$ | $0{,}0480$ | $0{,}0625$ | $0{,}0741$ | $0{,}0579$ | $0$ |
 
-<svg viewBox="0 0 600 240" style="max-width:600px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <line x1="70" y1="195" x2="540" y2="195" stroke="#111827" stroke-width="1.4"/>
-  <line x1="70" y1="195" x2="70" y2="25" stroke="#111827" stroke-width="1.4"/>
-  <text x="546" y="199" font-size="12" fill="#111827">α = x/L</text>
-  <text x="20" y="20" font-size="12" fill="#111827">σ' = σ / (32PL/πd³)</text>
-  <path d="M 70,125 C 210,105 340,65 407,55 C 445,50 480,105 510,195" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
-  <circle cx="407" cy="55" r="4.5" fill="#dc2626"/>
-  <text x="335" y="42" font-size="12" font-weight="bold" fill="#dc2626">máximo: α = 3/4, σ' = 2/27</text>
-  <circle cx="70" cy="125" r="4" fill="#111827"/>
-  <text x="80" y="138" font-size="12" fill="#111827">empotramiento: σ' = 1/27</text>
-  <text x="65" y="212" font-size="11" fill="#374151">0</text>
-  <text x="285" y="212" font-size="11" fill="#374151">0,50</text>
-  <text x="400" y="212" font-size="11" fill="#374151">0,75</text>
-  <text x="505" y="212" font-size="11" fill="#374151">1,00</text>
-</svg>
+![Figura 10: Problema 35: perfil de esfuerzos adimensionales. El máximo ocurre en alpha = 3/4 y cae a cero en el extremo libre](imagen/fig10.png)
 
-Figura 7: Problema 35: perfil de esfuerzos $\sigma'(\alpha)$. El esfuerzo crece desde el empotramiento, alcanza su máximo en $\alpha=3/4$ y cae a cero en el extremo libre.
+**Paso 4: sección del esfuerzo máximo.** Derivando $\sigma'(\alpha)$ con la regla del producto:
 
-**Paso 4: sección del esfuerzo máximo.** El perfil no es monótono: el momento disminuye con $x$, pero la sección se adelgaza y su módulo resistente disminuye aún más rápido. Derivando (43) con la regla del producto:
+$$\frac{d\sigma'}{d\alpha} = -(3 - 2\alpha)^{-3} + (1 - \alpha)(-3)(3 - 2\alpha)^{-4}(-2) = \frac{3 - 4\alpha}{(3 - 2\alpha)^4} = 0 \implies \alpha = \frac{3}{4} \quad \left(x = \frac{3L}{4}\right)$$
 
-$$\frac{d\sigma'}{d\alpha}=-(3-2\alpha)^{-3}+(1-\alpha)(-3)(3-2\alpha)^{-4}(-2)=(3-2\alpha)^{-4}\Big[-(3-2\alpha)+6(1-\alpha)\Big]=\frac{3-4\alpha}{(3-2\alpha)^4}. \tag{44}$$
+En $\alpha = 3/4$, $\sigma' = \frac{1/4}{(3/2)^3} = \frac{2}{27}$, de donde:
 
-La derivada se anula en:
+$$\sigma_{\max} = \frac{32PL}{\pi d^3} \cdot \frac{2}{27} = \frac{64PL}{27\pi d^3} \approx 0{,}7545\,\frac{PL}{d^3}$$
 
-$$3-4\alpha=0\ \Rightarrow\ \alpha=\frac34\quad\left(x=\frac{3L}{4}\right). \tag{45}$$
+**Paso 5: cálculo del giro.** Sustituyendo $M_x$ e $I_x$, con $u = x/L$ y $w = 3 - 2u$ ($du = -dw/2$, límites de $w = 1$ a $w = 3$ al invertirlos):
 
-En ese punto $\sigma'=\dfrac{1/4}{(3/2)^3}=\dfrac{2}{27}$, de donde:
+$$\theta = \frac{64PL^2}{E\pi d^4}\int_0^1 \frac{1 - u}{(3 - 2u)^4}\,du = \frac{64PL^2}{E\pi d^4} \cdot \frac{1}{4}\int_1^3 \left(w^{-3} - w^{-4}\right)dw = \frac{160}{81}\frac{PL^2}{E\pi d^4} \approx 0{,}6287\,\frac{PL^2}{Ed^4}\text{ rad}$$
 
-$$\sigma_{max}=\frac{32PL}{\pi d^3}\cdot\frac{2}{27}=\frac{64\,PL}{27\,\pi\,d^3}\approx0{,}7545\,\frac{PL}{d^3}. \tag{46}$$
+**Paso 6: cálculo de la deflexión.** Con el brazo $L - x = L(1 - u)$ y $w = 3 - 2u$:
 
-**Paso 5: cálculo del giro.** Se sustituye en (32) el momento $M_x=P(L-x)$ y la inercia $I_x$:
+$$\delta_{\max} = \frac{64PL^3}{E\pi d^4}\int_0^1 \frac{(1 - u)^2}{(3 - 2u)^4}\,du = \frac{64PL^3}{E\pi d^4} \cdot \frac{1}{8}\int_1^3 \left(w^{-2} - 2w^{-3} + w^{-4}\right)dw = \frac{64}{81}\frac{PL^3}{E\pi d^4} \approx 0{,}2515\,\frac{PL^3}{Ed^4}$$
 
-$$\theta=\int_0^L\frac{P\,(L-x)}{E\,\dfrac{\pi}{64}d^4\left(3-\dfrac{2x}{L}\right)^4}\,dx=\frac{64\,P}{E\pi d^4}\int_0^L\frac{L-x}{\left(3-\dfrac{2x}{L}\right)^4}\,dx. \tag{47}$$
+**Paso 7: comparación con la viga de sección constante.** La viga de referencia es un cilindro de diámetro $3d$ ($I_{\text{ref}} = 81\pi d^4/64$):
 
-Con el cambio de variable adimensional $u=x/L$, $du=dx/L$:
+$$\sigma_{\text{ref}} = \frac{32PL}{27\pi d^3}, \qquad \theta_{\text{ref}} = \frac{32}{81}\frac{PL^2}{E\pi d^4}, \qquad \delta_{\text{ref}} = \frac{64}{243}\frac{PL^3}{E\pi d^4}$$
 
-$$\theta=\frac{64\,PL^2}{E\pi d^4}\int_0^1\frac{1-u}{(3-2u)^4}\,du. \tag{48}$$
+$$\frac{\sigma_{\max}}{\sigma_{\text{ref}}} = 2, \qquad \frac{\delta_{\max}}{\delta_{\text{ref}}} = 3, \qquad \frac{\theta}{\theta_{\text{ref}}} = 5$$
 
-Resolviendo con $w=3-2u$ ($1-u=\frac{w-1}{2}$ y $du=-\frac{dw}{2}$, límites invertidos de $w=1$ a $w=3$):
+**Resultados del Problema 35:**
+* Sección del esfuerzo máximo: $x = \frac{3L}{4}$, con $\sigma_{\max} = \frac{64PL}{27\pi d^3}$ ($2$ veces el de la viga constante).
+* Deflexión máxima (extremo libre): $\delta_{\max} = \frac{64}{81}\frac{PL^3}{E\pi d^4} \approx 0{,}2515\,\frac{PL^3}{Ed^4}$ ($3$ veces).
+* Giro en el extremo libre: $\theta = \frac{160}{81}\frac{PL^2}{E\pi d^4} \approx 0{,}6287\,\frac{PL^2}{Ed^4}\text{ rad}$ ($5$ veces).
 
-$$\int_0^1\frac{1-u}{(3-2u)^4}\,du=\frac14\int_1^3\frac{w-1}{w^4}\,dw=\frac14\int_1^3\left(w^{-3}-w^{-4}\right)dw=\frac14\left[-\frac{1}{2w^2}+\frac{1}{3w^3}\right]_1^3. \tag{49}$$
+---
 
-$$\int_0^1\frac{1-u}{(3-2u)^4}\,du=\frac{5}{162}. \tag{50}$$
+## 3. Problema 36: viga rectangular de altura variable con carga uniforme y puntual
 
-Entonces:
+**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{\max}$, $|f|_{\max}$ y $|\theta|_{\max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro en el extremo libre.
 
-$$\theta=\frac{64\cdot5}{162}\frac{PL^2}{E\pi d^4}=\frac{160}{81}\frac{PL^2}{E\pi d^4}\approx0{,}6287\,\frac{PL^2}{Ed^4}\ \text{rad}. \tag{51}$$
+![Figura 11: Enunciado del Problema 36: voladizo rectangular de ancho b constante, altura 3h en el empotramiento y h en el extremo libre](imagen/fig11.png)
 
-**Paso 6: cálculo de la deflexión.** Se aplica (33), con el brazo $L-x$:
+**Datos.** Voladizo de longitud $L$ y sección rectangular de ancho $b$ constante, cuya altura disminuye linealmente de $3h$ a $h$. Carga uniforme $q$ sobre toda la longitud y carga concentrada $P = 3qL$ en el extremo libre.
 
-$$\delta=\int_0^L(L-x)\frac{P\,(L-x)}{E\,\dfrac{\pi}{64}d^4\left(3-\dfrac{2x}{L}\right)^4}\,dx=\frac{64\,P}{E\pi d^4}\int_0^L\frac{(L-x)^2}{\left(3-\dfrac{2x}{L}\right)^4}\,dx. \tag{52}$$
+**Paso 1: esquema y fuerzas internas.** Cortando en la sección $x$ (Fig. 12), el tramo libre de longitud $L - x$ soporta $q(L - x)$ aplicada a $(L - x)/2$ y $3qL$ aplicada a $L - x$:
 
-Con $u=x/L$:
+$$V_x = q(L - x) + 3qL = qL\left(4 - \frac{x}{L}\right)$$
 
-$$\delta=\frac{64\,PL^3}{E\pi d^4}\int_0^1\frac{(1-u)^2}{(3-2u)^4}\,du. \tag{53}$$
+$$M_x = 3qL(L - x) + \frac{1}{2}q(L - x)^2 = qL^2\left[3\left(1 - \frac{x}{L}\right) + \frac{1}{2}\left(1 - \frac{x}{L}\right)^2\right]$$
 
-Con $w=3-2u$, $(1-u)^2=\frac{(w-1)^2}{4}$, la integral vale $\frac{1}{81}$:
+En el empotramiento ($x = 0$): $M_{\max} = 3{,}5\,qL^2$.
 
-$$\int_0^1\frac{(1-u)^2}{(3-2u)^4}\,du=\frac18\int_1^3\frac{(w-1)^2}{w^4}\,dw=\frac18\int_1^3\left(w^{-2}-2w^{-3}+w^{-4}\right)dw=\frac18\left[-\frac1w+\frac1{w^2}-\frac1{3w^3}\right]_1^3. \tag{54}$$
+**Paso 2: variación del peralte.**
 
-$$\delta_{max}=\frac{64}{81}\frac{PL^3}{E\pi d^4}\approx0{,}2515\,\frac{PL^3}{Ed^4}. \tag{55}$$
+$$h_x = 3h - \frac{2h}{L}x = h\left(3 - \frac{2x}{L}\right), \qquad I_x = \frac{1}{12}b h_x^3 = \frac{bh^3}{12}\left(3 - \frac{2x}{L}\right)^3$$
 
-**Paso 7: comparación con la viga de sección constante ($D = 3d$, $I_{ref}=\dfrac{81\pi d^4}{64}$).**
+**Paso 3: cálculo del esfuerzo normal.** Con $c = h_x/2$ y $\alpha = x/L$:
 
-$$\sigma_{ref}=\frac{32\,PL}{\pi(3d)^3}=\frac{32\,PL}{27\,\pi d^3}, \tag{56}$$
+$$\sigma_x = \frac{6M_x}{bh_x^2} = \frac{6qL^2}{bh^2} \cdot \frac{3(1 - \alpha) + \frac{1}{2}(1 - \alpha)^2}{(3 - 2\alpha)^2} \implies \sigma'(\alpha) = \frac{\sigma_x}{6qL^2/(bh^2)} = \frac{(1 - \alpha)(7 - \alpha)}{2(3 - 2\alpha)^2}, \quad 0 \le \alpha \le 1$$
 
-$$\theta_{ref}=\frac{PL^2}{2EI_{ref}}=\frac{32}{81}\frac{PL^2}{E\pi d^4}, \tag{57}$$
+| $\alpha$ | $0$ | $0{,}2$ | $0{,}4$ | $0{,}6$ | $0{,}8$ | $1{,}0$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\sigma'$ | $0{,}3889$ | $0{,}4024$ | $0{,}4091$ | $0{,}3951$ | $0{,}3163$ | $0$ |
 
-$$\delta_{ref}=\frac{PL^3}{3EI_{ref}}=\frac{64}{243}\frac{PL^3}{E\pi d^4}. \tag{58}$$
+![Figura 12: Problema 36: (a) viga, cargas y corte en la sección x; (b) tramo libre en equilibrio; (c) sección rectangular x-x](imagen/fig12.png)
 
-Las razones respecto a la viga prismática de referencia son:
+**Paso 4: sección del esfuerzo máximo.** Derivando $\sigma' = \frac{7 - 8\alpha + \alpha^2}{2(3 - 2\alpha)^2}$ por la regla del cociente:
 
-$$\frac{\sigma_{max}}{\sigma_{ref}}=\frac{64/27}{32/27}=2,\qquad\frac{\delta_{max}}{\delta_{ref}}=\frac{64/81}{64/243}=3,\qquad\frac{\theta}{\theta_{ref}}=\frac{160/81}{32/81}=5. \tag{59}$$
+$$\frac{d\sigma'}{d\alpha} = \frac{(3 - 2\alpha)(8 - 20\alpha)}{4(3 - 2\alpha)^4} = \frac{2 - 5\alpha}{(3 - 2\alpha)^3} = 0 \implies \alpha = \frac{2}{5} \quad (x = 0{,}4L)$$
 
-## 4. Problema 36: voladizo de altura variable con carga uniforme y puntual
+En ese punto, $\sigma'(0{,}4) = \frac{(0{,}6)(6{,}6)}{2(2{,}2)^2} = \frac{9}{22}$, por tanto:
 
-**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{max}$, $|f|_{max}$ y $|\theta|_{max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro en el extremo libre.
+$$\sigma_{\max} = \frac{6qL^2}{bh^2} \cdot \frac{9}{22} = \frac{27qL^2}{11bh^2} \approx 2{,}455\,\frac{qL^2}{bh^2}$$
 
-**Datos y supuesto.** Voladizo de longitud $L$ y sección rectangular de ancho $b$ constante y altura que disminuye linealmente de $3h$ a $h$. Carga uniforme $q$ sobre toda la longitud y carga concentrada $P=3qL$ en el extremo libre.
+![Figura 13: Problema 36: perfil de esfuerzos adimensionales. El máximo está en alpha = 2/5](imagen/fig13.png)
 
-<svg viewBox="0 0 640 285" style="max-width:640px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <polygon points="80,55 118,75 118,245 80,225" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
-  <polygon points="100,80 510,122 548,100 138,58" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
-  <polygon points="510,122 548,100 548,144 510,166" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
-  <polygon points="100,80 510,122 510,166 100,208" fill="#f3f4f6" stroke="#111827" stroke-width="1.6"/>
-  <line x1="119" y1="35" x2="529" y2="35" stroke="#1d4ed8" stroke-width="1.8"/>
-  <line x1="130" y1="35" x2="130" y2="68" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
-  <line x1="195" y1="35" x2="195" y2="75" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
-  <line x1="260" y1="35" x2="260" y2="82" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
-  <line x1="325" y1="35" x2="325" y2="89" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
-  <line x1="390" y1="35" x2="390" y2="96" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
-  <line x1="455" y1="35" x2="455" y2="103" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrB)"/>
-  <text x="290" y="25" font-size="13" font-weight="bold" fill="#1d4ed8">q</text>
-  <line x1="529" y1="22" x2="529" y2="108" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR35)"/>
-  <text x="536" y="34" font-size="13" font-weight="bold" fill="#dc2626">P = 3qL</text>
-  <text x="48" y="148" font-size="13" fill="#111827">3h</text>
-  <text x="560" y="130" font-size="13" fill="#111827">h</text>
-  <text x="300" y="255" font-size="13" fill="#111827">L</text>
-</svg>
+**Paso 5: cálculo del giro.** Con $u = x/L$ y $w = 3 - 2u$ (límites $w = 1$ a $3$):
 
-Figura 8: Enunciado del Problema 36: voladizo de sección rectangular, con altura $3h$ en el empotramiento y $h$ en el extremo libre, carga uniforme $q$ en toda la longitud $L$ y carga concentrada $P=3qL$ en el extremo libre.
+$$\theta = \frac{6qL^3}{Ebh^3}\int_0^1 \frac{(1 - u)(7 - u)}{(3 - 2u)^3}\,du = \frac{6qL^3}{8Ebh^3}\int_1^3 \left(\frac{1}{w} + \frac{10}{w^2} - \frac{11}{w^3}\right)dw = \left(\frac{3}{4}\ln 3 + \frac{4}{3}\right)\frac{qL^3}{Ebh^3} \approx 2{,}157\,\frac{qL^3}{Ebh^3}\text{ rad}$$
 
-**Paso 1: esquema y fuerzas internas.** Se corta la viga en la sección $x$ (Fig. 9). El tramo libre, de longitud $L-x$, soporta la carga uniforme $q$ sobre esa longitud (resultante $q(L-x)$, aplicada a $(L-x)/2$ de la sección) y la carga concentrada $3qL$ en el extremo, a la distancia $L-x$. Las fuerzas internas son:
+**Paso 6: cálculo de la deflexión.** Con el brazo $L - x = L(1 - u)$ y $w = 3 - 2u$:
 
-$$V_x=q\,(L-x)+3qL=4qL-q\,x=qL\left(4-\frac{x}{L}\right), \tag{60}$$
+$$\delta_{\max} = \frac{6qL^4}{Ebh^3}\int_0^1 \frac{(1 - u)^2(7 - u)}{(3 - 2u)^3}\,du = \frac{6qL^4}{16Ebh^3}\int_1^3 \left(1 + \frac{9}{w} - \frac{21}{w^2} + \frac{11}{w^3}\right)dw = \left(\frac{27}{8}\ln 3 - \frac{8}{3}\right)\frac{qL^4}{Ebh^3} \approx 1{,}041\,\frac{qL^4}{Ebh^3}$$
 
-$$M_x=3qL(L-x)+\frac12q\,(L-x)^2=qL^2\left[3\left(1-\frac{x}{L}\right)+\frac12\left(1-\frac{x}{L}\right)^2\right]. \tag{61}$$
+**Paso 7: comparación con la viga de sección constante.** Con altura $3h$ constante ($I_{\text{ref}} = 9bh^3/4$):
 
-En el empotramiento ($x=0$): $M_{max}=3{,}5\,qL^2$. En el extremo libre ($x=L$): $M=0$.
+$$\sigma_{\text{ref}} = \frac{7qL^2}{3bh^2}, \qquad \theta_{\text{ref}} = \frac{20}{27}\frac{qL^3}{Ebh^3}, \qquad \delta_{\text{ref}} = \frac{1}{2}\frac{qL^4}{Ebh^3}$$
 
-<svg viewBox="0 0 680 340" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <text x="20" y="22" font-size="13" font-weight="bold" fill="#111827">(a) Viga 3D y corte en x</text>
-  <polygon points="45,60 365,92 395,75 75,43" fill="#e5e7eb" stroke="#111827" stroke-width="1.4"/>
-  <polygon points="45,60 365,92 365,124 45,156" fill="#f3f4f6" stroke="#111827" stroke-width="1.4"/>
-  <polygon points="365,92 395,75 395,107 365,124" fill="#d1d5db" stroke="#111827" stroke-width="1.4"/>
-  <line x1="60" y1="28" x2="380" y2="28" stroke="#1d4ed8" stroke-width="1.6"/>
-  <line x1="380" y1="18" x2="380" y2="82" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR35)"/>
-  <text x="386" y="28" font-size="12" font-weight="bold" fill="#dc2626">3qL</text>
-  <polygon points="235,79 265,62 265,119 235,136" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
-  <text x="135" y="172" font-size="12" fill="#111827">x</text>
-  <text x="290" y="172" font-size="12" fill="#111827">L − x</text>
-  <text x="20" y="202" font-size="13" font-weight="bold" fill="#111827">(b) Tramo libre en equilibrio</text>
-  <polygon points="235,235 365,248 395,231 265,218" fill="#e5e7eb" stroke="#111827" stroke-width="1.4"/>
-  <polygon points="235,235 365,248 365,280 235,293" fill="#f3f4f6" stroke="#111827" stroke-width="1.4"/>
-  <polygon points="365,248 395,231 395,263 365,280" fill="#d1d5db" stroke="#111827" stroke-width="1.4"/>
-  <line x1="235" y1="264" x2="235" y2="320" stroke="#111827" stroke-width="1.8" marker-end="url(#arrK35)"/>
-  <text x="212" y="325" font-size="12" fill="#111827">Vₓ</text>
-  <path d="M 210,240 A 24 24 0 0 0 210,288" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrK35)"/>
-  <text x="180" y="268" font-size="12" fill="#111827">Mₓ</text>
-  <line x1="380" y1="196" x2="380" y2="238" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR35)"/>
-  <text x="386" y="206" font-size="12" font-weight="bold" fill="#dc2626">3qL</text>
-  <text x="485" y="65" font-size="13" font-weight="bold" fill="#111827">(c) Sección x–x</text>
-  <rect x="495" y="95" width="75" height="125" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
-  <text x="470" y="162" font-size="12" fill="#111827">hₓ</text>
-  <text x="528" y="238" font-size="12" fill="#111827">b</text>
-  <text x="472" y="260" font-size="12" fill="#111827">hₓ = h (3 − 2x/L)</text>
-</svg>
+$$\frac{\sigma_{\max}}{\sigma_{\text{ref}}} = \frac{81}{77} \approx 1{,}05, \qquad \frac{\delta_{\max}}{\delta_{\text{ref}}} = 2\left(\frac{27}{8}\ln 3 - \frac{8}{3}\right) \approx 2{,}08, \qquad \frac{\theta}{\theta_{\text{ref}}} = \frac{27}{20}\left(\frac{3}{4}\ln 3 + \frac{4}{3}\right) \approx 2{,}91$$
 
-Figura 9: Problema 36: (a) viga, cargas y corte en la sección $x$; (b) tramo libre en equilibrio con $V_x$ y $M_x$; (c) sección rectangular $x$–$x$.
+**Resultados del Problema 36:**
+* Sección del esfuerzo máximo: $x = 0{,}4L$, con $\sigma_{\max} = \frac{27qL^2}{11bh^2}$ ($\approx 1{,}05$ veces).
+* Deflexión máxima (extremo libre): $\delta_{\max} = \left(\frac{27}{8}\ln 3 - \frac{8}{3}\right)\frac{qL^4}{Ebh^3} \approx 1{,}041\,\frac{qL^4}{Ebh^3}$ ($\approx 2{,}08$ veces).
+* Giro en el extremo libre: $\theta = \left(\frac{3}{4}\ln 3 + \frac{4}{3}\right)\frac{qL^3}{Ebh^3} \approx 2{,}157\,\frac{qL^3}{Ebh^3}\text{ rad}$ ($\approx 2{,}91$ veces).
 
-**Paso 2: variación del peralte.** La altura disminuye linealmente de $3h$ a $h$:
+---
 
-$$h_x=3h-\frac{2h}{L}x=h\left(3-\frac{2x}{L}\right). \tag{62}$$
+## 4. Problema 37: viga troncocónica en voladizo con carga triangular
 
-El momento de inercia del rectángulo varía con el cubo de la altura:
+**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{\max}$, $|f|_{\max}$ y $|\theta|_{\max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro máximo.
 
-$$I_x=\frac1{12}b\,h_x^3=\frac1{12}b\,h^3\left(3-\frac{2x}{L}\right)^3. \tag{63}$$
+![Figura 14: Enunciado del Problema 37: voladizo troncocónico con carga triangular creciente de 0 a q hacia el extremo libre](imagen/fig14.png)
 
-**Paso 3: cálculo del esfuerzo normal.** Con $c=h_x/2$, el esfuerzo extremo es:
+**Datos.** Voladizo de sección circular, diámetro $3d$ en $x = 0$ y $d$ en $x = L$. Carga distribuida triangular $q(x) = q(x/L)$ hacia abajo. Módulo $E$ constante.
 
-$$\sigma=\frac{M_x\,c}{I_x}=\frac{M_x\,(h_x/2)}{b\,h_x^3/12}=\frac{6\,M_x}{b\,h_x^2}. \tag{64}$$
+**Paso 1: esquema y fuerzas internas.** Sobre el tramo libre $[x, L]$ actúa una carga trapezoidal que pasa de $q(x/L)$ en el corte a $q$ en el extremo libre (Fig. 15b). Descomponiendo el trapecio en rectángulo y triángulo:
 
-Sustituyendo $h_x$ y $M_x$ de (61):
+$$V_x = \frac{qx(L - x)}{L} + \frac{q(L - x)^2}{2L} = \frac{qL}{2}\left[1 - \left(\frac{x}{L}\right)^2\right]$$
 
-$$\sigma=\frac{6\,qL^2}{b\,h^2}\cdot\frac{3\left(1-\dfrac{x}{L}\right)+\dfrac12\left(1-\dfrac{x}{L}\right)^2}{\left(3-\dfrac{2x}{L}\right)^2}. \tag{65}$$
+$$M_x = \frac{qx(L - x)^2}{2L} + \frac{q(L - x)^3}{3L} = \frac{qL^2}{6}\left(1 - \frac{x}{L}\right)^2\left(2 + \frac{x}{L}\right)$$
 
-Con $\alpha=x/L$, se define el esfuerzo adimensional (Tabla 5 y Fig. 10):
+En el empotramiento ($x = 0$): $M_{\max} = qL^2/3$.
 
-$$\sigma'=\frac{\sigma}{\dfrac{6\,qL^2}{b\,h^2}}=\frac{3(1-\alpha)+\dfrac12(1-\alpha)^2}{(3-2\alpha)^2}. \tag{66}$$
+**Paso 2: variación de la sección.**
 
-$$\sigma'=\frac{6(1-\alpha)+(1-\alpha)^2}{2(3-2\alpha)^2}=\frac{(1-\alpha)\big[6+(1-\alpha)\big]}{2(3-2\alpha)^2}=\frac{(1-\alpha)(7-\alpha)}{2(3-2\alpha)^2},\qquad0\le\alpha\le1. \tag{67}$$
+$$d_x = d\left(3 - \frac{2x}{L}\right), \qquad A_x = \frac{\pi}{4}d^2\left(3 - \frac{2x}{L}\right)^2, \qquad I_x = \frac{\pi}{64}d^4\left(3 - \frac{2x}{L}\right)^4$$
 
-**Tabla 5:** Problema 36: perfil de esfuerzos $\sigma'(\alpha)$
+**Paso 3: cálculo del esfuerzo.** Con $y = d_x/2$ y $\alpha = x/L$:
 
-| $\alpha$ | 0 | 0,2 | 0,4 | 0,6 | 0,8 | 1,0 |
-|---|---|---|---|---|---|---|
-| $\sigma'$ | 0,3889 | 0,4024 | 0,4091 | 0,3951 | 0,3163 | 0 |
+$$\sigma_x = \frac{32qL^2}{\pi d^3} \cdot \frac{(1 - x/L)^2(2 + x/L)}{6(3 - 2x/L)^3} \implies \sigma'(\alpha) = \frac{\sigma_x}{32qL^2/(\pi d^3)} = \frac{(1 - \alpha)^2(2 + \alpha)}{6(3 - 2\alpha)^3}, \quad 0 \le \alpha \le 1$$
 
-**Paso 4: sección del esfuerzo máximo.** Derivando (67) mediante la regla del cociente:
+| $\alpha$ | $0$ | $0{,}20$ | $1/3$ | $0{,}50$ | $0{,}75$ | $1{,}00$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\sigma'$ | $0{,}01235$ | $0{,}01335$ | $0{,}01361$ | $0{,}01302$ | $0{,}00849$ | $0$ |
 
-$$\frac{d\sigma'}{d\alpha}=\frac{N'D-ND'}{D^2}=\frac{(3-2\alpha)\Big[2(-8+2\alpha)(3-2\alpha)+8(7-8\alpha+\alpha^2)\Big]}{4(3-2\alpha)^4}=\frac{(3-2\alpha)(8-20\alpha)}{4(3-2\alpha)^4}=\frac{2-5\alpha}{(3-2\alpha)^3}. \tag{68}$$
+![Figura 15: Problema 37: (a) viga, coordenadas y corte en la sección x; (b) tramo libre en equilibrio; (c) sección transversal x-x](imagen/fig15.png)
 
-La derivada se anula en:
+**Paso 4: sección del esfuerzo máximo.** Derivando $\sigma'(\alpha)$:
 
-$$2-5\alpha=0\ \Rightarrow\ \alpha=\frac25\quad(x=0{,}4L), \tag{69}$$
+$$\frac{d\sigma'}{d\alpha} = \frac{(1 - \alpha)(1 - 3\alpha)}{2(3 - 2\alpha)^4} = 0 \implies \alpha = \frac{1}{3} \quad \left(x = \frac{L}{3}\right)$$
 
-En ese punto:
+En $\alpha = 1/3$, $\sigma'(1/3) = \frac{2}{147}$, por tanto:
 
-$$\sigma'=\frac{(0{,}6)(6{,}6)}{2\,(2{,}2)^2}=\frac{3{,}96}{9{,}68}=\frac9{22}, \tag{70}$$
+$$\sigma_{\max} = \frac{32qL^2}{\pi d^3} \cdot \frac{2}{147} = \frac{64qL^2}{147\pi d^3} \approx 0{,}1386\,\frac{qL^2}{d^3}$$
 
-$$\sigma_{max}=\frac{6\,qL^2}{b\,h^2}\cdot\frac9{22}=\frac{27\,qL^2}{11\,b\,h^2}\approx2{,}455\,\frac{qL^2}{bh^2}. \tag{71}$$
+![Figura 16: Problema 37: perfil de esfuerzos adimensionales. El máximo está en alpha = 1/3](imagen/fig16.png)
 
-Comparando con la viga prismática de altura $3h$ constante ($\sigma_{ref}=\frac{7\,qL^2}{3\,b\,h^2}$):
+**Paso 5: cálculo del giro.** Con $u = x/L$ y $w = 3 - 2u$ (límites $w = 1$ a $3$):
 
-$$\frac{\sigma_{max}}{\sigma_{ref}}=\frac{27/11}{7/3}=\frac{81}{77}\approx1{,}05. \tag{72}$$
+$$\theta = \frac{32qL^3}{3E\pi d^4}\int_0^1 \frac{(1 - u)^2(2 + u)}{(3 - 2u)^4}\,du = \frac{32qL^3}{48E\pi d^4}\int_1^3 \left(-\frac{1}{w} + \frac{9}{w^2} - \frac{15}{w^3} + \frac{7}{w^4}\right)dw = \left(\frac{256}{243} - \frac{2}{3}\ln 3\right)\frac{qL^3}{E\pi d^4} \approx 0{,}1022\,\frac{qL^3}{Ed^4}\text{ rad}$$
 
-<svg viewBox="0 0 600 240" style="max-width:600px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <line x1="70" y1="195" x2="540" y2="195" stroke="#111827" stroke-width="1.4"/>
-  <line x1="70" y1="195" x2="70" y2="25" stroke="#111827" stroke-width="1.4"/>
-  <text x="546" y="199" font-size="12" fill="#111827">α = x/L</text>
-  <text x="20" y="20" font-size="12" fill="#111827">σ' = σ / (6qL²/bh²)</text>
-  <path d="M 70,68 C 145,62 215,58 246,58 C 365,58 455,110 510,195" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
-  <circle cx="246" cy="58" r="4.5" fill="#dc2626"/>
-  <text x="195" y="44" font-size="12" font-weight="bold" fill="#dc2626">máximo: α = 2/5, σ' = 9/22</text>
-  <circle cx="70" cy="68" r="4" fill="#111827"/>
-  <text x="80" y="84" font-size="12" fill="#111827">empotramiento: σ' = 7/18</text>
-  <text x="65" y="212" font-size="11" fill="#374151">0</text>
-  <text x="238" y="212" font-size="11" fill="#374151">0,40</text>
-  <text x="505" y="212" font-size="11" fill="#374151">1,00</text>
-</svg>
+**Paso 6: cálculo de la deflexión.** Con el brazo $L - x = L(1 - u)$ y $w = 3 - 2u$:
 
-Figura 10: Problema 36: perfil de esfuerzos $\sigma'(\alpha)$.
+$$\delta_{\max} = \frac{32qL^4}{3E\pi d^4}\int_0^1 \frac{(1 - u)^3(2 + u)}{(3 - 2u)^4}\,du = \frac{32qL^4}{96E\pi d^4}\int_1^3 \left(-1 + \frac{10}{w} - \frac{24}{w^2} + \frac{22}{w^3} - \frac{7}{w^4}\right)dw = \left(\frac{10}{3}\ln 3 - \frac{848}{243}\right)\frac{qL^4}{E\pi d^4} \approx 0{,}05486\,\frac{qL^4}{Ed^4}$$
 
-**Paso 5: cálculo del giro.** Se sustituyen (61) y (63) en (32):
+**Paso 7: comparación con la viga de sección constante.** Cilindro de diámetro $3d$ ($I_{\text{ref}} = 81\pi d^4/64$):
 
-$$\theta=\int_0^L\frac{qL^2\left[3\left(1-\dfrac xL\right)+\dfrac12\left(1-\dfrac xL\right)^2\right]}{E\,\dfrac1{12}b\,h^3\left(3-\dfrac{2x}{L}\right)^3}\,dx. \tag{73}$$
+$$\sigma_{\text{ref}} = \frac{32qL^2}{81\pi d^3}, \qquad \theta_{\text{ref}} = \frac{8}{81}\frac{qL^3}{E\pi d^4}, \qquad \delta_{\text{ref}} = \frac{88}{1215}\frac{qL^4}{E\pi d^4}$$
 
-Con $u=x/L$ y $dx=L\,du$:
+$$\frac{\sigma_{\max}}{\sigma_{\text{ref}}} = \frac{54}{49} \approx 1{,}10, \qquad \frac{\delta_{\max}}{\delta_{\text{ref}}} = \frac{2025}{44}\ln 3 - \frac{530}{11} \approx 2{,}38, \qquad \frac{\theta}{\theta_{\text{ref}}} = \frac{32}{3} - \frac{27}{4}\ln 3 \approx 3{,}25$$
 
-$$\theta=\frac{12\,qL^3}{E\,b\,h^3}\int_0^1\frac{3(1-u)+\dfrac12(1-u)^2}{(3-2u)^3}\,du. \tag{74}$$
+**Resultados del Problema 37:**
+* Sección del esfuerzo máximo: $x = L/3$, con $\sigma_{\max} = \frac{64qL^2}{147\pi d^3} \approx 0{,}1386\,\frac{qL^2}{d^3}$ ($1{,}10$ veces).
+* Deflexión máxima (extremo libre): $\delta_{\max} = \left(\frac{10}{3}\ln 3 - \frac{848}{243}\right)\frac{qL^4}{E\pi d^4} \approx 0{,}05486\,\frac{qL^4}{Ed^4}$ ($2{,}38$ veces).
+* Giro máximo (extremo libre): $\theta = \left(\frac{256}{243} - \frac{2}{3}\ln 3\right)\frac{qL^3}{E\pi d^4} \approx 0{,}1022\,\frac{qL^3}{Ed^4}\text{ rad}$ ($3{,}25$ veces).
 
-$$\theta=\frac{6\,qL^3}{E\,b\,h^3}\int_0^1\frac{6(1-u)+(1-u)^2}{(3-2u)^3}\,du,\qquad6(1-u)+(1-u)^2=(1-u)(7-u). \tag{75}$$
+---
 
-Haciendo $w=3-2u$ se integra término a término:
+## 5. Problema 38: viga simplemente apoyada de altura variable con carga uniforme
 
-$$\int_0^1\frac{(1-u)(7-u)}{(3-2u)^3}\,du=\frac18\int_1^3\frac{w^2+10w-11}{w^3}\,dw=\frac18\int_1^3\left(\frac1w+\frac{10}{w^2}-\frac{11}{w^3}\right)dw=\frac18\left[\ln w-\frac{10}{w}+\frac{11}{2w^2}\right]_1^3. \tag{76}$$
+**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{\max}$, $|f|_{\max}$ y $|\theta|_{\max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro máximo.
 
-$$\theta=6\left(\frac{\ln3}8+\frac29\right)\frac{qL^3}{Ebh^3}=\left(\frac34\ln3+\frac43\right)\frac{qL^3}{Ebh^3}\approx2{,}157\,\frac{qL^3}{Ebh^3}\ \text{rad}. \tag{77}$$
+![Figura 17: Enunciado del Problema 38: viga simplemente apoyada rectangular de ancho b constante, altura h en los apoyos y 2h en el centro](imagen/fig17.png)
 
-**Paso 6: cálculo de la deflexión.** Aplicando (33) con el brazo $L-x=L(1-u)$ y $w=3-2u$:
+**Datos.** Viga simplemente apoyada de luz $L$ y sección rectangular de ancho $b$ constante, cuya altura crece linealmente de $h$ en los apoyos a $2h$ en el centro del claro ($x = L/2$). Carga uniforme $q$ en toda la longitud. Por simetría, basta analizar el tramo izquierdo $0 \le x \le L/2$.
 
-$$\delta=\frac{6\,qL^4}{E\,b\,h^3}\int_0^1\frac{(1-u)^2(7-u)}{(3-2u)^3}\,du. \tag{78}$$
+**Paso 1: esquema y fuerzas internas.** Reacciones $R_A = R_B = qL/2$ (Fig. 18a). En $x \in [0, L/2]$:
 
-$$\int_0^1\frac{(1-u)^2(7-u)}{(3-2u)^3}\,du=\frac1{16}\int_1^3\left(1+\frac9w-\frac{21}{w^2}+\frac{11}{w^3}\right)dw=\frac1{16}\left[w+9\ln w+\frac{21}{w}-\frac{11}{2w^2}\right]_1^3. \tag{79}$$
+$$V_x = \frac{qL}{2} - qx = \frac{qL}{2}\left(1 - \frac{2x}{L}\right), \qquad M_x = \frac{qL}{2}x - \frac{qx^2}{2} = \frac{qL^2}{2}\frac{x}{L}\left(1 - \frac{x}{L}\right)$$
 
-$$\delta_{max}=6\left(\frac9{16}\ln3-\frac49\right)\frac{qL^4}{Ebh^3}=\left(\frac{27}8\ln3-\frac83\right)\frac{qL^4}{Ebh^3}\approx1{,}041\,\frac{qL^4}{Ebh^3}. \tag{80}$$
+En el centro del claro ($x = L/2$): $M_{\max} = qL^2/8$.
 
-**Paso 7: comparación con la viga de sección constante ($b \times 3h$, $I_{ref}=\dfrac{9\,bh^3}4$).**
+**Paso 2: variación del peralte ($0 \le x \le L/2$).**
 
-$$\theta_{ref}=\frac{PL^2}{2EI_{ref}}+\frac{qL^3}{6EI_{ref}}=\left(\frac32+\frac16\right)\frac{qL^3}{EI_{ref}}=\frac{20}{27}\frac{qL^3}{Ebh^3}, \tag{81}$$
+$$h_x = h + \frac{2h - h}{L/2}x = h\left(1 + \frac{2x}{L}\right), \qquad I_x = \frac{1}{12}b h_x^3 = \frac{bh^3}{12}\left(1 + \frac{2x}{L}\right)^3$$
 
-$$\delta_{ref}=\frac{PL^3}{3EI_{ref}}+\frac{qL^4}{8EI_{ref}}=\left(1+\frac18\right)\frac{qL^4}{EI_{ref}}=\frac12\frac{qL^4}{Ebh^3}. \tag{82}$$
+**Paso 3: cálculo del esfuerzo normal.** Con $c = h_x/2$ y $\alpha = x/L$:
 
-$$\frac{\theta}{\theta_{ref}}=\frac{27}{20}\left(\frac34\ln3+\frac43\right)\approx2{,}91,\qquad\frac{\delta_{max}}{\delta_{ref}}=2\left(\frac{27}8\ln3-\frac83\right)\approx2{,}08. \tag{83}$$
+$$\sigma_x = \frac{6M_x}{bh_x^2} = \frac{6qL^2}{bh^2} \cdot \frac{(x/L)(1 - x/L)}{2(1 + 2x/L)^2} \implies \sigma'(\alpha) = \frac{\sigma_x}{6qL^2/(bh^2)} = \frac{\alpha(1 - \alpha)}{2(1 + 2\alpha)^2}, \quad 0 \le \alpha \le \frac{1}{2}$$
 
-## 5. Problema 37: voladizo troncocónico con carga triangular
+| $\alpha$ | $0$ | $0{,}10$ | $0{,}25$ | $0{,}40$ | $0{,}50$ | $0{,}75$ | $1{,}00$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\sigma'$ | $0$ | $0{,}03125$ | $0{,}04167$ | $0{,}03704$ | $0{,}03125$ | $0{,}04167$ | $0$ |
 
-**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{max}$, $|f|_{max}$ y $|\theta|_{max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro máximo.
+![Figura 18: Problema 38: (a) viga simétrica y corte en el tramo izquierdo; (b) tramo izquierdo en equilibrio; (c) sección rectangular x-x](imagen/fig18.png)
 
-**Datos.** Voladizo de sección circular, con diámetro $3d$ en $x=0$ y $d$ en $x=L$, que varía de forma lineal. Carga distribuida triangular $q(x)=q\,(x/L)$ hacia abajo. El módulo $E$ es constante.
+**Paso 4: secciones del esfuerzo máximo.** Derivando en $[0, 1/2]$:
 
-<svg viewBox="0 0 640 285" style="max-width:640px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <polygon points="85,65 115,80 115,245 85,230" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
-  <path d="M 100,95 L 510,138 A 14 22 0 0 1 510,182 L 100,225 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.6"/>
-  <ellipse cx="100" cy="160" rx="22" ry="65" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
-  <ellipse cx="510" cy="160" rx="14" ry="22" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
-  <polygon points="100,90 510,133 510,32" fill="#dbeafe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="1.6"/>
-  <line x1="182" y1="78" x2="182" y2="97" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="264" y1="67" x2="264" y2="106" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="346" y1="55" x2="346" y2="115" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="428" y1="44" x2="428" y2="124" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <line x1="510" y1="32" x2="510" y2="131" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <text x="520" y="38" font-size="14" font-weight="bold" fill="#1d4ed8">q</text>
-  <text x="48" y="165" font-size="13" fill="#111827">3d</text>
-  <text x="535" y="165" font-size="13" fill="#111827">d</text>
-  <text x="300" y="262" font-size="13" fill="#111827">L</text>
-</svg>
+$$\frac{d\sigma'}{d\alpha} = \frac{1 - 4\alpha}{2(1 + 2\alpha)^3} = 0 \implies \alpha = \frac{1}{4}$$
 
-Figura 11: Enunciado del Problema 37: voladizo troncocónico de longitud $L$, con diámetro $3d$ en el empotramiento y $d$ en el extremo libre, y carga triangular creciente de 0 a $q$ hacia el extremo libre.
+Por simetría, el máximo ocurre en $x = L/4$ y $x = 3L/4$, donde $\sigma' = 1/24$:
 
-**Paso 1: esquema y fuerzas internas.** Se corta la viga en la sección $x$ (Fig. 12a). El tramo libre tiene longitud $L-x$ y sobre él actúa una carga trapezoidal cuya intensidad pasa de $q\,(x/L)$ en el corte a $q$ en el extremo libre (Fig. 12b). Descomponiendo el trapecio en un rectángulo y un triángulo, el equilibrio da:
+$$\sigma_{\max} = \frac{6qL^2}{bh^2} \cdot \frac{1}{24} = \frac{qL^2}{4bh^2} = 0{,}2500\,\frac{qL^2}{bh^2}$$
 
-$$V_x=\frac{q\,x\,(L-x)}{L}+\frac{q\,(L-x)^2}{2L}=\frac{qL}2\left[1-\left(\frac xL\right)^2\right], \tag{84}$$
+![Figura 19: Problema 38: perfil simétrico de esfuerzos. Los máximos están en alpha = 1/4 y alpha = 3/4](imagen/fig19.png)
 
-$$M_x=\frac{q\,x\,(L-x)^2}{2L}+\frac{q\,(L-x)^3}{3L}=\frac{qL^2}6\left(1-\frac xL\right)^2\left(2+\frac xL\right). \tag{85}$$
+**Paso 5: cálculo del giro.** Integrando en $[0, L/2]$ con $u = x/L$ y $w = 1 + 2u$ ($du = dw/2$, límites $w = 1$ a $2$):
 
-El momento es máximo en el empotramiento, $x=0$: $M_{max}=qL^2/3$.
+$$\theta_{\max} = \frac{6qL^3}{Ebh^3}\int_0^{1/2} \frac{u(1 - u)}{(1 + 2u)^3}\,du = \frac{6qL^3}{8Ebh^3}\int_1^2 \left(-\frac{1}{w} + \frac{4}{w^2} - \frac{3}{w^3}\right)dw = \left(\frac{21}{32} - \frac{3}{4}\ln 2\right)\frac{qL^3}{Ebh^3} \approx 0{,}1364\,\frac{qL^3}{Ebh^3}\text{ rad}$$
 
-<svg viewBox="0 0 680 340" style="max-width:680px;width:100%;height:auto;background:#ffffff;border-radius:8px;display:block;margin:16px auto;font-family:sans-serif;">
-  <text x="20" y="22" font-size="13" font-weight="bold" fill="#111827">(a) Carga triangular y corte en x</text>
-  <path d="M 45,65 L 365,98 A 10 16 0 0 1 365,130 L 45,163 Z" fill="#f3f4f6" stroke
+**Paso 6: cálculo de la deflexión.** Con el brazo $x = Lu$ y $w = 1 + 2u$:
+
+$$\delta_{\max} = \frac{6qL^4}{Ebh^3}\int_0^{1/2} \frac{u^2(1 - u)}{(1 + 2u)^3}\,du = \frac{6qL^4}{16Ebh^3}\int_1^2 \left(-1 + \frac{5}{w} - \frac{7}{w^2} + \frac{3}{w^3}\right)dw = \left(\frac{15}{8}\ln 2 - \frac{81}{64}\right)\frac{qL^4}{Ebh^3} \approx 0{,}03403\,\frac{qL^4}{Ebh^3}$$
+
+**Paso 7: comparación con la viga de sección constante.** Sección rectangular $b \times 2h$ ($I_{\text{ref}} = 2bh^3/3$):
+
+$$\sigma_{\text{ref}} = \frac{3}{16}\frac{qL^2}{bh^2}, \qquad \theta_{\text{ref}} = \frac{1}{16}\frac{qL^3}{Ebh^3}, \qquad \delta_{\text{ref}} = \frac{5}{256}\frac{qL^4}{Ebh^3}$$
+
+$$\frac{\sigma_{\max}}{\sigma_{\text{ref}}} = \frac{4}{3} \approx 1{,}33, \qquad \frac{\delta_{\max}}{\delta_{\text{ref}}} = 96\ln 2 - \frac{324}{5} \approx 1{,}74, \qquad \frac{\theta_{\max}}{\theta_{\text{ref}}} = \frac{21}{2} - 12\ln 2 \approx 2{,}18$$
+
+**Resultados del Problema 38:**
+* Secciones del esfuerzo máximo: $x = L/4$ y $x = 3L/4$, con $\sigma_{\max} = \frac{qL^2}{4bh^2}$ ($1{,}33$ veces).
+* Deflexión máxima (centro del claro): $\delta_{\max} = \left(\frac{15}{8}\ln 2 - \frac{81}{64}\right)\frac{qL^4}{Ebh^3} \approx 0{,}03403\,\frac{qL^4}{Ebh^3}$ ($1{,}74$ veces).
+* Giro máximo (en los apoyos): $\theta_{\max} = \left(\frac{21}{32} - \frac{3}{4}\ln 2\right)\frac{qL^3}{Ebh^3} \approx 0{,}1364\,\frac{qL^3}{Ebh^3}\text{ rad}$ ($2{,}18$ veces).
+
+---
+
+## 6. Problema 39: viga simplemente apoyada troncocónica con carga puntual
+
+**Enunciado.** Determine en cuáles secciones transversales de las vigas se desarrollarán los esfuerzos normales máximos, y cuántas veces $\sigma_{\max}$, $|f|_{\max}$ y $|\theta|_{\max}$ son mayores que en vigas similares de sección transversal constante (máxima). Además, calcule la máxima deflexión de la viga y el giro máximo.
+
+![Figura 20: Enunciado del Problema 39: viga simplemente apoyada troncocónica simétrica con diámetro d en los apoyos y 2d en el centro](imagen/fig20.png)
+
+**Datos.** Viga simplemente apoyada de sección circular maciza de longitud $L$, con diámetro $d$ en los apoyos y $2d$ en el centro del claro ($x = L/2$). Carga puntual $P$ en el centro del claro. Módulo $E$ constante.
+
+**Paso 1: esquema y fuerzas internas.** Reacciones $R_A = R_B = P/2$ (Fig. 21a). En el tramo izquierdo $0 \le x \le L/2$:
+
+$$V_x = \frac{P}{2}, \qquad M_x = \frac{P}{2}x = \frac{PL}{2}\left(\frac{x}{L}\right), \qquad M_{\max} = \frac{PL}{4}$$
+
+![Figura 21: Problema 39: (a) viga simétrica y corte en el tramo izquierdo; (b) tramo izquierdo en equilibrio; (c) sección transversal x-x](imagen/fig21.png)
+
+**Paso 2: variación de la sección ($0 \le x \le L/2$).**
+
+$$d_x = d + \frac{2d - d}{L/2}x = d\left(1 + \frac{2x}{L}\right), \qquad I_x = \frac{\pi}{64}d^4\left(1 + \frac{2x}{L}\right)^4$$
+
+**Paso 3: cálculo del esfuerzo.** Sustituyendo con $c = d_x/2$ y $\alpha = x/L$:
+
+$$\sigma_x = \frac{32M_x}{\pi d_x^3} = \frac{32PL}{\pi d^3} \cdot \frac{x/L}{2(1 + 2x/L)^3} \implies \sigma'(\alpha) = \frac{\sigma_x}{32PL/(\pi d^3)} = \frac{\alpha}{2(1 + 2\alpha)^3}, \quad 0 \le \alpha \le \frac{1}{2}$$
+
+| $\alpha$ | $0$ | $0{,}10$ | $0{,}25$ | $0{,}40$ | $0{,}50$ | $0{,}75$ | $1{,}00$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\sigma'$ | $0$ | $0{,}02894$ | $0{,}03704$ | $0{,}03429$ | $0{,}03125$ | $0{,}03704$ | $0$ |
+
+![Figura 22: Problema 39: perfil simétrico de esfuerzos. Los máximos están en alpha = 1/4 y alpha = 3/4](imagen/fig22.png)
+
+**Paso 4: secciones del esfuerzo máximo.** Derivando en $[0, 1/2]$:
+
+$$\frac{d\sigma'}{d\alpha} = \frac{2(1 + 2\alpha)^3 - 12\alpha(1 + 2\alpha)^2}{4(1 + 2\alpha)^6} = \frac{1 - 4\alpha}{2(1 + 2\alpha)^4} = 0 \implies \alpha = \frac{1}{4}$$
+
+Por simetría, el máximo actúa en $x = L/4$ y $x = 3L/4$, donde $\sigma' = 1/27$:
+
+$$\sigma_{\max} = \frac{32PL}{\pi d^3} \cdot \frac{1}{27} = \frac{32PL}{27\pi d^3} \approx 0{,}3773\,\frac{PL}{d^3}$$
+
+**Paso 5: cálculo del giro.** Con $u = x/L$ y $w = 1 + 2u$ ($du = dw/2$, límites $w = 1$ a $2$):
+
+$$\theta_{\max} = \frac{32PL^2}{E\pi d^4}\int_0^{1/2} \frac{u}{(1 + 2u)^4}\,du = \frac{32PL^2}{4E\pi d^4}\int_1^2 \left(w^{-3} - w^{-4}\right)dw = \frac{2}{3}\frac{PL^2}{E\pi d^4} \approx 0{,}2122\,\frac{PL^2}{Ed^4}\text{ rad}$$
+
+**Paso 6: cálculo de la deflexión.** Con el brazo $x = Lu$ y $w = 1 + 2u$:
+
+$$\delta_{\max} = \frac{32PL^3}{E\pi d^4}\int_0^{1/2} \frac{u^2}{(1 + 2u)^4}\,du = \frac{32PL^3}{8E\pi d^4}\int_1^2 \left(w^{-2} - 2w^{-3} + w^{-4}\right)dw = \frac{1}{6}\frac{PL^3}{E\pi d^4} \approx 0{,}05305\,\frac{PL^3}{Ed^4}$$
+
+**Paso 7: comparación con la viga de sección constante.** Cilindro de diámetro $2d$ ($I_{\text{ref}} = \pi d^4/4$):
+
+$$\sigma_{\text{ref}} = \frac{PL}{\pi d^3}, \qquad \theta_{\text{ref}} = \frac{1}{4}\frac{PL^2}{E\pi d^4}, \qquad \delta_{\text{ref}} = \frac{1}{12}\frac{PL^3}{E\pi d^4}$$
+
+$$\frac{\sigma_{\max}}{\sigma_{\text{ref}}} = \frac{32}{27} \approx 1{,}19, \qquad \frac{\delta_{\max}}{\delta_{\text{ref}}} = 2{,}00, \qquad \frac{\theta_{\max}}{\theta_{\text{ref}}} = \frac{8}{3} \approx 2{,}67$$
+
+**Resultados del Problema 39:**
+* Secciones del esfuerzo máximo: $x = L/4$ y $x = 3L/4$, con $\sigma_{\max} = \frac{32PL}{27\pi d^3} \approx 0{,}3773\,\frac{PL}{d^3}$ ($1{,}19$ veces).
+* Deflexión máxima (centro del claro): $\delta_{\max} = \frac{PL^3}{6E\pi d^4} \approx 0{,}05305\,\frac{PL^3}{Ed^4}$ ($2$ veces).
+* Giro máximo (en los apoyos): $\theta_{\max} = \frac{2PL^2}{3E\pi d^4} \approx 0{,}2122\,\frac{PL^2}{Ed^4}\text{ rad}$ ($2{,}67$ veces).
+
+---
+
+## 7. Problema 40: viga simplemente apoyada de altura variable con peso propio
+
+**Enunciado.** Determine los esfuerzos normales máximos $\sigma_{\max}$ debidos al peso propio de las vigas y encuentre la posición de la sección transversal crítica (peligrosa).
+
+![Figura 23: Enunciado del Problema 40: viga simplemente apoyada rectangular con altura h en los apoyos y 2h en el centro, bajo peso propio](imagen/fig23.png)
+
+**Datos.** Viga simplemente apoyada de luz $L$ y sección rectangular de ancho $b$ constante. La altura crece linealmente de $h$ en los apoyos a $2h$ en el centro del claro ($x = L/2$). Material homogéneo de peso específico $\gamma$; la única carga es el peso propio: $q(x) = \gamma A_x$.
+
+**Paso 1: esquema y coordenadas.** Origen en el apoyo izquierdo, $\alpha = x/L$. Por simetría se analiza $0 \le x \le L/2$ (Fig. 24).
+
+**Paso 2: variación de la sección y carga por peso propio.**
+
+$$h_x = h(1 + 2\alpha), \qquad A_x = bh(1 + 2\alpha), \qquad I_x = \frac{bh^3}{12}(1 + 2\alpha)^3, \qquad q(x) = \gamma bh(1 + 2\alpha)$$
+
+**Paso 3: reacciones.** El peso total es el doble del peso del tramo izquierdo:
+
+$$W = 2\int_0^{L/2} \gamma bh\left(1 + \frac{2\xi}{L}\right)d\xi = \frac{3}{2}\gamma bhL \implies R_A = R_B = \frac{W}{2} = \frac{3}{4}\gamma bhL$$
+
+![Figura 24: Problema 40: (a) viga, coordenadas y corte en la sección x; (b) tramo izquierdo en equilibrio con peso propio; (c) sección transversal x-x](imagen/fig24.png)
+
+**Paso 4: fuerzas internas.** Descomponiendo la carga trapezoidal del tramo $[0, x]$ en un rectángulo (intensidad $\gamma bh$, brazo $x/2$) y un triángulo (intensidad de $0$ a $2\gamma bh x/L$, brazo $x/3$):
+
+$$V_x = R_A - \gamma bh\left(x + \frac{x^2}{L}\right) = \gamma bhL\left(\frac{3}{4} - \alpha - \alpha^2\right)$$
+
+$$M_x = R_A x - \gamma bh\left(\frac{x^2}{2} + \frac{x^3}{3L}\right) = \gamma bhL^2\left(\frac{3}{4}\alpha - \frac{\alpha^2}{2} - \frac{\alpha^3}{3}\right), \qquad 0 \le \alpha \le \frac{1}{2}$$
+
+En el centro ($x = L/2$), $M_{\max} = \frac{5}{24}\gamma bhL^2$.
+
+**Paso 5: esfuerzo normal.** Con $c = h_x/2$:
+
+$$\sigma_x = \frac{6M_x}{bh_x^2} = \frac{6\gamma L^2}{h} \cdot \frac{\frac{3}{4}\alpha - \frac{\alpha^2}{2} - \frac{\alpha^3}{3}}{(1 + 2\alpha)^2} \implies \sigma'(\alpha) = \frac{\sigma_x}{6\gamma L^2/h} = \frac{9\alpha - 6\alpha^2 - 4\alpha^3}{12(1 + 2\alpha)^2}$$
+
+| $\alpha$ | $0$ | $0{,}10$ | $0{,}20$ | $0{,}25$ | $0{,}2665$ | $0{,}30$ | $0{,}40$ | $0{,}50$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $M/(\gamma bhL^2)$ | $0$ | $0{,}0697$ | $0{,}1273$ | $0{,}1510$ | $0{,}1581$ | $0{,}1710$ | $0{,}1987$ | $0{,}2083$ |
+| $\sigma'$ | $0$ | $0{,}0484$ | $0{,}0650$ | $0{,}0671$ | $0{,}0673$ | $0{,}0668$ | $0{,}0613$ | $0{,}0521$ |
+| $\sigma h/(\gamma L^2)$ | $0$ | $0{,}2903$ | $0{,}3898$ | $0{,}4028$ | $0{,}4035$ | $0{,}4008$ | $0{,}3679$ | $0{,}3125$ |
+
+![Figura 25: Problema 40: perfil simétrico de esfuerzos por peso propio. Las secciones críticas están en alpha = 0,2665 y alpha = 0,7335](imagen/fig25.png)
+
+**Paso 6: sección crítica.** Derivando $\sigma'(\alpha)$ e igualando a cero:
+
+$$\frac{d\sigma'}{d\alpha} = \frac{9 - 30\alpha - 12\alpha^2 - 8\alpha^3}{12(1 + 2\alpha)^3} = 0 \implies 8\alpha^3 + 12\alpha^2 + 30\alpha - 9 = 0$$
+
+Con $\alpha = t - \frac{1}{2}$ se reduce a $t^3 + 3t - \frac{11}{4} = 0$, cuya raíz real por Cardano es:
+
+$$\alpha^* = \sqrt[3]{\frac{11 + \sqrt{185}}{8}} + \sqrt[3]{\frac{11 - \sqrt{185}}{8}} - \frac{1}{2} \approx 0{,}26653$$
+
+Por simetría hay dos secciones críticas: $x_1 = \alpha^* L \approx 0{,}2665\,L$ y $x_2 = L - x_1 \approx 0{,}7335\,L$.
+
+**Paso 7: valor del esfuerzo máximo y comparación.**
+
+$$\sigma'(\alpha^*) \approx 0{,}06725 \implies \sigma_{\max} = \frac{6\gamma L^2}{h} \cdot 0{,}06725 \approx 0{,}4035\,\frac{\gamma L^2}{h} = 0{,}4035\,\frac{\rho g L^2}{h}$$
+
+En el centro del claro el esfuerzo es $0{,}3125\,\gamma L^2/h$ (el máximo es $1{,}29$ veces mayor). Frente a una viga prismática de altura constante $2h$ ($\sigma_{\text{ref}} = \frac{3}{8}\gamma L^2/h$), la razón es $\sigma_{\max}/\sigma_{\text{ref}} \approx 1{,}08$.
+
+**Resultados del Problema 40:**
+* Secciones críticas: $x \approx 0{,}2665\,L$ y $x \approx 0{,}7335\,L$ (no en el centro).
+* Esfuerzo normal máximo: $\sigma_{\max} \approx 0{,}4035\,\gamma L^2/h$ ($1{,}29$ veces el del centro; $1{,}08$ veces el de la viga prismática de altura $2h$).
+* Momento máximo: $\frac{5}{24}\gamma bhL^2$ en $x = L/2$.
+
+---
+
+## 8. Problema 41: voladizo de sección triangular con peso propio
+
+**Enunciado.** Determine las deflexiones de los extremos libres de las vigas debido a su peso propio. Se supone que el peso de las vigas $Q$, $t$, $E$ e $I_{\max}$ son conocidos.
+
+![Figura 26: Enunciado del Problema 41: voladizo de espesor t constante con cara frontal triangular, cargado por su peso propio](imagen/fig26.png)
+
+**Datos.** Voladizo de espesor $t$ constante y cara frontal triangular: altura $h$ en el empotramiento ($x = 0$) que decrece linealmente a cero en el extremo libre ($x = L$). Sección rectangular $t \times h_x$, peso total $Q$ e inercia en el empotramiento $I_{\max} = th^3/12$.
+
+**Paso 1 y 2: variación de la sección ($\alpha = x/L$).**
+
+$$h_x = h(1 - \alpha), \qquad A_x = th(1 - \alpha), \qquad I_x = \frac{th_x^3}{12} = I_{\max}(1 - \alpha)^3$$
+
+**Paso 3: carga por peso propio.** Como $Q = \gamma thL/2$, resulta $\gamma th = 2Q/L$:
+
+$$q(x) = \gamma A_x = \frac{2Q}{L}(1 - \alpha)$$
+
+![Figura 27: Problema 41: (a) viga, coordenadas y corte en la sección x; (b) tramo libre en equilibrio; (c) sección rectangular x-x](imagen/fig27.png)
+
+**Paso 4: fuerzas internas.** Sobre el tramo libre $[x, L]$ actúa un triángulo de intensidad $q(x)$ en el corte y cero en el extremo, con resultante $\frac{1}{2}q(x)(L - x) = Q(1 - \alpha)^2$ y brazo $(L - x)/3 = L(1 - \alpha)/3$:
+
+$$V_x = Q(1 - \alpha)^2, \qquad M_x = \frac{QL}{3}(1 - \alpha)^3, \qquad M_{\max} = \frac{QL}{3}\text{ (en el empotramiento)}$$
+
+**Paso 5: curvatura constante.** Al dividir el momento entre la rigidez, los factores $(1 - \alpha)^3$ se cancelan:
+
+$$\frac{M_x}{EI_x} = \frac{\frac{QL}{3}(1 - \alpha)^3}{EI_{\max}(1 - \alpha)^3} = \frac{QL}{3EI_{\max}} = \text{constante}$$
+
+La elástica es un arco de círculo de curvatura constante $\kappa_0 = QL/(3EI_{\max})$.
+
+**Paso 6 y 7: giro y deflexión del extremo libre.**
+
+$$\theta = \int_0^L \frac{QL}{3EI_{\max}}\,dx = \frac{QL^2}{3EI_{\max}}\text{ [rad]}$$
+
+$$\delta = \int_0^L (L - x)\frac{QL}{3EI_{\max}}\,dx = \frac{QL}{3EI_{\max}} \cdot \frac{L^2}{2} = \frac{QL^3}{6EI_{\max}}$$
+
+**Paso 8: comparación con una viga prismática.** Frente a una viga prismática de inercia $I_{\max}$ y mismo peso $Q$ uniforme ($\delta_{\text{ref}} = QL^3/(8EI_{\max})$, $\theta_{\text{ref}} = QL^2/(6EI_{\max})$):
+
+$$\frac{\delta}{\delta_{\text{ref}}} = \frac{8}{6} = \frac{4}{3} \approx 1{,}33, \qquad \frac{\theta}{\theta_{\text{ref}}} = \frac{6}{3} = 2$$
+
+| $\alpha$ | $0$ | $0{,}25$ | $0{,}50$ | $0{,}75$ | $1{,}00$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| $M/M_{\max} = I/I_{\max} = (1-\alpha)^3$ | $1$ | $0{,}4219$ | $0{,}1250$ | $0{,}0156$ | $0$ |
+| $\kappa/\kappa_0$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+| $\theta/\theta_{\max} = \alpha$ | $0$ | $0{,}25$ | $0{,}50$ | $0{,}75$ | $1$ |
+| $w/\delta = \alpha^2$ | $0$ | $0{,}0625$ | $0{,}25$ | $0{,}5625$ | $1$ |
+
+![Figura 28: Problema 41: momento e inercia normalizados, curvatura constante y elástica resultante](imagen/fig28.png)
+
+**Resultados del Problema 41:**
+* Deflexión del extremo libre: $\delta = \frac{QL^3}{6EI_{\max}}$ ($\delta/\delta_{\text{ref}} = 4/3 \approx 1{,}33$).
+* Giro del extremo libre: $\theta = \frac{QL^2}{3EI_{\max}}$ ($\theta/\theta_{\text{ref}} = 2$).
+* Curvatura: constante, $M/EI = \frac{QL}{3EI_{\max}}$. Esfuerzo adicional máximo: $\sigma_{\max} = 2QL/(th^2)$ en el empotramiento.
+
+---
+
+## 9. Problema 42: voladizo troncocónico con peso propio
+
+**Enunciado.** Determine las deflexiones de los extremos libres de las vigas debido a su peso propio. Se supone que el peso de las vigas $Q$, $t$ (longitud $L$), $E$ e $I_{\max}$ son conocidos.
+
+![Figura 29: Enunciado del Problema 42: voladizo troncocónico de diámetro 2d en el empotramiento y d en el extremo libre, bajo peso propio Q](imagen/fig29.png)
+
+**Datos.** Voladizo de sección circular maciza de longitud $L$, diámetro $2d$ en el empotramiento ($x = 0$) y $d$ en el extremo libre ($x = L$), peso total $Q$ e inercia máxima $I_{\max} = \pi(2d)^4/64 = \pi d^4/4$.
+
+**Paso 1 y 2: variación de la sección ($\alpha = x/L$).**
+
+$$d_x = d(2 - \alpha), \qquad A_x = \frac{\pi}{4}d^2(2 - \alpha)^2, \qquad I_x = \frac{\pi}{64}d^4(2 - \alpha)^4 = I_{\max}\frac{(2 - \alpha)^4}{16}$$
+
+**Paso 3: carga por peso propio.** El peso total fija la constante:
+
+$$Q = \gamma\frac{\pi}{4}d^2 L \int_0^1 (2 - \alpha)^2\,d\alpha = \gamma\frac{\pi}{4}d^2 L \cdot \frac{7}{3} \implies q(x) = \frac{3Q}{7L}(2 - \alpha)^2$$
+
+![Figura 30: Problema 42: (a) viga, coordenadas y corte en la sección x; (b) tramo libre en equilibrio; (c) sección transversal x-x](imagen/fig30.png)
+
+**Paso 4: fuerzas internas.** Integrando sobre el tramo libre $[x, L]$ con $w = 2 - s$ y $c = 2 - \alpha$:
+
+$$V_x = \frac{3Q}{7}\int_\alpha^1 (2 - s)^2\,ds = \frac{Q}{7}\left[(2 - \alpha)^3 - 1\right]$$
+
+$$M_x = \frac{3QL}{7}\int_\alpha^1 (2 - s)^2(s - \alpha)\,ds = \frac{QL}{28}(c^4 - 4c + 3) = \frac{QL}{28}(1 - \alpha)^2(\alpha^2 - 6\alpha + 11)$$
+
+En el empotramiento ($\alpha = 0$): $M_{\max} = \frac{11QL}{28}$.
+
+**Paso 5: curvatura.**
+
+$$\frac{M_x}{EI_x} = \frac{4QL}{7EI_{\max}} \cdot \frac{(1 - \alpha)^2(\alpha^2 - 6\alpha + 11)}{(2 - \alpha)^4}$$
+
+**Paso 6: giro del extremo libre.** Con $c = 2 - u$ y límites invertidos de $1$ a $2$:
+
+$$\theta = \frac{4QL^2}{7EI_{\max}}\int_1^2 \frac{c^4 - 4c + 3}{c^4}\,dc = \frac{4QL^2}{7EI_{\max}}\left[c + \frac{2}{c^2} - \frac{1}{c^3}\right]_1^2 = \frac{4QL^2}{7EI_{\max}} \cdot \frac{3}{8} = \frac{3QL^2}{14EI_{\max}}\text{ [rad]}$$
+
+**Paso 7: deflexión del extremo libre.** Con el brazo $L - x = L(c - 1)$:
+
+$$\delta = \frac{4QL^3}{7EI_{\max}}\int_1^2 \frac{(c - 1)(c^4 - 4c + 3)}{c^4}\,dc = \frac{4QL^3}{7EI_{\max}}\int_1^2 \left(c - 1 - \frac{4}{c^2} + \frac{7}{c^3} - \frac{3}{c^4}\right)dc = \frac{4QL^3}{7EI_{\max}} \cdot \frac{1}{4} = \frac{QL^3}{7EI_{\max}}$$
+
+**Paso 8: comparación con una viga prismática.** Cilindro de diámetro $2d$ con el mismo peso $Q$ uniforme:
+
+$$\frac{\delta}{\delta_{\text{ref}}} = \frac{8}{7} \approx 1{,}14, \qquad \frac{\theta}{\theta_{\text{ref}}} = \frac{9}{7} \approx 1{,}29$$
+
+| $\alpha$ | $0$ | $0{,}25$ | $0{,}50$ | $0{,}75$ | $1{,}00$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| $M/M_{\max} = (1-\alpha)^2(\alpha^2 - 6\alpha + 11)/11$ | $1$ | $0{,}4890$ | $0{,}1875$ | $0{,}0401$ | $0$ |
+| $I/I_{\max} = (2-\alpha)^4/16$ | $1$ | $0{,}5862$ | $0{,}3164$ | $0{,}1526$ | $0{,}0625$ |
+| $(M/EI)/\frac{4QL}{7EI_{\max}}$ | $0{,}6875$ | $0{,}5735$ | $0{,}4074$ | $0{,}1808$ | $0$ |
+
+![Figura 31: Problema 42: momento flector, inercia y curvatura normalizados](imagen/fig31.png)
+
+**Resultados del Problema 42:**
+* Deflexión del extremo libre: $\delta = \frac{QL^3}{7EI_{\max}}$ ($\delta/\delta_{\text{ref}} = 8/7 \approx 1{,}14$).
+* Giro del extremo libre: $\theta = \frac{3QL^2}{14EI_{\max}}$ ($\theta/\theta_{\text{ref}} = 9/7 \approx 1{,}29$).
+* Momento máximo: $M_{\max} = \frac{11QL}{28}$ en el empotramiento.
+
+---
+
+## 10. Problema 43: viga simplemente apoyada con inercia escalonada
+
+**Enunciado.** Calcule el giro en los apoyos de la viga mostrada a continuación; además, encuentre la máxima deflexión de la viga e indique la posición donde ocurre esta.
+
+![Figura 32: Enunciado del Problema 43: viga simplemente apoyada de luz 4a con cargas P, 2P y P en B, C y D, y rigidez EI y 3EI por tramos](imagen/fig32.png)
+
+**Datos.** Viga simplemente apoyada de luz $4a$, apoyos $A$ ($x = 0$) y $E$ ($x = 4a$). Cargas: $P$ en $B$ ($x = a$), $2P$ en $C$ ($x = 2a$) y $P$ en $D$ ($x = 3a$). Rigidez $EI$ en $AB$ y $DE$, y $3EI$ en $BD$. Por simetría, se integra en $0 \le x \le 2a$.
+
+**Paso 1 y 2: reacciones y fuerzas internas.** Reacciones $R_A = R_E = 2P$ (Fig. 33).
+* **Tramo $AB$ ($0 \le x \le a$):** $V = 2P$, $M = 2Px$ ($M_B = 2Pa$).
+* **Tramo $BC$ ($a \le x \le 2a$):** $V = 2P - P = P$, $M = 2Px - P(x - a) = P(x + a)$ ($M_C = 3Pa$).
+
+![Figura 33: Problema 43: (a) tramo izquierdo en equilibrio en AB; (b) tramo izquierdo en equilibrio en BC](imagen/fig33.png)
+
+**Paso 3: diagrama $M/EI$.**
+
+| Tramo | Rigidez | $M/EI$ |
+| :--- | :---: | :---: |
+| $AB$ ($0 \le x \le a$) | $EI$ | $2Px/EI$ |
+| $BC$ ($a \le x \le 2a$) | $3EI$ | $P(x + a)/(3EI)$ |
+
+En $B$ el diagrama salta de $(M/EI)_{B^-} = \frac{2Pa}{EI}$ a $(M/EI)_{B^+} = \frac{2Pa}{3EI}$; en el centro vale $(M/EI)_C = \frac{Pa}{EI}$.
+
+![Figura 34: Problema 43: diagramas de cortante, momento flector y momento reducido](imagen/fig34.png)
+
+**Paso 4: giro en los apoyos.** Por simetría, $\theta_C = 0$, así que $|\theta_A|$ es el área de $M/EI$ entre $A$ y $C$:
+
+$$|\theta_A| = \int_0^a \frac{2Px}{EI}\,dx + \int_a^{2a} \frac{P(x + a)}{3EI}\,dx = \frac{Pa^2}{EI} + \frac{5Pa^2}{6EI} = \frac{11Pa^2}{6EI}$$
+
+En $E$ el giro tiene la misma magnitud y sentido contrario ($\vert{}\theta_E\vert{} = \frac{11Pa^2}{6EI}$); en $B$ y $D$ vale $\frac{5Pa^2}{6EI}$.
+
+**Paso 5: deflexión máxima y su posición.** Como $M > 0$ en toda la viga, $\theta$ se anula únicamente en el centro $C$ ($x = 2a$), donde ocurre la deflexión máxima:
+
+$$\delta_C = \int_0^{2a} x\frac{M}{EI}\,dx = \int_0^a x \cdot \frac{2Px}{EI}\,dx + \int_a^{2a} x \cdot \frac{P(x + a)}{3EI}\,dx = \frac{2Pa^3}{3EI} + \frac{23Pa^3}{18EI} = \frac{35Pa^3}{18EI} \approx 1{,}944\,\frac{Pa^3}{EI}$$
+
+![Figura 35: Problema 43: diagramas de giro y deflexión](imagen/fig35.png)
+
+| Punto | $A$ | $B$ | $C$ | $D$, $E$ (simétricos) |
+| :--- | :---: | :---: | :---: | :---: |
+| $M/(Pa)$ | $0$ | $2$ | $3$ | $2$, $0$ |
+| $M/EI$ ($Pa/EI$) | $0$ | $2$ ($B^-$), $2/3$ ($B^+$) | $1$ | $2/3$ ($D^-$), $2$ ($D^+$), $0$ |
+| $\theta$ ($Pa^2/EI$) | $-11/6$ | $-5/6$ | $0$ | $5/6$, $11/6$ |
+| $w$ ($Pa^3/EI$) | $0$ | $-3/2$ | $-35/18$ | $-3/2$, $0$ |
+
+**Resultados del Problema 43:**
+* Giro en los apoyos: $\vert{}\theta_A\vert{} = \vert{}\theta_E\vert{} = \frac{11Pa^2}{6EI}$ (en $B$ y $D$: $\frac{5Pa^2}{6EI}$).
+* Deflexión máxima: $\delta_{\max} = \frac{35Pa^3}{18EI} \approx 1{,}944\,\frac{Pa^3}{EI}$, ubicada en $C$ ($x = 2a$, centro del claro).
+* Momento máximo: $3Pa$ en $C$; deflexión en $B$ y $D$: $\frac{3Pa^3}{2EI}$.
+
+---
+
+## 11. Problema 44: viga simplemente apoyada de resistencia constante
+
+**Enunciado.** La viga está hecha a partir de una placa que tiene un espesor constante $b$. Si está simplemente apoyada y soporta una carga uniforme $w$, determine la variación de su altura (profundidad) como función de $x$ de manera que mantenga un esfuerzo máximo de flexión constante $\sigma_{\text{adm}}$ a lo largo de toda su longitud.
+
+![Figura 36: Enunciado del Problema 44: viga simplemente apoyada de espesor b constante y altura variable y(x) de resistencia constante](imagen/fig36.png)
+
+**Datos.** Viga simplemente apoyada de luz $L$, espesor $b$ constante y altura $y(x)$ con $y(0) = h_0$ en el centro del claro ($x$ medido desde el centro). Carga uniforme $w$.
+
+**Paso 1 y 2: reacciones y momento flector.** Con $R_A = R_B = wL/2$, cortando a distancia $x$ del centro y equilibrando el tramo derecho de longitud $L/2 - x$ (Fig. 37):
+
+$$M(x) = \frac{wL}{2}\left(\frac{L}{2} - x\right) - \frac{w}{2}\left(\frac{L}{2} - x\right)^2 = \frac{w}{2}\left(\frac{L^2}{4} - x^2\right), \qquad -\frac{L}{2} \le x \le \frac{L}{2}$$
+
+![Figura 37: Problema 44: (a) viga, coordenadas desde el centro y corte en la sección x; (b) tramo derecho en equilibrio; (c) sección rectangular x-x](imagen/fig37.png)
+
+**Paso 3, 4 y 5: condición de resistencia constante.** Con $S = by^2/6$, se exige $\sigma(x) = \sigma_{\text{adm}}$:
+
+$$\frac{6M(x)}{by^2} = \sigma_{\text{adm}} \implies y^2 = \frac{6M(x)}{b\sigma_{\text{adm}}} = \frac{3w(L^2/4 - x^2)}{b\sigma_{\text{adm}}}$$
+
+En el centro ($x = 0$), $h_0^2 = \frac{3wL^2}{4b\sigma_{\text{adm}}} \implies h_0 = \frac{L}{2}\sqrt{\frac{3w}{b\sigma_{\text{adm}}}}$. Dividiendo $y^2$ entre $h_0^2$:
+
+$$y(x) = h_0\sqrt{1 - \frac{4x^2}{L^2}}$$
+
+**Paso 6, 7 y 8: forma semielíptica, ahorro y limitación por cortante.** La ecuación equivale a $(2x/L)^2 + (y/h_0)^2 = 1$: el perfil es una **semielipse** con ahorro de material de $1 - \pi/4 \approx 21{,}5\%$ respecto a una viga prismática de altura $h_0$. Para resistir el esfuerzo cortante en los apoyos ($V = wL/2$), se requiere una altura mínima:
+
+$$y_{\min} = \frac{3V}{2b\tau_{\text{adm}}} = \frac{3wL}{4b\tau_{\text{adm}}}$$
+
+| $2x/L$ | $0$ | $0{,}25$ | $0{,}50$ | $0{,}75$ | $0{,}90$ | $1{,}00$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| $y/h_0$ | $1$ | $0{,}968$ | $0{,}866$ | $0{,}661$ | $0{,}436$ | $0$ |
+| $\sigma/\sigma_{\text{adm}}$ (prismática $h_0$) | $1$ | $0{,}938$ | $0{,}750$ | $0{,}438$ | $0{,}190$ | $0$ |
+
+![Figura 38: Problema 44: perfil semielíptico de altura y comparación de esfuerzos](imagen/fig38.png)
+
+**Resultados del Problema 44:**
+* Perfil de altura: $y(x) = h_0\sqrt{1 - 4x^2/L^2}$ (semielipse, con $x$ medido desde el centro).
+* Altura en el centro: $h_0 = \frac{L}{2}\sqrt{\frac{3w}{b\sigma_{\text{adm}}}}$; altura mínima por cortante en los apoyos: $y_{\min} = \frac{3wL}{4b\tau_{\text{adm}}}$.
+* Ahorro de material: $\approx 21{,}5\%$ frente a la viga prismática de altura $h_0$.
+
+---
+
+## 12. Problema 45: voladizo de resistencia constante
+
+**Enunciado.** Determine la altura $h$ de la viga en voladizo de sección rectangular y ancho constante $b$, en función de $h_0$, $L$ y $x$, de modo que el esfuerzo normal máximo en la viga sea constante a lo largo de toda su longitud.
+
+![Figura 39: Enunciado del Problema 45: voladizo rectangular de ancho b constante, altura h0 en el empotramiento y carga uniforme w](imagen/fig39.png)
+
+**Datos.** Voladizo de longitud $L$, sección rectangular de ancho $b$ constante y altura $h(x)$, con $h(L) = h_0$ en el empotramiento ($x$ medido desde el extremo libre). Carga uniforme $w$ en toda la longitud.
+
+**Paso 1 y 2: fuerzas internas.** Cortando a distancia $x$ del extremo libre (Fig. 40):
+
+$$V(x) = wx, \qquad M(x) = wx \cdot \frac{x}{2} = \frac{wx^2}{2}$$
+
+![Figura 40: Problema 45: (a) viga, cargas y corte en la sección x desde el extremo libre; (b) tramo libre en equilibrio; (c) sección rectangular x-x](imagen/fig40.png)
+
+**Paso 3, 4 y 5: condición de resistencia constante.** Exigiendo $\sigma(x) = \frac{6M(x)}{bh^2} = \sigma_{\text{adm}}$:
+
+$$\frac{3wx^2}{bh^2} = \sigma_{\text{adm}} \implies h^2 = \frac{3wx^2}{b\sigma_{\text{adm}}}$$
+
+En el empotramiento ($x = L$), $h_0^2 = \frac{3wL^2}{b\sigma_{\text{adm}}} \implies h_0 = L\sqrt{\frac{3w}{b\sigma_{\text{adm}}}}$. Dividiendo $h^2$ entre $h_0^2$:
+
+$$h(x) = h_0\frac{x}{L}$$
+
+**Paso 6 y 7: perfil triangular, ahorro y esfuerzo cortante.** La altura crece linealmente desde la punta hasta el empotramiento (perfil triangular), logrando un **ahorro de material de $50\%$** frente a la viga prismática de altura $h_0$. Además, el esfuerzo cortante máximo resulta constante en toda la viga:
+
+$$\tau_{\max} = \frac{3V}{2bh} = \frac{3wx}{2b(h_0 x/L)} = \frac{3wL}{2bh_0}$$
+
+| $x/L$ | $0$ | $0{,}25$ | $0{,}50$ | $0{,}75$ | $1{,}00$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| $h/h_0$ | $0$ | $0{,}25$ | $0{,}50$ | $0{,}75$ | $1$ |
+| $\sigma/\sigma_{\text{adm}}$ (prismática $h_0$) | $0$ | $0{,}0625$ | $0{,}25$ | $0{,}5625$ | $1$ |
+
+![Figura 41: Problema 45: perfil lineal de altura y comparación de esfuerzos](imagen/fig41.png)
+
+**Resultados del Problema 45:**
+* Perfil de altura: $h(x) = h_0\frac{x}{L}$ con $x$ medida desde el extremo libre (perfil triangular).
+* Altura en el empotramiento: $h_0 = L\sqrt{\frac{3w}{b\sigma_{\text{adm}}}}$.
+* Esfuerzo cortante máximo: $\tau_{\max} = \frac{3wL}{2bh_0}$ (constante en toda la viga). Ahorro de material: $50\%$.
+
+---
+
+## 13. Resumen comparativo de los Problemas 35 a 45
+
+| Problema | Magnitud | Valor exacto / numérico | Razón u observación |
+| :---: | :--- | :---: | :--- |
+| **35** | Sección de $\sigma_{\max}$ | $x = \frac{3}{4}L$ | Desplazada hacia el extremo libre |
+| **35** | $\sigma_{\max}$ | $\frac{64PL}{27\pi d^3}$ | $2$ veces la viga constante |
+| **35** | $\delta_{\max}$ | $0{,}2515\,\frac{PL^3}{Ed^4}$ | $3$ veces la viga constante |
+| **35** | $\theta$ | $0{,}6287\,\frac{PL^2}{Ed^4}$ | $5$ veces la viga constante |
+| **36** | Sección de $\sigma_{\max}$ | $x = 0{,}4L$ | Interior del tramo |
+| **36** | $\sigma_{\max}$ | $\frac{27qL^2}{11bh^2}$ | $1{,}05$ veces |
+| **36** | $\delta_{\max}$ | $1{,}041\,\frac{qL^4}{Ebh^3}$ | $2{,}08$ veces |
+| **36** | $\theta$ | $2{,}157\,\frac{qL^3}{Ebh^3}$ | $2{,}91$ veces |
+| **37** | Sección de $\sigma_{\max}$ | $x = L/3$ | Interior del tramo |
+| **37** | $\sigma_{\max}$ | $0{,}1386\,\frac{qL^2}{d^3}$ | $1{,}10$ veces |
+| **37** | $\delta_{\max}$ | $0{,}05486\,\frac{qL^4}{Ed^4}$ | $2{,}38$ veces |
+| **37** | $\theta$ | $0{,}1022\,\frac{qL^3}{Ed^4}$ | $3{,}25$ veces |
+| **38** | Secciones de $\sigma_{\max}$ | $x = L/4,\, 3L/4$ | Simétricas respecto al centro |
+| **38** | $\sigma_{\max}$ | $0{,}2500\,\frac{qL^2}{bh^2}$ | $1{,}33$ veces |
+| **38** | $\delta_{\max}$ | $0{,}03403\,\frac{qL^4}{Ebh^3}$ | $1{,}74$ veces |
+| **38** | $\theta_{\max}$ | $0{,}1364\,\frac{qL^3}{Ebh^3}$ | $2{,}18$ veces |
+| **39** | Secciones de $\sigma_{\max}$ | $x = L/4,\, 3L/4$ | Simétricas respecto al centro |
+| **39** | $\sigma_{\max}$ | $0{,}3773\,\frac{PL}{d^3}$ | $1{,}19$ veces |
+| **39** | $\delta_{\max}$ | $0{,}05305\,\frac{PL^3}{Ed^4}$ | $2{,}00$ veces |
+| **39** | $\theta_{\max}$ | $0{,}2122\,\frac{PL^2}{Ed^4}$ | $2{,}67$ veces |
+| **40** | Secciones críticas | $x \approx 0{,}2665L,\, 0{,}7335L$ | No coincide con $M_{\max}$ en el centro |
+| **40** | $\sigma_{\max}$ | $0{,}4035\,\frac{\gamma L^2}{h}$ | $1{,}08$ (viga prismática $2h$) |
+| **41** | $\delta$ (extremo libre) | $\frac{QL^3}{6EI_{\max}}$ | $1{,}33$ veces |
+| **41** | $\theta$ (extremo libre) | $\frac{QL^2}{3EI_{\max}}$ | $2$ veces (curvatura constante) |
+| **42** | $\delta$ (extremo libre) | $\frac{QL^3}{7EI_{\max}}$ | $1{,}14$ veces |
+| **42** | $\theta$ (extremo libre) | $\frac{3QL^2}{14EI_{\max}}$ | $1{,}29$ veces |
+| **43** | $\theta_A = \theta_E$ | $\frac{11Pa^2}{6EI}$ | Entre cotas $7/6$ y $7/2$ |
+| **43** | $\delta_{\max}$ (en $C$) | $\frac{35Pa^3}{18EI}$ | Entre cotas $3/2$ y $9/2$ |
+| **44** | Perfil $y(x)$ | $h_0\sqrt{1 - 4x^2/L^2}$ | Semielipse (ahorro de $21{,}5\%$) |
+| **44** | Altura central $h_0$ | $\frac{L}{2}\sqrt{\frac{3w}{b\sigma_{\text{adm}}}}$ | $y_{\min} = \frac{3wL}{4b\tau_{\text{adm}}}$ por cortante |
+| **45** | Perfil $h(x)$ | $h_0 x/L$ | Triángulo (ahorro de $50\%$) |
+| **45** | Altura empotramiento $h_0$ | $L\sqrt{\frac{3w}{b\sigma_{\text{adm}}}}$ | $\tau = \frac{3wL}{2bh_0}$ constante |
+
+---
+
+## Apéndice A: Tabla completa del ejemplo numérico ($n = 40$ tramos, $\Delta x = 0{,}125\text{ m}$)
+
+Columnas en unidades originales: $x$ en $\text{m}$, $q$ en $\text{kN/m}$, $V$ en $\text{kN}$, $M$ en $\text{kN}\cdot\text{m}$, $h$ en $\text{m}$, $I$ en $\text{m}^4$; $M/EI$, $\theta'$, $w'$, $\theta$ y $w$ en unidades mixtas (multiplicar por $10^3$ para obtener $\text{rad}$ y $\text{m}$).
+
+| $x/L$ | $x$ | $q$ | $V$ | $M$ | $h$ | $I$ | $M/EI$ | $\theta'$ | $w'$ | $\theta$ | $w$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $0{,}000$ | $0{,}000$ | $0{,}000$ | $16{,}6719$ | $0{,}0000$ | $0{,}2000$ | $0{,}000167$ | $0{,}000\text{E+}00$ | $0{,}000\text{E+}00$ | $0{,}000\text{E+}00$ | $-4{,}058\text{E-}07$ | $0{,}000\text{E+}00$ |
+| $0{,}025$ | $0{,}125$ | $0{,}500$ | $16{,}6406$ | $2{,}0820$ | $0{,}2075$ | $0{,}000186$ | $5{,}593\text{E-}08$ | $3{,}496\text{E-}09$ | $2{,}185\text{E-}10$ | $-4{,}023\text{E-}07$ | $-5{,}050\text{E-}08$ |
+| $0{,}050$ | $0{,}250$ | $1{,}000$ | $16{,}5469$ | $4{,}1562$ | $0{,}2150$ | $0{,}000207$ | $1{,}004\text{E-}07$ | $1{,}326\text{E-}08$ | $1{,}266\text{E-}09$ | $-3{,}925\text{E-}07$ | $-1{,}002\text{E-}07$ |
+| $0{,}075$ | $0{,}375$ | $1{,}500$ | $16{,}3906$ | $6{,}2148$ | $0{,}2225$ | $0{,}000229$ | $1{,}354\text{E-}07$ | $2{,}800\text{E-}08$ | $3{,}845\text{E-}09$ | $-3{,}778\text{E-}07$ | $-1{,}483\text{E-}07$ |
+| $0{,}100$ | $0{,}500$ | $2{,}000$ | $16{,}1719$ | $8{,}2500$ | $0{,}2300$ | $0{,}000253$ | $1{,}627\text{E-}07$ | $4{,}663\text{E-}08$ | $8{,}510\text{E-}09$ | $-3{,}591\text{E-}07$ | $-1{,}944\text{E-}07$ |
+| $0{,}125$ | $0{,}625$ | $2{,}500$ | $15{,}8906$ | $10{,}2539$ | $0{,}2375$
