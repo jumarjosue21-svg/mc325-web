@@ -14,7 +14,8 @@
     "revision": "2ddcbe84",
     "ruta": "articulos/unidad3/fatiga.md",
     "modoLectura": "capitulos",
-    "numeroCapitulos": 10
+    "numeroCapitulos": 13,
+    "ejercicioId": "a9697018-f6d7-4546-9469-85b52292ea9d"
   },
   {
     "id": "1794561295175",
@@ -50,8 +51,10 @@
     "id": "1794671307819",
     "unidad": "unidad6",
     "titulo": "Tubos de Paredes Gruesas, Casos Especiales y Deformación Radial",
-    "revision": "f1a2b3c7",
-    "ruta": "articulos/unidad6/1794671307819-Tubos-de-Pared-Gruesa-Ecuaciones-de-Lame-y-Casos-Especiales.md"
+    "revision": "f1a2b3c8",
+    "ruta": "articulos/unidad6/1794671307819-Tubos-de-Pared-Gruesa-Ecuaciones-de-Lame-y-Casos-Especiales.md",
+    "orden": 0,
+    "ejercicioId": "6e705e28-64a5-40e8-a2e0-49c90a0fb6f7"
   },
   {
     "id": "1794671336968",
@@ -59,6 +62,7 @@
     "titulo": "Presión de Zunchado y Resistencia y Diseño de Cilindros de Pared Gruesa",
     "revision": "d5e6f7b2",
     "ruta": "articulos/unidad6/1794671336968-Cilindros-Compuestos-Zunchado-y-Diseno-de-Espesor-de-Pared.md",
+    "orden": 1,
     "ejercicioId": "eaf8699d-bdc4-4406-83f7-d7cd856804f9"
   },
   {
@@ -67,6 +71,7 @@
     "titulo": "Discos Rotativos",
     "revision": "b9c0d1e6",
     "ruta": "articulos/unidad6/1794671371373-Discos-Rotativos-de-Espesor-Uniforme-y-Volantes-de-Inercia.md",
+    "orden": 2,
     "ejercicioId": "1c61f3dd-8758-4874-83ff-c562b17ab839"
   },
   {
@@ -79,11 +84,51 @@
   {
     "id": "1794773940001",
     "unidad": "unidad7",
-    "titulo": "Vigas de Sección Variable",
-    "revision": "vigas09",
-    "ruta": "articulos/unidad7/vigas-de-seccion-variable.md",
-    "orden": 1,
+    "titulo": "1. Introducción",
+    "revision": "vigas01",
+    "ruta": "articulos/unidad7/1-introduccion.md",
+    "orden": 1
+  },
+  {
+    "id": "1794773940002",
+    "unidad": "unidad7",
+    "titulo": "2. Relaciones diferenciales de la viga",
+    "revision": "vigas02",
+    "ruta": "articulos/unidad7/2-relaciones-diferenciales-de-la-viga.md",
+    "orden": 2
+  },
+  {
+    "id": "1794773940003",
+    "unidad": "unidad7",
+    "titulo": "3. Integración numérica",
+    "revision": "vigas03",
+    "ruta": "articulos/unidad7/3-integracion-numerica.md",
+    "orden": 3
+  },
+  {
+    "id": "1794773940004",
+    "unidad": "unidad7",
+    "titulo": "4. Integración gráfica",
+    "revision": "vigas04",
+    "ruta": "articulos/unidad7/4-integracion-grafica.md",
+    "orden": 4
+  },
+  {
+    "id": "1794773940005",
+    "unidad": "unidad7",
+    "titulo": "5. Problemas resueltos",
+    "revision": "vigas05",
+    "ruta": "articulos/unidad7/5-problemas-resueltos.md",
+    "orden": 5
+  },
+  {
+    "id": "1795655894627",
+    "unidad": "unidad8",
+    "titulo": "Fallas en elementos mecánicos",
+    "revision": "2e213969",
+    "ruta": "articulos/unidad8/1795655894627-Fatiga.md",
     "modoLectura": "capitulos",
-    "numeroCapitulos": 7
+    "numeroCapitulos": 7,
+    "ejercicioId": "3e78073c-b562-4701-8f8b-fc919d58e766"
   }
 ]
