@@ -1,5 +1,154 @@
 ## 1. Fundamentos de la fatiga
 
+<div class="nom-mc325">
+<style>
+.nom-mc325{--nom-bg:#f8fafc;--nom-panel:#fff;--nom-head:#eef2f6;--nom-border:#d3dbe5;--nom-title:#84251e;--nom-text:#263344;--nom-muted:#536276;max-width:100%;margin:24px auto;padding:18px;border:1px solid var(--nom-border);border-radius:12px;background:var(--nom-bg);color:var(--nom-text);font-family:"Times New Roman",Times,serif;box-sizing:border-box}
+html[data-theme="dark"] .nom-mc325{--nom-bg:#2d3146;--nom-panel:#282d40;--nom-head:#363c51;--nom-border:#48516a;--nom-title:#b5d3fc;--nom-text:#e0e4f1;--nom-muted:#bdc8df}
+.nom-mc325 .nom-title{font-size:1.3rem;font-weight:bold;color:var(--nom-title);margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--nom-border)}
+.nom-mc325 .nom-desc,.nom-mc325 .nom-note{font-size:.94rem;color:var(--nom-muted);line-height:1.6;margin:0 0 12px}
+.nom-mc325 details{margin:9px 0;border:1px solid var(--nom-border);border-radius:8px;overflow:hidden;background:var(--nom-panel)}
+.nom-mc325 summary{padding:12px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:bold;color:var(--nom-title);background:var(--nom-head);font-size:.98rem}
+.nom-mc325 summary::-webkit-details-marker{display:none}
+.nom-mc325 summary::after{content:"▾";margin-left:auto}
+.nom-mc325 details[open] summary::after{content:"▴"}
+.nom-mc325 summary:focus-visible{outline:2px solid var(--nom-title);outline-offset:-3px}
+.nom-mc325 .nom-scroll{overflow-x:auto;padding:8px}
+.nom-mc325 table{width:100%;border-collapse:collapse;margin:0!important;font-size:.94rem;line-height:1.5;background:var(--nom-panel)!important;color:var(--nom-text)!important}
+.nom-mc325 th,.nom-mc325 td{border:1px solid var(--nom-border)!important;padding:8px!important;text-align:left;vertical-align:middle;background:var(--nom-panel)!important;color:var(--nom-text)!important}
+.nom-mc325 th{background:var(--nom-head)!important;color:var(--nom-title)!important}
+.nom-mc325 td:first-child{white-space:nowrap;text-align:center;min-width:74px}
+.nom-mc325 .nom-note{margin:14px 0 0}
+@media(max-width:550px){.nom-mc325{padding:10px}.nom-mc325 th,.nom-mc325 td{padding:6px!important;font-size:.85rem}.nom-mc325 summary{padding:10px}}
+</style>
+<div class="nom-title">Nomenclatura general</div>
+<p class="nom-desc">Relación de símbolos, magnitudes y unidades utilizadas en el desarrollo teórico. Selecciona un grupo para consultar sus símbolos.</p>
+<details>
+<summary>Propiedades mecánicas del material</summary>
+<div class="nom-scroll">
+<table>
+<thead><tr><th>Símbolo</th><th>Descripción</th><th>Unidad</th></tr></thead>
+<tbody>
+<tr><td>$S_{ut}$</td><td>Resistencia última a la tensión</td><td>MPa, ksi</td></tr>
+<tr><td>$S_{uc}$</td><td>Resistencia última a la compresión (magnitud positiva)</td><td>MPa, ksi</td></tr>
+<tr><td>$S_y$</td><td>Resistencia a la fluencia</td><td>MPa, ksi</td></tr>
+<tr><td>$S^{\prime}_e$</td><td>Límite de resistencia a fatiga de la probeta</td><td>MPa, ksi</td></tr>
+<tr><td>$S_e$</td><td>Límite de resistencia a fatiga corregido del elemento</td><td>MPa, ksi</td></tr>
+<tr><td>$S^{\prime}_n$</td><td>Resistencia a fatiga de la probeta para una vida especificada</td><td>MPa, ksi</td></tr>
+<tr><td>$S_f,\ S^{\prime}_f$</td><td>Resistencia a fatiga para N ciclos del elemento y de la probeta, respectivamente</td><td>MPa, ksi</td></tr>
+<tr><td>$S^{\prime}_{es}$</td><td>Límite de resistencia a fatiga en cortante de la probeta</td><td>MPa, ksi</td></tr>
+<tr><td>$S_{su},\ S_{us}$</td><td>Resistencia última en cortante</td><td>MPa, ksi</td></tr>
+<tr><td>$S_{sy},\ S_{ys}$</td><td>Resistencia a la fluencia en cortante</td><td>MPa, ksi</td></tr>
+<tr><td>$E$</td><td>Módulo de elasticidad longitudinal</td><td>MPa, GPa, Mpsi</td></tr>
+<tr><td>$H_B$</td><td>Dureza Brinell</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary>Esfuerzos fluctuantes</summary>
+<div class="nom-scroll">
+<table>
+<thead><tr><th>Símbolo</th><th>Descripción</th><th>Unidad</th></tr></thead>
+<tbody>
+<tr><td>$\sigma_a$</td><td>Amplitud del esfuerzo normal alternante</td><td>MPa, ksi</td></tr>
+<tr><td>$\sigma_m$</td><td>Esfuerzo normal medio</td><td>MPa, ksi</td></tr>
+<tr><td>$\sigma_{\max},\ \sigma_{\min}$</td><td>Esfuerzos normales máximo y mínimo del ciclo</td><td>MPa, ksi</td></tr>
+<tr><td>$\sigma_r,\ \Delta\sigma$</td><td>Intervalo de esfuerzo normal</td><td>MPa, ksi</td></tr>
+<tr><td>$R$</td><td>Razón de esfuerzos mínimo a máximo</td><td>Adimensional</td></tr>
+<tr><td>$A$</td><td>Razón de amplitud a esfuerzo medio</td><td>Adimensional</td></tr>
+<tr><td>$\sigma_{\mathrm{inv}}$</td><td>Esfuerzo completamente invertido</td><td>MPa, ksi</td></tr>
+<tr><td>$\sigma_{ar}$</td><td>Amplitud completamente reversible equivalente</td><td>MPa, ksi</td></tr>
+<tr><td>$\tau_a,\ \tau_m$</td><td>Esfuerzos cortantes alternante y medio</td><td>MPa, ksi</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary>Vida a fatiga y deformaciones</summary>
+<div class="nom-scroll">
+<table>
+<thead><tr><th>Símbolo</th><th>Descripción</th><th>Unidad</th></tr></thead>
+<tbody>
+<tr><td>$N$</td><td>Número de ciclos hasta la falla</td><td>Ciclos</td></tr>
+<tr><td>$N_e$</td><td>Número de ciclos asociado al límite de resistencia a fatiga</td><td>Ciclos</td></tr>
+<tr><td>$2N$</td><td>Número de inversiones hasta la falla</td><td>Inversiones</td></tr>
+<tr><td>$a$</td><td>Coeficiente de la curva S–N</td><td>MPa, ksi</td></tr>
+<tr><td>$b$</td><td>Exponente de resistencia a fatiga; exponente de la curva S–N según la ecuación empleada</td><td>Adimensional</td></tr>
+<tr><td>$c$</td><td>Exponente de ductilidad a fatiga</td><td>Adimensional</td></tr>
+<tr><td>$f$</td><td>Fracción de resistencia a fatiga a 1000 ciclos</td><td>Adimensional</td></tr>
+<tr><td>$\sigma^{\prime}_f$</td><td>Coeficiente de resistencia a fatiga</td><td>MPa, ksi</td></tr>
+<tr><td>$\varepsilon^{\prime}_f$</td><td>Coeficiente de ductilidad a fatiga</td><td>Adimensional</td></tr>
+<tr><td>$\Delta\varepsilon$</td><td>Intervalo de deformación total</td><td>Adimensional</td></tr>
+<tr><td>$\Delta\varepsilon_e$</td><td>Intervalo de deformación elástica</td><td>Adimensional</td></tr>
+<tr><td>$\Delta\varepsilon_p$</td><td>Intervalo de deformación plástica</td><td>Adimensional</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary>Factores de modificación de Marin</summary>
+<div class="nom-scroll">
+<table>
+<thead><tr><th>Símbolo</th><th>Descripción</th><th>Unidad</th></tr></thead>
+<tbody>
+<tr><td>$k_a$</td><td>Factor de acabado superficial</td><td>Adimensional</td></tr>
+<tr><td>$k_b$</td><td>Factor de tamaño</td><td>Adimensional</td></tr>
+<tr><td>$k_c$</td><td>Factor de tipo de carga</td><td>Adimensional</td></tr>
+<tr><td>$k_d$</td><td>Factor de temperatura</td><td>Adimensional</td></tr>
+<tr><td>$k_e$</td><td>Factor de confiabilidad</td><td>Adimensional</td></tr>
+<tr><td>$k_f$</td><td>Factor de efectos diversos</td><td>Adimensional</td></tr>
+<tr><td>$a,\ b$</td><td>Constante y exponente de la relación de acabado superficial; a depende del sistema de unidades</td><td>Según la ecuación</td></tr>
+<tr><td>$T,\ T_F$</td><td>Temperatura; T_F expresada en grados Fahrenheit</td><td>°C, °F</td></tr>
+<tr><td>$S_T,\ S_{RT}$</td><td>Resistencia a la tensión a la temperatura de trabajo y a temperatura ambiente</td><td>MPa, ksi</td></tr>
+<tr><td>$z_a$</td><td>Variable normal estandarizada asociada a la confiabilidad</td><td>Adimensional</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary>Concentración de esfuerzos y geometría</summary>
+<div class="nom-scroll">
+<table>
+<thead><tr><th>Símbolo</th><th>Descripción</th><th>Unidad</th></tr></thead>
+<tbody>
+<tr><td>$K_t,\ K_{ts}$</td><td>Factores teóricos de concentración normal y cortante</td><td>Adimensional</td></tr>
+<tr><td>$K_f,\ K_{fs}$</td><td>Factores de concentración por fatiga normal y cortante</td><td>Adimensional</td></tr>
+<tr><td>$q,\ q_s$</td><td>Sensibilidad a la muesca en carga normal y cortante</td><td>Adimensional</td></tr>
+<tr><td>$r$</td><td>Radio de la muesca o acuerdo</td><td>mm, pulg</td></tr>
+<tr><td>$\sqrt{a}$</td><td>Constante de Neuber en la expresión de sensibilidad</td><td>Raíz de longitud</td></tr>
+<tr><td>$d,\ D$</td><td>Diámetros o dimensiones menor y mayor, según el ábaco</td><td>mm, pulg</td></tr>
+<tr><td>$d_e$</td><td>Diámetro equivalente</td><td>mm, pulg</td></tr>
+<tr><td>$w,\ h$</td><td>Ancho y espesor o altura de la sección, según la figura</td><td>mm, pulg</td></tr>
+<tr><td>$A_{0.95\sigma}$</td><td>Área sometida al menos al 95 % del esfuerzo máximo</td><td>mm², pulg²</td></tr>
+<tr><td>$\sigma_0,\ \sigma_{\mathrm{nom}}$</td><td>Esfuerzo normal nominal</td><td>MPa, ksi</td></tr>
+<tr><td>$\tau_0,\ \tau_{\mathrm{nom}}$</td><td>Esfuerzo cortante nominal</td><td>MPa, ksi</td></tr>
+<tr><td>$\tau_{\max}$</td><td>Esfuerzo cortante máximo</td><td>MPa, ksi</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary>Criterios de falla y esfuerzos combinados</summary>
+<div class="nom-scroll">
+<table>
+<thead><tr><th>Símbolo</th><th>Descripción</th><th>Unidad</th></tr></thead>
+<tbody>
+<tr><td>$n$</td><td>Factor de seguridad</td><td>Adimensional</td></tr>
+<tr><td>$n_f$</td><td>Factor de seguridad contra fatiga</td><td>Adimensional</td></tr>
+<tr><td>$n_y$</td><td>Factor de seguridad contra fluencia</td><td>Adimensional</td></tr>
+<tr><td>$S_a,\ S_m$</td><td>Coordenadas alternante y media de un punto de la frontera de falla</td><td>MPa, ksi</td></tr>
+<tr><td>$r$</td><td>Pendiente de la línea de carga</td><td>Adimensional</td></tr>
+<tr><td>$r_{\mathrm{crit}}$</td><td>Pendiente crítica en la intersección de fronteras</td><td>Adimensional</td></tr>
+<tr><td>$\sigma^{\prime}_a,\ \sigma^{\prime}_m$</td><td>Esfuerzos equivalentes alternante y medio combinados</td><td>MPa, ksi</td></tr>
+<tr><td>$\sigma_{a0},\ \sigma_{m0}$</td><td>Esfuerzos normales nominales alternante y medio</td><td>MPa, ksi</td></tr>
+<tr><td>$\tau_{a0},\ \tau_{m0}$</td><td>Esfuerzos cortantes nominales alternante y medio</td><td>MPa, ksi</td></tr>
+<tr><td>$K_{f,b},\ K_{f,x}$</td><td>Factores de concentración por fatiga en flexión y carga axial</td><td>Adimensional</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<p class="nom-note">Los símbolos pueden repetirse con distintos significados: por ejemplo, $k_f$ y $K_f$ son factores diferentes; $r$ puede representar el radio de muesca o la pendiente de carga, y $a$ puede ser un coeficiente de ajuste o una constante de Neuber. Se debe interpretar cada símbolo según su ecuación.</p>
+</div>
 
 ### Naturaleza cíclica de las cargas
 
@@ -932,7 +1081,6 @@ html[data-theme="dark"] .crit-box .crit-table .crit-sf-row td{background:#44394b
 html[data-theme="dark"] .crit-box .crit-table td span[style*="color:#64748b"]{color:#b6c4d9!important}
 </style>
 
-#### Goodman modificado
 
 <div style="max-width:650px;margin:20px auto;text-align:center;">
 <svg class="fatiga-criterio-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380"><g font-family="Times New Roman,Times,serif"><text x="300" y="30" font-size="20" text-anchor="middle" font-weight="bold" fill="var(--fc-title)">Goodman modificado</text><line x1="68" y1="310" x2="543.2" y2="310" stroke="var(--fc-axis)" stroke-width="2" /><line x1="68" y1="310" x2="68" y2="40.30000000000001" stroke="var(--fc-axis)" stroke-width="2" /><text x="543.2" y="350.6" text-anchor="middle" font-size="15" fill="var(--fc-axis)">σm</text><text x="41.6" y="49.0" text-anchor="middle" font-size="15" fill="var(--fc-axis)">σa</text><text x="57.0" y="333.2" text-anchor="middle" font-size="15" fill="var(--fc-axis)">0</text><line x1="68" y1="107.0" x2="376.0" y2="310" stroke="var(--fc-muted)" stroke-width="2" stroke-dasharray="7 5"/><text x="147.2" y="138.9" text-anchor="start" font-size="15" fill="var(--fc-axis)">Langer</text><polyline points="68.00,199.80 72.40,200.90 76.80,202.00 81.20,203.11 85.60,204.21 90.00,205.31 94.40,206.41 98.80,207.51 103.20,208.62 107.60,209.72 112.00,210.82 116.40,211.92 120.80,213.02 125.20,214.13 129.60,215.23 134.00,216.33 138.40,217.43 142.80,218.53 147.20,219.64 151.60,220.74 156.00,221.84 160.40,222.94 164.80,224.04 169.20,225.15 173.60,226.25 178.00,227.35 182.40,228.45 186.80,229.55 191.20,230.66 195.60,231.76 200.00,232.86 204.40,233.96 208.80,235.06 213.20,236.17 217.60,237.27 222.00,238.37 226.40,239.47 230.80,240.57 235.20,241.68 239.60,242.78 244.00,243.88 248.40,244.98 252.80,246.08 257.20,247.19 261.60,248.29 266.00,249.39 270.40,250.49 274.80,251.59 279.20,252.70 283.60,253.80 288.00,254.90 292.40,256.00 296.80,257.10 301.20,258.21 305.60,259.31 310.00,260.41 314.40,261.51 318.80,262.61 323.20,263.72 327.60,264.82 332.00,265.92 336.40,267.02 340.80,268.12 345.20,269.23 349.60,270.33 354.00,271.43 358.40,272.53 362.80,273.63 367.20,274.74 371.60,275.84 376.00,276.94 380.40,278.04 384.80,279.14 389.20,280.25 393.60,281.35 398.00,282.45 402.40,283.55 406.80,284.65 411.20,285.76 415.60,286.86 420.00,287.96 424.40,289.06 428.80,290.16 433.20,291.27 437.60,292.37 442.00,293.47 446.40,294.57 450.80,295.67 455.20,296.78 459.60,297.88 464.00,298.98 468.40,300.08 472.80,301.18 477.20,302.29 481.60,303.39 486.00,304.49 490.40,305.59 494.80,306.69 499.20,307.80 503.60,308.90 508.00,310.00" fill="none" stroke="var(--fc-main)" stroke-width="3.5" stroke-linecap="round"/><line x1="376.0" y1="313.77" x2="376.0" y2="306.23" stroke="var(--fc-axis)" stroke-width="2" /><text x="376.0" y="331.75" text-anchor="middle" font-size="15" fill="var(--fc-axis)">Sy</text><line x1="508" y1="313.77" x2="508" y2="306.23" stroke="var(--fc-axis)" stroke-width="2" /><text x="508" y="331.75" text-anchor="middle" font-size="15" fill="var(--fc-axis)">Sut</text><line x1="62.72" y1="199.8" x2="73.28" y2="199.8" stroke="var(--fc-axis)" stroke-width="2" /><text x="54.8" y="203.28" text-anchor="end" font-size="15" fill="var(--fc-axis)">Se</text><line x1="62.72" y1="107.0" x2="73.28" y2="107.0" stroke="var(--fc-axis)" stroke-width="2" /><text x="54.8" y="110.48000000000002" text-anchor="end" font-size="15" fill="var(--fc-axis)">Sy</text><line x1="68" y1="310" x2="295.0967741935484" y2="256.6774193548387" stroke="var(--fc-critical)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="295.0967741935484" cy="256.6774193548387" r="4.5" fill="var(--fc-critical)"/><text x="314.89677419354837" y="239.2774193548387" text-anchor="start" font-size="15" fill="var(--fc-axis)">r crítico</text></g></svg>
