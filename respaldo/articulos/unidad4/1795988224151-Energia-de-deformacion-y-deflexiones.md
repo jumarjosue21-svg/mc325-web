@@ -1,0 +1,920 @@
+## 1. Energía de deformación en vigas de eje recto
+
+La energía de deformación es una medida de la cantidad de trabajo que desarrollan las fuerzas internas que actúan sobre un cuerpo deformable. En el caso de vigas de eje recto, las fuerzas internas actuantes usualmente son de tres tipos, por fuerza axial, momento flector y fuerza cortante.
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\large, scale=0.7]
+
+  \draw[dash dot, thick, gray!70!black] (-0.8,0) -- (13.3,0);
+
+  \draw[red!60!black] plot[smooth] coordinates {(0,1.1)(1,1.2)(2,1.0)(3,0.9)(4,1.0)(5,1.4)(6,1.7)(7,1.6)(8,1.3)(9,1.5)(10,2.0)(11,2.6)(12,2.8)};
+  \draw[red!60!black] (0,0.2) -- (0,1.1);
+  \draw[red!60!black] (12,0.2) -- (12,2.8);
+
+  \fill[blue!15] (0,-0.2) rectangle (12,0.2);
+  \draw[thick] (0,-0.2) rectangle (12,0.2);
+
+  \draw[red, ->, thick] (2.14,1.9) -- (2.14,0.2);
+  \node at (2.63,1.63) {$P$};
+
+  \draw[red, ->, thick] (6.25,0.35) arc (90:-90:0.35);
+  \node[fill=white, inner sep=1pt] at (6.79,0.71) {$M$};
+
+  \draw[thick, fill=white] (0,-0.2) -- (-0.6,-1.2) -- (0.6,-1.2) -- cycle;
+  \draw[thick] (-0.9,-1.2) -- (0.9,-1.2);
+  \fill[yellow!30] (-0.9,-1.2) rectangle (0.9,-1.4);
+  \foreach \x in {-0.8,-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8}{
+    \draw[yellow!60!orange, thin] (\x,-1.2) -- ++(-0.1,-0.2);
+  }
+
+  \draw[thick, fill=white] (12,-0.2) -- (11.4,-1.0) -- (12.6,-1.0) -- cycle;
+  \foreach \dx in {-0.6,0,0.6}{
+    \draw[thick, fill=white] (12+\dx,-1.25) circle (0.25);
+  }
+  \draw[thick] (11.1,-1.5) -- (12.9,-1.5);
+  \fill[yellow!30] (11.1,-1.5) rectangle (12.9,-1.7);
+
+  \begin{scope}[shift={(16,0)}]
+
+    \draw[dash dot, thick, gray!70!black] (-0.8,0) -- (6.5,0);
+    \draw[red!60!black] plot[smooth] coordinates {(0,1.1)(1,1.2)(2,1.0)(3,0.95)(4,1.25)};
+    \draw[red!60!black] (0,0.2) -- (0,1.1);
+    \draw[red!60!black] (4,0.2) -- (4,1.25);
+
+    \fill[blue!15] (0,-0.2) rectangle (4,0.2);
+    \draw[thick] (0,-0.2) rectangle (4,0.2);
+
+    \draw[red, ->, thick] (3.29,2.1) -- (3.29,0.2);
+    \node at (2.8,1.63) {$P$};
+
+    \draw[thick, fill=white] (0,-0.2) -- (-0.6,-1.4) -- (0.6,-1.4) -- cycle;
+    \draw[thick] (-0.9,-1.4) -- (0.9,-1.4);
+    \fill[yellow!30] (-0.9,-1.4) rectangle (0.9,-1.6);
+    \foreach \x in {-0.8,-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8}{
+      \draw[yellow!60!orange, thin] (\x,-1.4) -- ++(-0.1,-0.2);
+    }
+
+    \draw[red, ->, thick] (4.12,0.54) arc (90:-90:0.45);
+    \node[fill=white, inner sep=1pt] at (4.58,0.87) {$M$};
+
+    \draw[red, ->, thick] (4,0) -- (5.2,0);
+    \node at (5.43,0.41) {$N$};
+
+    \draw[red, ->, thick] (4,0) -- (4,-1.2);
+    \node at (3.7,-0.8) {$V$};
+
+  \end{scope}
+
+\end{tikzpicture}
+</script>
+
+La energía de deformación total de un elemento diferencial puede ser calculado de forma independiente para cada una de las fuerzas internas existentes dentro de la viga. A continuación, se muestra el cálculo realizado para cada uno de estos casos.
+
+### 1.1 Energía de deformación por carga axial
+
+Para un elemento de longitud dx de la viga mostrada anteriormente, se tiene que el trabajo que realiza la fuerza normal sobre este elemento diferencial viene dado como el semiproducto de la fuerza normal y la diferencial de deformación. Es decir, se tiene la siguiente expresión:
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\large, scale=0.95]
+
+  \fill[blue!15] (0,0) rectangle (2.5,2.5);
+  \draw[thick] (0,0) rectangle (2.5,2.5);
+  \draw[red, ->, thick] (0,1.25) -- (-2.4,1.25);
+  \node at (-1.77,1.68) {$N$};
+  \draw[red, ->, thick] (2.5,1.25) -- (4.9,1.25);
+  \node at (4.1,1.68) {$N$};
+  \begin{scope}[shift={(0,0.18)}]
+    \draw[<->, thick] (0,-0.5) -- (2.5,-0.5);
+    \draw[thick] (0,-0.25) -- (0,-0.75);
+    \draw[thick] (2.5,-0.25) -- (2.5,-0.75);
+    \node at (1.22,-0.93) {$dx$};
+  \end{scope}
+
+\end{tikzpicture}
+</script>
+
+$$
+dU_a=\frac{1}{2}N(d\delta)
+$$
+
+Si durante este proceso el cuerpo se mantiene lineal y elástico, se puede establecer la siguiente relación como consecuencia de la ley de Hooke.
+
+$$
+d\delta=\frac{N}{EA}\,dx
+$$
+
+La energía total producida por la fuerza axial a lo largo del elemento se obtiene por integración en toda la longitud, es decir:
+
+$$
+dU_a=\frac{1}{2}\frac{N^2}{EA}\,dx
+$$
+
+$$
+\boxed{
+U_a=\frac{1}{2}\int_0^L\frac{N^2}{EA}\,dx
+}
+$$
+
+### 1.2 Energía de deformación por flexión
+
+A diferencia de las fuerzas axiales, los momentos flectores producen giro en la sección, tal como se muestra en el siguiente gráfico. Esta dupla, momento y giro de la sección también genera trabajo. Si se grafica la relación entre los momentos y los giros de la sección se encontrará que esta guarda una relación lineal, por lo que el trabajo neto será simplemente el semiproducto del momento y el diferencial de giro para un elemento diferencial como el mostrado. Es decir, se tendría la siguiente expresión.
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\large, scale=1.2]
+
+  \begin{scope}[shift={(0,3.2)}]
+
+    \fill[blue!20] (270:1.8) -- (280:1.8) -- (290:1.8) -- (300:1.8) -- (310:1.8) -- (320:1.8) -- (327:1.8) -- (327:2.9) -- (320:2.9) -- (310:2.9) -- (300:2.9) -- (290:2.9) -- (280:2.9) -- (270:2.9) -- cycle;
+
+    \draw[thick] (270:1.8) arc (270:327:1.8);
+    \draw[thick] (270:2.9) arc (270:327:2.9);
+    \draw[thick] (270:1.8) -- (270:2.9);
+    \draw[thick] (327:1.8) -- (327:2.9);
+
+    \draw[thick, blue!60!black, densely dashed] (270:2.35) arc (270:327:2.35);
+
+    \draw[dashed, gray!70!black] (0,0) -- (0,-3.5);
+    \draw[dashed, gray!70!black] (0,0) -- (327:2.9);
+
+    \draw[<->, thick, gray!70!black] (270:0.9) arc (270:327:0.9);
+    \node at (298:1.25) {$\theta$};
+
+  \end{scope}
+
+  \draw[dashed, gray!70!black] (2.43,1.62) -- (2.43,-0.3);
+
+  \draw[<->, thick] (0,-0.1) -- (2.43,-0.1);
+  \node at (1.22,0.12) {$dx$};
+
+  \begin{scope}[shift={(-0.07,0.85)}]
+    \draw[red, ->, thick] (260:0.6) arc (260:100:0.6);
+  \end{scope}
+  \node at (-1.0,0.85) {$M$};
+
+  \begin{scope}[shift={(2.04,2.04)}]
+    \draw[red, ->, thick] (-33:0.55) arc (-33:147:0.55);
+  \end{scope}
+  \node at (2.68,2.62) {$M$};
+
+\end{tikzpicture}
+</script>
+
+$$
+dU_f=\frac{1}{2}M(d\theta)
+$$
+
+Si, al igual que el caso anterior, existe el trabajo se desarrolla dentro del intervalo elástico lineal del comportamiento del material, se tiene la siguiente relación:
+
+$$
+d\theta=\frac{M}{EI}\,dx
+$$
+
+Finalmente, la energía de deformación producida por la acción del momento flector será simplemente la integral a lo largo del elemento. Hecho de esta forma se obtiene:
+
+$$
+dU_f=\frac{1}{2}\frac{M^2}{EI}\,dx
+$$
+
+$$
+\boxed{
+U_f=\frac{1}{2}\int_0^L\frac{M^2}{EI}\,dx
+}
+$$
+
+### 1.3 Energía de deformación por corte
+
+En un elemento diferencial de longitud dx, además de encontrar fuerzas axiales y momentos flectores, también encontramos fuerzas cortantes o de cizalla, que tienden a deformar angularmente el elemento, tal como se muestra en la figura mostrada.
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\large, scale=1.2]
+
+  \fill[blue!20] (0,2.4) -- (0,0.5) -- (1.9,-0.5) -- (1.9,1.33) -- cycle;
+  \draw[thick] (0,2.4) -- (0,0.5) -- (1.9,-0.5) -- (1.9,1.33) -- cycle;
+
+  \draw[dashed, thick, gray!70!black] (0,2.4) -- (1.9,2.4);
+  \draw[dashed, thick, gray!70!black] (0,0.5) -- (1.9,0.5);
+  \draw[dashed, thick, gray!70!black] (1.9,1.33) -- (1.9,2.4);
+  \draw[dashed, thick, gray!70!black] (1.9,-0.5) -- (1.9,-1.0);
+  \draw[dashed, thick, gray!70!black] (0,0.5) -- (0,-1.0);
+
+  \draw[<->, thick] (0,-0.85) -- (1.9,-0.85);
+  \node at (0.95,-0.62) {$dx$};
+
+  \draw[<->, thick] (2.17,2.4) -- (2.17,1.33);
+  \node at (2.51,1.88) {$dv$};
+
+  \draw[thick, gray!70!black] (0.55,2.4) arc (0:-45:0.35);
+  \node at (0.73,2.17) {$\gamma$};
+
+  \draw[red, ->, very thick] (-0.33,0.33) -- (-0.33,1.63);
+  \node at (-0.64,0.95) {$V$};
+
+  \draw[red, ->, very thick] (2.17,1) -- (2.17,-0.6);
+  \node at (2.47,0.29) {$V$};
+
+\end{tikzpicture}
+</script>
+
+Las fuerzas cortantes provocan una deformación transversal adicional a las provocadas por la flexión, por lo que generan un trabajo adicional.
+
+El trabajo adicional sería simplemente el semiproducto del cortante y desplazamiento dv provocado, es decir:
+
+$$
+du_s=\frac{1}{2}V\,dv
+$$
+
+Además, geométricamente se aprecia la siguiente relación trigonométrica entre el desplazamiento vertical y la deformación angular.
+
+$$
+\tan\gamma=\frac{dv}{dx}
+$$
+
+(Aprox. 1° orden)
+
+$$
+\Rightarrow\quad
+\gamma\approx\tan\gamma
+\Rightarrow\gamma=\frac{dv}{dx}
+$$
+
+Además, si se cumple que el material permanece lineal elástico durante el proceso analizado se cumple la ley de Hooke para el cortante, es decir:
+
+$$
+\tau=G\gamma
+$$
+
+Sustituyendo todas estas consideraciones se obtiene una expresión para el desplazamiento vertical producido por la fuerza cortante útil para obtener una expresión simplificada de la energía de deformación por cortante.
+
+$$
+\alpha\frac{V}{A}
+=G\frac{dv}{dx}
+$$
+
+$$
+\Rightarrow\quad
+dv=\frac{\alpha V}{GA}\,dx
+$$
+
+$$
+\Rightarrow\quad
+du_s=\frac{1}{2}\frac{\alpha V^2}{GA}\,dx
+$$
+
+Integrando a lo largo de toda la viga se obtiene la energía de deformación por cortante total del sistema.
+
+$$
+\boxed{
+U_s=\frac{1}{2}\int_0^L
+\frac{\alpha V^2}{AG}\,dx
+}
+$$
+
+La energía de deformación total de la viga será igual a la suma de estos términos, es decir:
+
+$$
+\boxed{U=\frac{1}{2}\int_0^L\frac{N^2}{EA}\,dx+\frac{1}{2}\int_0^L\frac{M^2}{EI}\,dx+\frac{1}{2}\int_0^L\frac{\alpha V^2}{AG}\,dx}
+$$
+
+### 1.4 Energía de deformación total en una viga simplemente apoyada
+
+En el caso de una viga simplemente apoyada sometida a carga distribuida transversal w, con coeficiente elástico E, G, momento de inercia de la sección transversal I y área de la sección transversal A, la expresión para la energía de deformación total de la viga será:
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\large, scale=0.95]
+
+  \draw[red, thick] (0,2.0) -- (12.6,2.0);
+  \foreach \x in {0,1.05,2.1,3.15,4.2,5.25,6.3,7.35,8.4,9.45,10.5,11.55,12.6}{
+    \draw[red, ->, thick] (\x,2.0) -- (\x,0.25);
+  }
+  \node at (-0.43,1.76) {$w$};
+
+  \fill[blue!15] (0,-0.2) rectangle (12.6,0.2);
+  \draw[thick] (0,-0.2) rectangle (12.6,0.2);
+
+  \draw[thick, gray!70!black, densely dashed] (-1.0,0) -- (13.6,0);
+
+  \node at (6.3,-0.7) {$E, I, G$};
+
+  \draw[thick, fill=white] (0,-0.2) -- (-0.6,-1.3) -- (0.6,-1.3) -- cycle;
+  \draw[thick] (-0.9,-1.3) -- (0.9,-1.3);
+  \fill[yellow!30] (-0.9,-1.3) rectangle (0.9,-1.5);
+  \foreach \x in {-0.8,-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8}{
+    \draw[yellow!60!orange, thin] (\x,-1.3) -- ++(-0.1,-0.2);
+  }
+
+  \draw[thick, fill=white] (12.6,-0.2) -- (12.0,-0.95) -- (13.2,-0.95) -- cycle;
+  \foreach \dx in {-0.6,0,0.6}{
+    \draw[thick, fill=white] (12.6+\dx,-1.2) circle (0.25);
+  }
+  \draw[thick] (11.7,-1.45) -- (13.5,-1.45);
+  \fill[yellow!30] (11.7,-1.45) rectangle (13.5,-1.65);
+
+  \draw[dashed, gray!70!black] (0,-1.3) -- (0,-2.3);
+  \draw[dashed, gray!70!black] (12.6,-1.65) -- (12.6,-2.3);
+  \draw[<->, thick] (0,-2.1) -- (12.6,-2.1);
+  \node at (6.3,-1.8) {$L$};
+
+\end{tikzpicture}
+</script>
+
+$$
+U=U_f+U_s
+=\frac{1}{2}\int_0^L\frac{M^2}{EI}\,dx
++\frac{1}{2}\int_0^L\frac{\alpha V^2}{AG}\,dx
+$$
+
+Para el cálculo de la energía de deformación se requiere tener expresiones para el momento flector y la fuerza cortante como función de la coordenada x, esto se puede obtener a partir del diagrama de fuerzas internas, es decir:
+
+**Para la fuerza cortante**
+
+$$
+V_{(x)}=\frac{\omega L}{2}-\omega x
+$$
+
+$$
+V_{(x)}=\frac{\omega L}{2}
+\left(1-\frac{2x}{L}\right)
+$$
+
+**Para el momento flector**
+
+$$
+M_{(x)}=\frac{\omega L}{2}x-\frac{\omega}{2}x^2
+$$
+
+$$
+M_{(x)}=\frac{\omega L^2}{2}
+\left[
+\frac{x}{L}-\left(\frac{x}{L}\right)^2
+\right]
+$$
+
+Sustituyendo estas expresiones en las integrales mostradas e integrando caso por caso se tienen los siguientes resultados
+
+**Para la energía de deformación por corte:**
+
+$$
+U_s=
+\frac{1}{2}\frac{\alpha}{AG}
+\int_0^L
+\left(\frac{\omega L}{2}-\omega x\right)^2dx
+$$
+
+$$
+\Rightarrow\quad
+U_s=
+\frac{\alpha\omega^2L^2}{8AG}
+\int_0^L
+\left(1-\frac{2x}{L}\right)^2dx
+$$
+
+$$
+U_s=
+\frac{\alpha\omega^2L^2}{8AG}
+\left(\frac{L}{3}\right)
+$$
+
+$$
+\boxed{
+U_s=\frac{\alpha\omega^2L^3}{24AG}
+}
+$$
+
+**Para la energía de deformación por flexión:**
+
+$$
+U_f=\frac{\omega^2L^4}{8EI}\int_0^L\left[\frac{x}{L}-\left(\frac{x}{L}\right)^2\right]^2dx
+$$
+
+$$
+\boxed{
+U_f=\frac{\omega^2L^5}{240EI}
+}
+$$
+
+La relación de energías de deformación es:
+
+$$
+\frac{U_f}{U_s}
+=
+\frac{24AG}{240\alpha EI}L^2
+$$
+
+$$
+\Rightarrow\quad
+\frac{U_f}{U_s}
+=
+\frac{6G}{5\alpha E}
+\left(\frac{L}{h}\right)^2
+$$
+
+$$
+\boxed{
+\frac{U_f}{U_s}
+=\lambda\left(\frac{L}{h}\right)^2
+}
+$$
+
+$$
+Si\left(\frac{E}{G}=0.5\Rightarrow\lambda=2.4\right),
+$$
+
+$$
+\boxed{
+\frac{U_f}{U_s}
+=2.4\left(\frac{L}{h}\right)^2
+}
+$$
+
+**Tabla 1: Relación de energía de deformación por flexión y cortante contra la razón de esbeltez de una viga.**
+
+| $L/h$ | $U_f/U_s$ | $U_f$ | $U_s$ |
+|---:|---:|---:|---:|
+| 0.01 | 0.0 | 0.0% | 100.0% |
+| 1.00 | 2.4 | 70.6% | 29.4% |
+| 2.00 | 9.6 | 90.6% | 9.4% |
+| 3.00 | 21.6 | 95.6% | 4.4% |
+| 4.00 | 38.4 | 97.5% | 2.5% |
+| 5.00 | 60.0 | 98.4% | 1.6% |
+| 6.00 | 86.4 | 98.9% | 1.1% |
+| 7.00 | 117.6 | 99.2% | 0.8% |
+| 8.00 | 153.6 | 99.4% | 0.6% |
+| 9.00 | 194.4 | 99.5% | 0.5% |
+| 10.00 | 240.0 | 99.6% | 0.4% |
+| 11.00 | 290.4 | 99.7% | 0.3% |
+| 12.00 | 345.6 | 99.7% | 0.3% |
+| 13.00 | 405.6 | 99.8% | 0.2% |
+| 14.00 | 470.4 | 99.8% | 0.2% |
+| 15.00 | 540.0 | 99.8% | 0.2% |
+| 16.00 | 614.4 | 99.8% | 0.2% |
+| 17.00 | 693.6 | 99.9% | 0.1% |
+| 18.00 | 777.6 | 99.9% | 0.1% |
+| 19.00 | 866.4 | 99.9% | 0.1% |
+| 20.00 | 960.0 | 99.9% | 0.1% |
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="100%" style="max-width:760px;height:auto" role="img" aria-label="Gráfico de energía de deformación por flexión y cortante">
+<rect width="760" height="430" fill="white"/>
+<g font-family="Georgia,serif" fill="#222">
+<g stroke="#dedede" stroke-width="1">
+<line x1="105" y1="30" x2="700" y2="30"/>
+<line x1="105" y1="86.7" x2="700" y2="86.7"/>
+<line x1="105" y1="143.3" x2="700" y2="143.3"/>
+<line x1="105" y1="200" x2="700" y2="200"/>
+<line x1="105" y1="256.7" x2="700" y2="256.7"/>
+<line x1="105" y1="313.3" x2="700" y2="313.3"/>
+<line x1="105" y1="370" x2="700" y2="370"/>
+<line x1="105" y1="30" x2="105" y2="370"/>
+<line x1="224" y1="30" x2="224" y2="370"/>
+<line x1="343" y1="30" x2="343" y2="370"/>
+<line x1="462" y1="30" x2="462" y2="370"/>
+<line x1="581" y1="30" x2="581" y2="370"/>
+<line x1="700" y1="30" x2="700" y2="370"/>
+</g>
+<g stroke="#888" stroke-width="1.2">
+<line x1="105" y1="30" x2="105" y2="370"/>
+<line x1="105" y1="370" x2="700" y2="370"/>
+</g>
+<g font-size="17" text-anchor="end">
+<text x="88" y="376">0%</text>
+<text x="88" y="319">20%</text>
+<text x="88" y="263">40%</text>
+<text x="88" y="206">60%</text>
+<text x="88" y="149">80%</text>
+<text x="88" y="93">100%</text>
+<text x="88" y="36">120%</text>
+</g>
+<g font-size="17" text-anchor="middle">
+<text x="105" y="398">0</text>
+<text x="224" y="398">2</text>
+<text x="343" y="398">4</text>
+<text x="462" y="398">6</text>
+<text x="581" y="398">8</text>
+<text x="700" y="398">10</text>
+</g>
+<text x="402" y="424" font-size="18" text-anchor="middle">L/h</text>
+<text transform="translate(30 200) rotate(-90)" font-size="18" text-anchor="middle">Energía de deformación</text>
+<polyline points="105,370 164.5,172 224,115 283.5,101 343,95 402.5,92 462,90 521.5,89 581,89 640.5,89 700,89" fill="none" stroke="#17658c" stroke-width="2.5"/>
+<g fill="white" stroke="#17658c" stroke-width="1.5">
+<rect x="100.5" y="365.5" width="9" height="9"/>
+<rect x="160" y="167.5" width="9" height="9"/>
+<rect x="219.5" y="110.5" width="9" height="9"/>
+<rect x="279" y="96.5" width="9" height="9"/>
+<rect x="338.5" y="90.5" width="9" height="9"/>
+<rect x="398" y="87.5" width="9" height="9"/>
+<rect x="457.5" y="85.5" width="9" height="9"/>
+<rect x="517" y="84.5" width="9" height="9"/>
+<rect x="576.5" y="84.5" width="9" height="9"/>
+<rect x="636" y="84.5" width="9" height="9"/>
+<rect x="695.5" y="84.5" width="9" height="9"/>
+</g>
+<polyline points="105,86.7 164.5,285 224,341.7 283.5,358.7 343,364.3 402.5,367.2 462,368.6 521.5,369.2 581,369.4 640.5,369.7 700,370" fill="none" stroke="#ed1c24" stroke-width="2.5"/>
+<g fill="white" stroke="#ed1c24" stroke-width="1.5">
+<circle cx="105" cy="86.7" r="4"/>
+<circle cx="164.5" cy="285" r="4"/>
+<circle cx="224" cy="341.7" r="4"/>
+<circle cx="283.5" cy="358.7" r="4"/>
+<circle cx="343" cy="364.3" r="4"/>
+<circle cx="402.5" cy="367.2" r="4"/>
+<circle cx="462" cy="368.6" r="4"/>
+<circle cx="521.5" cy="369.2" r="4"/>
+<circle cx="581" cy="369.4" r="4"/>
+<circle cx="640.5" cy="369.7" r="4"/>
+<circle cx="700" cy="370" r="4"/>
+</g>
+<rect x="510" y="272" width="190" height="65" fill="white" opacity="0.94"/>
+<line x1="535" y1="290" x2="568" y2="290" stroke="#17658c" stroke-width="2.5"/>
+<rect x="547" y="285.5" width="9" height="9" fill="white" stroke="#17658c" stroke-width="1.5"/>
+<text x="578" y="296" font-size="17">Flexión</text>
+<line x1="535" y1="325" x2="568" y2="325" stroke="#ed1c24" stroke-width="2.5"/>
+<circle cx="552" cy="325" r="4" fill="white" stroke="#ed1c24" stroke-width="1.5"/>
+<text x="578" y="331" font-size="17">Cortante</text>
+</g>
+</svg>
+
+*Figura 19: Relación entre la energía de deformación por flexión y cortante en una viga con carga transversal.*
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="100%" style="max-width:760px;height:auto" role="img" aria-label="Diagrama de barras de energía de flexión y energía de corte según L/h">
+<rect width="760" height="430" fill="white"/>
+<g font-family="Georgia,serif" fill="#222">
+<g stroke="#dedede" stroke-width="1">
+<line x1="105" y1="30" x2="700" y2="30"/>
+<line x1="105" y1="86.7" x2="700" y2="86.7"/>
+<line x1="105" y1="143.3" x2="700" y2="143.3"/>
+<line x1="105" y1="200" x2="700" y2="200"/>
+<line x1="105" y1="256.7" x2="700" y2="256.7"/>
+<line x1="105" y1="313.3" x2="700" y2="313.3"/>
+<line x1="105" y1="370" x2="700" y2="370"/>
+</g>
+<g font-size="17" text-anchor="end">
+<text x="95" y="376">0%</text>
+<text x="95" y="319">20%</text>
+<text x="95" y="263">40%</text>
+<text x="95" y="206">60%</text>
+<text x="95" y="149">80%</text>
+<text x="95" y="93">100%</text>
+<text x="95" y="36">120%</text>
+</g>
+<g font-size="17" text-anchor="middle">
+<text x="147" y="396">0</text>
+<text x="213" y="396">1</text>
+<text x="279" y="396">2</text>
+<text x="345" y="396">3</text>
+<text x="411" y="396">4</text>
+<text x="477" y="396">5</text>
+<text x="543" y="396">6</text>
+<text x="609" y="396">7</text>
+<text x="675" y="396">8</text>
+</g>
+<g fill="#17658c">
+<rect x="205" y="170" width="16" height="200"/>
+<rect x="271" y="113.3" width="16" height="256.7"/>
+<rect x="337" y="99.1" width="16" height="270.9"/>
+<rect x="403" y="93.7" width="16" height="276.3"/>
+<rect x="469" y="91.2" width="16" height="278.8"/>
+<rect x="535" y="89.8" width="16" height="280.2"/>
+<rect x="601" y="88.9" width="16" height="281.1"/>
+<rect x="667" y="88.4" width="16" height="281.6"/>
+</g>
+<g fill="#ed7d31">
+<rect x="139" y="86.7" width="16" height="283.3"/>
+<rect x="221" y="286.7" width="16" height="83.3"/>
+<rect x="287" y="343.4" width="16" height="26.6"/>
+<rect x="353" y="357.5" width="16" height="12.5"/>
+<rect x="419" y="362.9" width="16" height="7.1"/>
+<rect x="485" y="365.5" width="16" height="4.5"/>
+<rect x="551" y="366.9" width="16" height="3.1"/>
+<rect x="617" y="367.7" width="16" height="2.3"/>
+<rect x="683" y="368.3" width="16" height="1.7"/>
+</g>
+<line x1="105" y1="370" x2="700" y2="370" stroke="#888" stroke-width="1.2"/>
+<rect x="250" y="410" width="12" height="12" fill="#17658c"/>
+<text x="268" y="421" font-size="17">Energía flexión</text>
+<rect x="420" y="410" width="12" height="12" fill="#ed7d31"/>
+<text x="438" y="421" font-size="17">Energía corte</text>
+</g>
+</svg>
+
+*Figura 20: Diagrama de barras de la energía de deformación por flexión y cortante en una viga con carga transversal.*
+
+
+
+## 2. Energía de deformación en vigas de eje curvo
+
+La energía de deformación en un elemento estructural cualquiera puede calcularse de forma general como la suma de la energía de deformación producida de forma independiente por la energía de deformación por flexión, axial y momento flector.
+
+### 2.1 Energía de deformación por momentos
+
+Cuando sobre un elemento curva esta actuando un momento flexionante M, este elemento tiende a incrementar la medida del ángulo centra y a reducir el radio de curvatura. Esto hace que los extremos donde se encuentra actuando los momentos flectores giren un ángulo. En estas condiciones, la energía de deformación por flexión sería el semiproducto del momento y el diferencial del giro.
+
+$$
+dU_f=\frac{1}{2}M\delta(d\theta)
+$$
+
+Si además, el material aun esta dentro del rango de comportamiento elástico lineal, se cumple la siguiente relación que vincula este diferencial de giro, el momento aplicado y otras constantes del material y de la sección, tal como se muestra a continuación:
+
+$$
+\delta(d\theta)=\frac{M}{EAe}\,d\theta
+$$
+
+Sustituyendo esta expresión en la ecuación del cálculo de la energía de deformación, se tiene la siguiente expresión:
+
+$$
+dU_f=\frac{1}{2}\frac{M^2}{EAe}\,d\theta
+=\frac{1}{2}\frac{M^2}{EAeR}\,ds
+$$
+
+$$
+\boxed{
+U_f=\int_L\frac{1}{2}\frac{M^2}{EAeR}\,ds
+}
+$$
+
+Como se puede apreciar, a diferencia de la teoría de vigas de eje recto, la energía de deformación por flexión en elementos curvos tiene como variables el radio de curvatura de la geometría inicial del elemento, así como excentricidad, es decir, la diferencia entre la posición del centroide y el eje neutro.
+
+### 2.2 Energía de deformación de momento por deformación axial
+
+Además del momento flector, se aplica una carga axial que pasa por el eje del elemento, aunque esta carga en general solo induce energía por deformación axial, provoca un giro diferencial negativo en el elemento. Este giro diferencial provoca en el momento flector un giro adicional, que a su vez provoca un incremento de la energía.
+
+$$
+R\delta(d\theta)=\frac{N}{EA}\,dx,
+\qquad
+\delta(d\theta)=\frac{N}{EAR}\,dx
+$$
+
+El incremento de la energía de deformación se obtiene como el producto del momento flector y el giro diferencial. Si, además, como hasta ahora, estamos dentro del rango elástico lineal, la energía de deformación se obtiene de la siguiente expresión:
+
+$$
+dU_{fM}=-M\delta(d\theta)
+=-\frac{MN}{EAR}\,dx
+$$
+
+Integrando esta expresión a lo largo del elemento, se obtiene la energía de deformación del momento flector provocada por el giro negativo debida a las fuerzas axiales.
+
+$$
+\boxed{
+U_{fM}=-\int_L\frac{MN}{EAR}\,dx
+}
+$$
+
+### 2.3 Energía de deformación por fuerza axial
+
+La energía de deformación axial en el elemento se obtiene como el semiproducto de la carga y la deformación axiales, en forma diferencial se obtiene la siguiente relación.
+
+$$
+dU_a=\frac{1}{2}N\,du
+$$
+
+La deformación axial provocada por la acción de las cargas axiales se puede obtener a partir de la siguiente relación.
+
+$$
+du=\frac{N}{EA}\,ds
+$$
+
+Finalmente, el diferencial de la energía de deformación por fuerzas axiales tiene la siguiente expresión:
+
+$$
+dU_a=\frac{1}{2}\frac{N^2}{EA}\,ds
+$$
+
+Integrando esta expresión a lo largo del elemento, se obtiene lo siguiente:
+
+$$
+\boxed{
+U_a=\int_L\frac{1}{2}\frac{N^2}{EA}\,ds
+}
+$$
+
+### 2.4 Energía de deformación por fuerza cortante
+
+En el caso de fuerzas cortantes, la energía de deformación por cortante se obtiene como el semiproducto de la fuerza cortante y la deflexión que esta provoca.
+
+$$
+dU_s=\frac{1}{2}V\,dv
+$$
+
+Además, el diferencial de deflexión y el diferencial de arco se vinculan por de la deformación por cortante mediante la siguiente relación geométrica. Considerando que la deformación por cortante se puede obtener de la ley de Hooke para el cortante, en el caso de material elástico lineal, se obtiene:
+
+$$
+dv=\gamma ds=\frac{\alpha V}{AG}\,ds,
+\qquad
+\Rightarrow\quad
+dU_s=\frac{1}{2}\frac{\alpha V^2}{AG}\,ds
+$$
+
+Finalmente, integrando los diferenciales de energía a lo largo del elemento se tiene la expresión para la energía de deformación para elementos curvos.
+
+$$
+\boxed{
+U_s=\int_L\frac{1}{2}\frac{\alpha V^2}{AG}\,ds
+}
+$$
+
+Así, la energía de deformación total en un eje curvo producto de las fuerzas internas actuantes sobre este tiene la siguiente forma:
+
+$$
+\boxed{U=\frac{1}{2}\int_L\frac{M^2}{EAeR}\,ds-\int_L\frac{MN}{EAR}\,ds+\frac{1}{2}\int_L\frac{N^2}{EA}\,ds+\frac{1}{2}\int_L\frac{\alpha V^2}{AG}\,ds}
+$$
+
+
+## 3. Teoría de Castigliano
+
+Dado un cuerpo deformable arbitrario sujeto a una distribución de fuerzas cualquiera actuante sobre el mismo, tal como se muestra en la siguiente figura.
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\large, scale=1.0]
+
+  \fill[orange!20] plot[smooth cycle] coordinates {(0.5,2.6)(1.2,3.3)(2.6,3.9)(4.2,4.1)(5.8,4.3)(7.2,4.2)(8.2,3.9)(8.6,3.0)(8.4,2.0)(7.6,1.2)(6.4,0.7)(4.8,0.9)(3.2,1.0)(1.6,0.9)(0.7,1.3)(0.4,2.0)};
+  \draw[blue!20!black, line width=1.6pt] plot[smooth cycle] coordinates {(0.5,2.6)(1.2,3.3)(2.6,3.9)(4.2,4.1)(5.8,4.3)(7.2,4.2)(8.2,3.9)(8.6,3.0)(8.4,2.0)(7.6,1.2)(6.4,0.7)(4.8,0.9)(3.2,1.0)(1.6,0.9)(0.7,1.3)(0.4,2.0)};
+
+  \draw[green!60!black, ->, line width=2pt] (0.65,4.55) -- (1.35,3.65);
+  \node at (0.5,4) {$F_1$};
+
+  \draw[green!60!black, ->, line width=2pt] (3.28,0) -- (3.48,1);
+  \node at (3.7,0.4) {$F_2$};
+
+  \draw[green!60!black, ->, line width=2pt] (8.7,4.3) -- (7.7,3.9);
+  \node at (8.83,3.82) {$F_3$};
+
+  \draw[red, ->, line width=2pt] (5.1,3.9) -- (5.9,3.0);
+  \node at (5.84,3.73) {$\mathcal{P}$};
+  \draw[fill=white, line width=1.4pt, blue!20!black] (6.0,2.8) circle (0.12);
+
+\end{tikzpicture}
+</script>
+
+En estas condiciones, la energía de deformación del cuerpo será igual al trabajo externo realizado por las fuerzas externas. De esta forma, la energía de deformación puede ser considerada una función de n variables
+
+$$
+U=U(F_1,F_2,\ldots,P,\ldots,F_n)
+$$
+
+Ya que la energía de deformación depende de P, entre otras, si esta carga varía en dP, la energía de deformación final se puede expresar de la siguiente forma:
+
+$$
+U_f=U+\frac{\partial U}{\partial P}dP
+$$
+
+Si además suponemos que el cuerpo permanece dentro del rango de comportamiento elástico lineal, se puede aplicar el principio de superposición, esto implica que se pueden aplicar las cargas en un orden arbitrario y finalmente la energía de deformación no cambiará.
+
+Así, se puede aplicar en principio el dP al cuerpo, lo que provocará una energía de deformación igual:
+
+$$
+U_o=\frac{1}{2}dP\,d\Delta
+$$
+
+Y si luego se aplican las cargas originales, incluyendo la carga P, se obtiene la energía de deformación final como:
+
+$$
+U_f=\frac{1}{2}dP\,d\Delta+dP\Delta+U
+$$
+
+Al realizar una comparación entre esta energía de deformación y la energía de deformación por la variación de la carga P, se observa claramente que ambos deben ser iguales. Además, como el primer termino es de un orden diferencial superior puede considerarse cero con respecto del resto de términos, es decir:
+
+$$
+U_f=dP\Delta+U
+$$
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\large, scale=1.0]
+
+  \fill[orange!20] plot[smooth cycle] coordinates {(0.5,2.6)(1.2,3.3)(2.6,3.9)(4.2,4.1)(5.8,4.3)(7.2,4.2)(8.2,3.9)(8.6,3.0)(8.4,2.0)(7.6,1.2)(6.4,0.7)(4.8,0.9)(3.2,1.0)(1.6,0.9)(0.7,1.3)(0.4,2.0)};
+  \draw[blue!20!black, line width=1.6pt] plot[smooth cycle] coordinates {(0.5,2.6)(1.2,3.3)(2.6,3.9)(4.2,4.1)(5.8,4.3)(7.2,4.2)(8.2,3.9)(8.6,3.0)(8.4,2.0)(7.6,1.2)(6.4,0.7)(4.8,0.9)(3.2,1.0)(1.6,0.9)(0.7,1.3)(0.4,2.0)};
+
+  \draw[green!60!black, ->, line width=2pt] (0.65,4.55) -- (1.35,3.65);
+  \node at (0.5,4) {$F_1$};
+
+  \draw[green!60!black, ->, line width=2pt] (3.28,0) -- (3.48,1);
+  \node at (3.7,0.4) {$F_2$};
+
+  \draw[green!60!black, ->, line width=2pt] (8.7,4.3) -- (7.7,3.9);
+  \node at (8.83,3.82) {$F_3$};
+
+  \draw[blue!50!black, line width=1pt] (6.0,2.8) -- (7.24,1.5);
+
+  \draw[red, ->, line width=2pt] (5.1,3.82) -- (5.9,2.92);
+  \node at (5.77,3.65) {$dP$};
+  \draw[fill=white, line width=1.4pt, blue!20!black] (6.0,2.8) circle (0.12);
+
+\end{tikzpicture}
+</script>
+
+Comparando ambas expresiones para la energía de deformación, se concluye que el desplazamiento buscado debe ser igual a la derivada parcial de la energía de deformación con respecto de la carga actuando en la dirección del desplazamiento buscado.
+
+$$
+\boxed{
+\Delta=\frac{\partial U}{\partial P}
+}
+$$
+
+
+
+
+## 4. Cálculo de deflexiones
+
+### 4.1 Armaduras
+
+En el caso particular de armaduras, sus elementos están sujetos únicamente a fuerza axial, por lo que la energía de deformación total de la armadura será igual a la suma de tales efectos, es decir:
+
+$$
+\boxed{
+U=\frac{1}{2}\sum_i\int_0^L
+\frac{N_i^2}{E_iA_i}\,dx
+}
+$$
+
+Esta energía de deformación es, en general, función de un conjunto de fuerzas externas. Si se tiene interés en el cálculo de un desplazamiento particular, este puede ser obtenido como la derivada parcial de esta expresión con respecto de una fuerza que esté actuando en la misma dirección del desplazamiento deseado. En ese caso, tal desplazamiento puede ser obtenido mediante la siguiente expresión:
+
+$$
+\boxed{
+\Delta=\frac{\partial U}{\partial P}
+=\sum_i\int_0^L
+\frac{N_i}{E_iA_i}
+\left(\frac{\partial N_i}{\partial P}\right)dx
+}
+$$
+
+<!-- ESPACIO PARA INSERTAR IMAGEN: PUENTE DE ARMADURA -->
+
+### 4.2 Vigas de eje recto
+
+La energía de deformación para el caso de vigas de eje recto sujeta a un conjunto de fuerzas (F_i) y pares (M_i) externos tiene la siguiente forma general.
+
+$$
+\boxed{U=\frac{1}{2}\int_0^L\frac{N^2}{EA}\,dx+\frac{1}{2}\int_0^L\frac{M^2}{EI}\,dx+\frac{1}{2}\int_0^L\frac{\alpha V^2}{AG}\,dx}
+$$
+
+Si estamos interesados en obtener el desplazamiento de tal conjunto de fuerzas en un punto arbitrario O de la viga en dirección n, se deriva la energía de deformación con respecto de la fuerza actuante en ese punto y esa dirección (P). Esto da como resultado lo siguiente:
+
+$$
+\boxed{\Delta=\frac{\partial U}{\partial P}=\int_0^L\frac{N}{EA}\left(\frac{\partial N}{\partial P}\right)dx+\int_0^L\frac{M}{EI}\left(\frac{\partial M}{\partial P}\right)dx+\int_0^L\frac{\alpha V}{AG}\left(\frac{\partial V}{\partial P}\right)dx}
+$$
+
+Si como ocurre en muchos de los casos de análisis de vigas de ejes rectos, la fuerza axial es cero, la expresión anterior puede reducirse a la siguiente expresión:
+
+$$
+\boxed{
+\Delta=\frac{\partial U}{\partial P}
+=\int_0^L\frac{M}{EI}
+\left(\frac{\partial M}{\partial P}\right)dx
++\int_0^L\frac{\alpha V}{AG}
+\left(\frac{\partial V}{\partial P}\right)dx
+}
+$$
+
+En muchos casos la relación de aspecto de la viga puede ser tal que el aporte de la energía de deformación por fuerza cortante con respecto del de la energía de deformación fuera despreciable, en esos casos la expresión se simplifica aún más, dando como resultado que:
+
+$$
+\boxed{
+\Delta=\frac{\partial U}{\partial P}
+=\int_0^L\frac{M}{EI}
+\left(\frac{\partial M}{\partial P}\right)dx
+}
+$$
+
+Esta es una conocida expresión para el cálculo de deflexiones en una viga de eje recto.
+
+### 4.3 Vigas de eje curvo
+
+En general, el comportamiento de una viga de eje curvo será determinado por la relación de aspecto R/h, es decir, la relación del radio de curvatura del elemento curvo al peralte de la sección, pues si este valor es grande, se puede afirmar que la curvatura de la sección es pequeña por lo que puede ser aproximada por la teoría de vigas de eje recto y las expresiones para el cálculo de deflexiones pueden simplificarse mucho. A continuación, expresamos tales condiciones.
+
+### 4.4 Vigas curvas gruesas (R/h<5)
+
+En el caso de vigas de eje curvo con relaciones de aspecto menores a cinco, el aporte de la energía de deformación por cortante y axial no puede despreciarse, por lo que el cálculo de la deflexión debe tener en cuenta estos aportes.
+
+La energía de deformación total para una viga de eje curvo tiene la siguiente expresión general:
+
+$$
+\boxed{
+U = \frac{1}{2}\int_L \frac{M^2}{EAeR}\,ds
+-\int_L \frac{MN}{EAR}\,ds
++\frac{1}{2}\int_L \frac{N^2}{EA}\,ds
++\frac{1}{2}\int_L \frac{\alpha V^2}{AG}\,ds
+}
+$$
+
+Si se está interesado en el desplazamiento de un punto cualquiera actuando sobre la viga, este puede ser obtenido simplemente como la derivada parcial de la energía de deformación con respecto de una fuerza actuando en dirección del desplazamiento, es decir:
+
+$$
+\boxed{\small
+\Delta=\frac{\partial U}{\partial P}
+=\int_L\frac{M}{EAeR}\left(\frac{\partial M}{\partial P}\right)ds
+-\int_L\frac{N}{EAR}\left(\frac{\partial M}{\partial P}\right)ds
+-\int_L\frac{M}{EAR}\left(\frac{\partial N}{\partial P}\right)ds
++\int_L\frac{N}{EA}\left(\frac{\partial N}{\partial P}\right)ds
++\int_L\frac{\alpha V}{AG}\left(\frac{\partial V}{\partial P}\right)ds
+}
+$$
+
+### 4.5 Vigas curvas delgadas (R/h>5)
+
+En el caso de vigas de eje curvo con relaciones de aspecto mayores a cinco, se observa que geométricamente las vigas se aproximan a las vigas de eje recto, además, si la relación de esbeltez, es decir, la relación L/h es mayor a cinco, el aporte de la cortante y la fuerza axial es insignificante con respecto de la energía de deformación por flexión por lo que la energía de deformación de una viga de eje curvo delgada puede expresarse como:
+
+$$
+\boxed{U=\frac{1}{2}\int_0^L\frac{M^2}{EI}\,dx}
+$$
+
+Con estas consideraciones, el desplazamiento de un punto de la viga puede obtenerse como la derivada parcial de la energía de deformación con respecto de una fuerza actuante en esa dirección.
+
+$$
+\boxed{\Delta=\frac{\partial U}{\partial P}=\int_0^L\frac{M}{EI}\left(\frac{\partial M}{\partial P}\right)dx}
+$$
