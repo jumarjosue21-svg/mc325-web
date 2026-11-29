@@ -285,7 +285,7 @@ Evaluando ambas expresiones en los bordes del cilindro:
      \end{aligned} $$
 
 <script type="text/tikz">
-\begin{tikzpicture}[>=latex, scale=0.80]
+\begin{tikzpicture}[>=latex, scale=0.74]
 
   % ====================================================================
   % PANEL IZQUIERDO: Seccion transversal y distribucion de sigma_r, sigma_t
@@ -360,56 +360,56 @@ Evaluando ambas expresiones en los bordes del cilindro:
     -- (0.815,-1.85) -- (0.765,-1.95) -- (0.723,-2.05) -- (0.686,-2.15)
     -- (0.640,-2.30) -- (0,-2.30) -- cycle;
 
-  \draw[->, blue!85!black, semithick] (2.45,-0.92) -- (1.64,-1.15);
-  \node[blue!85!black, font=\small, anchor=west] at (2.48,-0.92)
+  \draw[->, blue!85!black, semithick] (2.22,-0.88) -- (1.64,-1.15);
+  \node[blue!85!black, font=\small, anchor=west] at (2.25,-0.88)
     {$(\sigma_t)_{\mathrm{max}} = \displaystyle\frac{b^2 + a^2}{b^2 - a^2}\,p_i$};
 
   \draw[->, green!55!black, semithick]
-    (1.00,-1.72) .. controls (1.55,-2.02) and (2.10,-2.02) .. (2.45,-2.02);
-  \node[green!55!black, font=\small, anchor=west] at (2.48,-2.02) {$\sigma_t$};
+    (1.00,-1.72) .. controls (1.55,-2.02) and (2.00,-2.02) .. (2.30,-2.02);
+  \node[green!55!black, font=\small, anchor=west] at (2.33,-2.02) {$\sigma_t$};
 
-  \draw[->, green!55!black, semithick] (1.40,-2.88) -- (0.67,-2.33);
-  \node[green!55!black, font=\small, anchor=west] at (1.45,-2.90)
+  \draw[->, green!55!black, semithick] (1.35,-2.88) -- (0.67,-2.33);
+  \node[green!55!black, font=\small, anchor=west] at (1.40,-2.90)
     {$(\sigma_t)_{\mathrm{min}} = \displaystyle\frac{2a^2}{b^2 - a^2}\,p_i$};
 
-  % Separador vertical sutil entre paneles
-  \draw[black!35, dashed, thin] (5.65,-3.10) -- (5.65,2.75);
+  % Separador vertical sutil entre paneles (despejado de etiquetas)
+  \draw[black!35, dashed, thin] (6.45,-3.10) -- (6.45,2.75);
 
   % ====================================================================
   % PANEL DERECHO: Estado de esfuerzos en los elementos diferenciales
   % ====================================================================
 
-  \node[font=\small] at (8.05,2.62) {\textbf{Pared interior ($r = a$)}};
+  \node[font=\small] at (9.15,2.62) {\textbf{Pared interior ($r = a$)}};
 
   \filldraw[fill=red!18, draw=red!80!black, very thick]
-    (7.55,0.65) rectangle (8.55,1.65);
-  \node[red!80!black, font=\footnotesize] at (8.05,1.15) {$r = a$};
+    (8.65,0.65) rectangle (9.65,1.65);
+  \node[red!80!black, font=\footnotesize] at (9.15,1.15) {$r = a$};
 
-  \draw[->, red!80!black, very thick] (8.05,2.28) -- (8.05,1.67);
-  \node[red!80!black, font=\small, anchor=west] at (8.17,2.00) {$\sigma_r = -p_i$};
-  \draw[->, red!80!black, very thick] (8.05,0.02) -- (8.05,0.63);
-  \node[red!80!black, font=\small, anchor=west] at (8.17,0.30) {$p_i$};
+  \draw[->, red!80!black, very thick] (9.15,2.28) -- (9.15,1.67);
+  \node[red!80!black, font=\small, anchor=west] at (9.27,2.00) {$\sigma_r = -p_i$};
+  \draw[->, red!80!black, very thick] (9.15,0.02) -- (9.15,0.63);
+  \node[red!80!black, font=\small, anchor=west] at (9.27,0.30) {$p_i$};
 
-  \draw[->, blue!85!black, very thick] (7.53,1.15) -- (6.70,1.15);
-  \node[blue!85!black, font=\small, anchor=east] at (6.65,1.15) {$\sigma_t$};
-  \draw[->, blue!85!black, very thick] (8.57,1.15) -- (9.35,1.15);
-  \node[blue!85!black, font=\small, anchor=west] at (9.40,1.15) {$(\sigma_t)_{\mathrm{max}}$};
+  \draw[->, blue!85!black, very thick] (8.63,1.15) -- (7.80,1.15);
+  \node[blue!85!black, font=\small, anchor=east] at (7.75,1.15) {$\sigma_t$};
+  \draw[->, blue!85!black, very thick] (9.67,1.15) -- (10.45,1.15);
+  \node[blue!85!black, font=\small, anchor=west] at (10.50,1.15) {$(\sigma_t)_{\mathrm{max}}$};
 
-  \node[blue!85!black, font=\small] at (8.05,-0.32) {$\tau_{r\theta} = 0$};
+  \node[blue!85!black, font=\small] at (9.15,-0.32) {$\tau_{r\theta} = 0$};
 
-  \node[font=\small] at (8.05,-0.95) {\textbf{Pared exterior ($r = b$)}};
-  \node[red!80!black, font=\small] at (8.05,-1.32) {$\sigma_r = 0$};
+  \node[font=\small] at (9.15,-0.95) {\textbf{Pared exterior ($r = b$)}};
+  \node[red!80!black, font=\small] at (9.15,-1.32) {$\sigma_r = 0$};
 
   \filldraw[fill=green!18, draw=green!55!black, very thick]
-    (7.55,-2.55) rectangle (8.55,-1.55);
-  \node[green!55!black, font=\footnotesize] at (8.05,-2.05) {$r = b$};
+    (8.65,-2.55) rectangle (9.65,-1.55);
+  \node[green!55!black, font=\footnotesize] at (9.15,-2.05) {$r = b$};
 
-  \draw[->, green!55!black, very thick] (7.53,-2.05) -- (6.98,-2.05);
-  \node[green!55!black, font=\small, anchor=east] at (6.93,-2.05) {$\sigma_t$};
-  \draw[->, green!55!black, very thick] (8.57,-2.05) -- (9.12,-2.05);
-  \node[green!55!black, font=\small, anchor=west] at (9.17,-2.05) {$(\sigma_t)_{\mathrm{min}}$};
+  \draw[->, green!55!black, very thick] (8.63,-2.05) -- (8.08,-2.05);
+  \node[green!55!black, font=\small, anchor=east] at (8.03,-2.05) {$\sigma_t$};
+  \draw[->, green!55!black, very thick] (9.67,-2.05) -- (10.22,-2.05);
+  \node[green!55!black, font=\small, anchor=west] at (10.27,-2.05) {$(\sigma_t)_{\mathrm{min}}$};
 
-  \node[green!55!black, font=\small] at (8.05,-2.88) {$\tau_{r\theta} = 0$};
+  \node[green!55!black, font=\small] at (9.15,-2.88) {$\tau_{r\theta} = 0$};
 
 \end{tikzpicture}
 </script>
