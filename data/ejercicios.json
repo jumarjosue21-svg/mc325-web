@@ -174,5 +174,65 @@
     "fecha": "2026-11-23T01:08:17.042Z",
     "ruta": "ejercicios/articulos/eee8430e-0a65-4b51-befc-f24f5e9db16e.md",
     "enunciadoRuta": "ejercicios/enunciados/eee8430e-0a65-4b51-befc-f24f5e9db16e.png"
+  },
+  {
+    "id": "a9697018-f6d7-4546-9469-85b52292ea9d",
+    "origen": "clase",
+    "unidad": "unidad3",
+    "titulo": "Ejercicio Nº1",
+    "descripcion": "Problemas de Fatiga",
+    "autor": "IanCE",
+    "formato": "web",
+    "fecha": "2026-11-29T05:07:13.628Z",
+    "ruta": "ejercicios/articulos/a9697018-f6d7-4546-9469-85b52292ea9d.md",
+    "enunciadoRuta": null
+  },
+  {
+    "id": "1ac1140f-7703-4a05-ae34-d8c2ae03b914",
+    "origen": "clase",
+    "unidad": "unidad3",
+    "titulo": "Ejercicio Nº2",
+    "descripcion": "Problemas de Fatiga",
+    "autor": "IanCE",
+    "formato": "web",
+    "fecha": "2026-11-29T05:07:35.451Z",
+    "ruta": "ejercicios/articulos/1ac1140f-7703-4a05-ae34-d8c2ae03b914.md",
+    "enunciadoRuta": "ejercicios/enunciados/1ac1140f-7703-4a05-ae34-d8c2ae03b914.png"
+  },
+  {
+    "id": "ad8f782c-cb21-40ba-afdd-b02fc4353d0a",
+    "origen": "clase",
+    "unidad": "unidad3",
+    "titulo": "Ejercicio Nº3",
+    "descripcion": "Problemas de Fatiga",
+    "autor": "IanCE",
+    "formato": "web",
+    "fecha": "2026-11-29T05:07:56.706Z",
+    "ruta": "ejercicios/articulos/ad8f782c-cb21-40ba-afdd-b02fc4353d0a.md",
+    "enunciadoRuta": "ejercicios/enunciados/ad8f782c-cb21-40ba-afdd-b02fc4353d0a.png"
+  },
+  {
+    "id": "e0e50d2a-6f7e-497c-84fc-cd15e83d8c77",
+    "origen": "clase",
+    "unidad": "unidad3",
+    "titulo": "Ejercicio Nº4",
+    "descripcion": "Problemas de Fatiga",
+    "autor": "IanCE",
+    "formato": "web",
+    "fecha": "2026-11-29T05:08:39.577Z",
+    "ruta": "ejercicios/articulos/e0e50d2a-6f7e-497c-84fc-cd15e83d8c77.md",
+    "enunciadoRuta": "ejercicios/enunciados/e0e50d2a-6f7e-497c-84fc-cd15e83d8c77.png"
+  },
+  {
+    "id": "64d7d111-a307-4ebb-a720-bb1c7fbd3260",
+    "origen": "clase",
+    "unidad": "unidad3",
+    "titulo": "Ejercicio Nº5",
+    "descripcion": "Problemas de Fatiga",
+    "autor": "IanCE",
+    "formato": "web",
+    "fecha": "2026-11-29T05:09:47.342Z",
+    "ruta": "ejercicios/articulos/64d7d111-a307-4ebb-a720-bb1c7fbd3260.md",
+    "enunciadoRuta": "ejercicios/enunciados/64d7d111-a307-4ebb-a720-bb1c7fbd3260.png"
   }
 ]
