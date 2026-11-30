@@ -84,11 +84,9 @@
 .em-cycle-tag{background:#f3f4f7;color:#58636e}
 .em-admin-row{display:flex;width:100%;justify-content:flex-end;flex-wrap:wrap;gap:5px;margin-top:5px}
 .em-expander{background:#fafafa;border-top:1px solid #eee}
-.em-reader .ex-reader-layout{grid-template-columns:minmax(0,1fr) 245px}
 .em-reader .ex-paper{min-width:0}
 .em-reader .ex-paper .em-markdown{font-size:1.05rem;line-height:1.91}
 .em-reader .ex-paper .em-markdown h2{font-size:1.4em}
-@media(max-width:1250px){.em-reader .ex-reader-layout{grid-template-columns:1fr}}
 @media(max-width:900px){.em-row-actions.ex-card-actions{max-width:100%;min-width:0}}
 @media(max-width:700px){
   .em-row.ex-card{display:flex;align-items:flex-start;flex-wrap:wrap}
@@ -102,84 +100,3 @@
 .em-markdown .tikz-figure svg{display:block;margin:0 auto;max-width:100%;height:auto}
 .em-markdown .article-caption{max-width:92%;margin:.6em auto 2.1em;text-align:center;font-size:.88em;line-height:1.7;color:#65717e}
 
-/* Índice de exámenes: misma jerarquía, resaltado y panel desplegable que materiales.html. */
-#em-lector-indice {
-    padding: 19px 12px 18px;
-    scrollbar-width: thin;
-}
-#em-lector-indice > h3 {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 0 8px 14px;
-    margin: 0 0 9px;
-    font-size: .94rem;
-    font-weight: 750;
-    color: var(--uni-red-dark);
-}
-#em-lector-indice .toc-sections,
-#em-lector-indice .toc-children {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-#em-lector-indice .toc-section { margin: 2px 0; }
-#em-lector-indice .toc-section-row { display: flex; align-items: start; }
-#em-lector-indice .toc-link {
-    display: block;
-    flex: 1;
-    min-width: 0;
-    padding: 8px 9px;
-    border-left: 3px solid transparent;
-    border-radius: 4px;
-    color: #4b5663;
-    font-size: .79rem;
-    line-height: 1.42;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-}
-#em-lector-indice .toc-link:hover,
-#em-lector-indice .toc-link:focus-visible { background: #f7f4f3; color: var(--uni-red-dark); }
-#em-lector-indice .toc-link.is-active {
-    border-left-color: var(--uni-red);
-    background: #f9f1f0;
-    color: var(--uni-red-dark);
-    font-weight: 670;
-}
-#em-lector-indice .toc-expand {
-    flex: 0 0 25px;
-    width: 25px;
-    min-height: 31px;
-    border: none;
-    border-radius: 4px;
-    background: transparent;
-    color: #777;
-    cursor: pointer;
-    font-size: .7rem;
-}
-#em-lector-indice .toc-expand:hover { background: #f3f3f4; }
-#em-lector-indice .toc-expand i { transition: transform 160ms ease; }
-#em-lector-indice .toc-section.toc-expanded .toc-expand i { transform: rotate(90deg); }
-#em-lector-indice .toc-children { display: none; padding-left: 13px; margin: 0 0 7px; }
-#em-lector-indice .toc-section.toc-expanded .toc-children { display: block; }
-#em-lector-indice .toc-children .toc-link {
-    font-size: .755rem;
-    padding-top: 6px;
-    padding-bottom: 6px;
-}
-#em-lector-indice .toc-top {
-    display: block;
-    width: 100%;
-    border: 1px solid #dedfe3;
-    background: white;
-    border-radius: 5px;
-    color: #4a5460;
-    font-size: .79rem;
-    padding: 9px 7px;
-    margin-top: 13px;
-    cursor: pointer;
-}
-#em-lector-indice .toc-top:hover { color: var(--uni-red-dark); border-color: #cba29c; }
-@media(max-width:1250px) {
-    #em-lector-indice { order: -1; max-height: 310px; padding: 14px 15px; }
-}

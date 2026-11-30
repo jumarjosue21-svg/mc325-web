@@ -182,10 +182,6 @@ html[data-theme="dark"] .ex-markdown blockquote {background:var(--dm-tint-blue);
 html[data-theme="dark"] .ex-markdown th, html[data-theme="dark"] .ex-markdown td {border:1px solid var(--dm-border);}
 html[data-theme="dark"] .ex-markdown th {background:var(--dm-tint-blue);}
 html[data-theme="dark"] .ex-markdown pre {background:var(--dm-tint-blue);}
-html[data-theme="dark"] .ex-toc {border:1px solid var(--dm-border);background:var(--dm-surface);}
-html[data-theme="dark"] .ex-toc h3 {border-bottom:1px solid var(--dm-border);}
-html[data-theme="dark"] .ex-toc a {color:var(--dm-blue-text);}
-html[data-theme="dark"] .ex-toc a:hover {background:var(--dm-tint-red);}
 html[data-theme="dark"] .ex-pdf-embed {border:1px solid var(--dm-border);}
 html[data-theme="dark"] .ex-status {color:var(--dm-blue-text);}
 html[data-theme="dark"] .ex-error {color:var(--dm-accent-text);}
@@ -249,13 +245,6 @@ html[data-theme="dark"] .em-primary:focus-visible, html[data-theme="dark"] .em-s
 html[data-theme="dark"] .em-cycle-tag {background:var(--dm-tint-blue);color:var(--dm-text);}
 html[data-theme="dark"] .em-expander {background:var(--dm-surface);border-top:1px solid var(--dm-border);}
 html[data-theme="dark"] .em-markdown .article-caption {color:var(--dm-muted);}
-html[data-theme="dark"] #em-lector-indice .toc-link {color:var(--dm-blue-text);}
-html[data-theme="dark"] #em-lector-indice .toc-link:hover, html[data-theme="dark"] #em-lector-indice .toc-link:focus-visible {background:var(--dm-tint-red);}
-html[data-theme="dark"] #em-lector-indice .toc-link.is-active {background:var(--dm-tint-red);}
-html[data-theme="dark"] #em-lector-indice .toc-expand {color:var(--dm-muted);}
-html[data-theme="dark"] #em-lector-indice .toc-expand:hover {background:var(--dm-surface);}
-html[data-theme="dark"] #em-lector-indice .toc-top {border:1px solid var(--dm-border);background:var(--dm-surface);color:var(--dm-text);}
-html[data-theme="dark"] #em-lector-indice .toc-top:hover {border-color:var(--dm-border);}
 /* Colores originales adaptados: foro.css */
 html[data-theme="dark"] .foro-page .foro-demo-notice {border:1px solid var(--dm-border);background:var(--dm-tint-blue);color:var(--dm-blue-text);}
 html[data-theme="dark"] .foro-page .foro-resumen > div {background:var(--dm-surface);}
@@ -312,15 +301,6 @@ html[data-theme="dark"] body[data-mc325-page="contacto"] .contact-card .contacto
 /* Estilos propios: examenes.html */
 
 /* Estilos propios: materiales.html */
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .reading-toc {background:var(--dm-surface);border:1px solid var(--dm-border);}
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-heading {border-bottom:1px solid var(--dm-border);}
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-link {color:var(--dm-blue-text);}
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-link:hover, html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-link:focus-visible {background:var(--dm-tint-red);}
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-link.is-active {background:var(--dm-tint-red);}
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-expand {color:var(--dm-muted);}
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-expand:hover {background:var(--dm-surface);}
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-top {border:1px solid var(--dm-border);background:var(--dm-surface);color:var(--dm-text);}
-html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .toc-top:hover {border-color:var(--dm-border);}
 html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo .reading-paper {background:var(--dm-surface);}
 html[data-theme="dark"] body[data-mc325-page="materiales"] #vista-lectura-articulo #lectura-titulo {border-bottom:2px solid var(--dm-border);}
 html[data-theme="dark"] body[data-mc325-page="materiales"] .latex-content h1, html[data-theme="dark"] body[data-mc325-page="materiales"] .latex-content h2, html[data-theme="dark"] body[data-mc325-page="materiales"] .latex-content h3, html[data-theme="dark"] body[data-mc325-page="materiales"] .latex-content h4, html[data-theme="dark"] body[data-mc325-page="materiales"] .latex-content h5, html[data-theme="dark"] body[data-mc325-page="materiales"] .latex-content h6 {color:var(--dm-blue-text);}
@@ -454,9 +434,7 @@ html[data-theme="dark"] .ex-editor h3,
 html[data-theme="dark"] .foro-page .foro-composer h3,
 html[data-theme="dark"] .foro-page .foro-respuestas-card h3,
 html[data-theme="dark"] .foro-page .foro-responder-card h3,
-html[data-theme="dark"] .foro-page .foro-resumen strong,
-html[data-theme="dark"] #vista-lectura-articulo .toc-heading,
-html[data-theme="dark"] #em-lector-indice > h3 { color: var(--dm-accent-text); }
+html[data-theme="dark"] .foro-page .foro-resumen strong { color: var(--dm-accent-text); }
 html[data-theme="dark"] .side-menu a:hover,
 html[data-theme="dark"] .side-menu a.active,
 html[data-theme="dark"] .side-menu a.active-dark { background: #813034; color: #fff; }
@@ -493,11 +471,6 @@ html[data-theme="dark"] .ex-btn-subtle:hover,
 html[data-theme="dark"] .em-small-btn:hover { background: var(--dm-surface-hover); }
 html[data-theme="dark"] .ex-btn:disabled,
 html[data-theme="dark"] .ex-btn:disabled:hover { background: #41465f; color: #b3bcd6; border-color: var(--dm-border); }
-html[data-theme="dark"] #vista-lectura-articulo .toc-link:hover,
-html[data-theme="dark"] #vista-lectura-articulo .toc-link.is-active,
-html[data-theme="dark"] #em-lector-indice .toc-link:hover,
-html[data-theme="dark"] #em-lector-indice .toc-link.is-active,
-html[data-theme="dark"] .ex-toc a:hover { background: var(--dm-tint-red); color: #ffd8d4; }
 html[data-theme="dark"] .ex-markdown,
 html[data-theme="dark"] .em-markdown,
 html[data-theme="dark"] .latex-content,
@@ -613,8 +586,6 @@ html[data-theme="dark"] .ex-stat strong,
 html[data-theme="dark"] .ex-btn-outline,
 html[data-theme="dark"] .ex-btn-outline:hover,
 html[data-theme="dark"] .ex-admin-pane h3,
-html[data-theme="dark"] .ex-toc h3,
-html[data-theme="dark"] .ex-toc a:hover,
 html[data-theme="dark"] .ex-related a:hover,
 html[data-theme="dark"] .ex-search-wrap button:hover,
 html[data-theme="dark"] .ex-card-actions .ex-btn-preview,
@@ -623,8 +594,6 @@ html[data-theme="dark"] .em-secondary,
 html[data-theme="dark"] .em-editor-heading h3,
 html[data-theme="dark"] .em-next a,
 html[data-theme="dark"] .em-expander button,
-html[data-theme="dark"] #em-lector-indice .toc-link:hover,
-html[data-theme="dark"] #em-lector-indice .toc-link.is-active,
 html[data-theme="dark"] .foro-page .foro-row-title:hover,
 html[data-theme="dark"] .foro-page .foro-avatar,
 html[data-theme="dark"] .date-box,

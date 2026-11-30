@@ -55,10 +55,11 @@
       estado.seleccionadoId=null;
       estado.recorridoDesdeCurso=false;
       estado.lecturaVersion++;
+      limpiarIndice();
       configurarNavegacionEjercicios(null);
       configurarRecorrido('lector', null);
     }
-    document.querySelector('.content-area').scrollTo?.({top:0,behavior:'smooth'});
+    document.querySelector('.content-area').scrollTo?.({top:0,behavior:vista==='lector'?'instant':'smooth'});
   }
   function actualizar() { estado.ejercicios=D.combinar(estado.publicados); renderizar(); }
   function crearCard(e, indiceUnidad, totalUnidad, bloqueadoPorBusqueda=false) {
@@ -427,13 +428,14 @@
       setTimeout(()=>{ window.onload(); },60);
     }
   }
-  function crearIndice() {
-    const nodos=[...$('ex-lector-contenido').querySelectorAll('h2, h3')];const aside=$('ex-lector-indice');
-    if(!nodos.length){aside.hidden=true;return null;}
-    aside.hidden=false;$('ex-indice-links').replaceChildren();
-    nodos.forEach((n,i)=>{n.id=`ex-seccion-${i}`;const a=document.createElement('a');a.href=`#${n.id}`;a.textContent=n.textContent;a.style.paddingLeft=n.tagName==='H3'?'15px':'5px';a.onclick=(ev)=>{ev.preventDefault();n.scrollIntoView({behavior:'smooth',block:'start'});};$('ex-indice-links').appendChild(a);});
-    return $('ex-indice-links');
-  }
+  // Adaptador al mismo índice utilizado en Artículos y Exámenes.
+  const indiceLectura = new MC325IndiceLectura({
+    root:'ex-lector', content:'ex-lector-contenido', prefix:'ex-seccion-',
+    top:'ex-lector-indice-superior', side:'ex-lector-indice',
+    topLinks:'ex-indice-superior-links', sideLinks:'ex-indice-links', back:'ex-ir-inicio'
+  });
+  function limpiarIndice() { indiceLectura.reset(true); }
+  function crearIndice() { return indiceLectura.build(); }
   // Visor común: el PDF nunca desplaza la página de ejercicios, se abre en una ventana.
   function cerrarModal() {
     const modal=$('ex-modal'); if(modal.hidden)return;
@@ -503,6 +505,7 @@
     if(e.formato==='pdf'){await abrirPdf(e);return;}
     estado.seleccionadoId=e.id;
     const version=++estado.lecturaVersion;
+    limpiarIndice();
     cambiarVista('lector');
     configurarNavegacionEjercicios(e);
     configurarRecorrido('lector', e.id);

@@ -1,0 +1,206 @@
+        /* Lector adaptativo: índice superior al entrar y transición suave a índice lateral derecho al scrollear. */
+        .mc325-reading .reading-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 0px;
+            align-items: start;
+            column-gap: 0px;
+            row-gap: 24px;
+            max-width: 1480px;
+            margin: 0 auto;
+            overflow-x: clip;
+            transition:
+                grid-template-columns 380ms cubic-bezier(0.22, 1, 0.36, 1),
+                column-gap 380ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mc325-reading .reading-layout .reading-paper {
+            min-width: 0;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .mc325-reading .reading-toc {
+            background: #fff;
+            border: 1px solid #e2e5e9;
+            border-radius: 9px;
+            padding: 19px 12px 18px;
+            scrollbar-width: thin;
+        }
+        .mc325-reading .reading-toc-top {
+            position: static;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto 22px;
+            max-height: 310px;
+            overflow-y: auto;
+            padding: 15px 16px;
+            transition: opacity 280ms ease;
+        }
+        .mc325-reading .reading-toc-top.is-faded {
+            opacity: 0.2;
+        }
+        .mc325-reading .reading-toc-side {
+            position: sticky;
+            top: 16px;
+            align-self: start;
+            width: 252px;
+            max-height: calc(100vh - 110px);
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(18px) scale(0.985);
+            will-change: opacity, transform;
+            transition:
+                opacity 240ms ease,
+                transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0s linear 240ms;
+        }
+        .mc325-reading .reading-layout.toc-docked {
+            grid-template-columns: minmax(0, 1fr) 252px;
+            column-gap: 24px;
+        }
+        .mc325-reading .reading-layout.toc-docked .reading-toc-side {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(0) scale(1);
+            transition:
+                opacity 320ms ease 90ms,
+                transform 380ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+                visibility 0s linear 0s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mc325-reading .reading-layout,
+            .mc325-reading .reading-toc-top,
+            .mc325-reading .reading-toc-side {
+                transition: none;
+            }
+        }
+        .mc325-reading .toc-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--uni-red-dark);
+            padding: 0 8px 14px;
+            margin: 0 0 9px;
+            border-bottom: 1px solid #e8e9ed;
+            font-size: 0.94rem;
+            font-weight: 750;
+        }
+        .mc325-reading .toc-sections,
+        .mc325-reading .toc-children { list-style: none; margin: 0; padding: 0; }
+        .mc325-reading .toc-section { margin: 2px 0; }
+        .mc325-reading .toc-section-row { display: flex; align-items: start; }
+        .mc325-reading .toc-link {
+            flex: 1;
+            min-width: 0;
+            display: block;
+            padding: 8px 9px;
+            border-left: 3px solid transparent;
+            border-radius: 4px;
+            color: #4b5663;
+            font-size: 0.79rem;
+            line-height: 1.42;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+        .mc325-reading .toc-link:hover,
+        .mc325-reading .toc-link:focus-visible { background: #f7f4f3; color: var(--uni-red-dark); }
+        .mc325-reading .toc-link.is-active {
+            border-left-color: var(--uni-red);
+            background: #f9f1f0;
+            color: var(--uni-red-dark);
+            font-weight: 670;
+        }
+        .mc325-reading .toc-expand {
+            flex: 0 0 25px;
+            width: 25px;
+            min-height: 31px;
+            background: transparent;
+            border: none;
+            border-radius: 4px;
+            color: #777;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        .mc325-reading .toc-expand:hover { background: #f3f3f4; }
+        .mc325-reading .toc-expand i { transition: transform 160ms ease; }
+        .mc325-reading .toc-section.toc-expanded .toc-expand i { transform: rotate(90deg); }
+        .mc325-reading .toc-children {
+            display: none;
+            padding-left: 13px;
+            margin: 0 0 7px;
+        }
+        .mc325-reading .toc-section.toc-expanded .toc-children { display: block; }
+        .mc325-reading .toc-children .toc-link {
+            font-size: 0.755rem;
+            padding-top: 6px;
+            padding-bottom: 6px;
+        }
+        .mc325-reading .toc-top {
+            width: 100%;
+            border: 1px solid #dedfe3;
+            background: white;
+            border-radius: 5px;
+            color: #4a5460;
+            font-size: 0.79rem;
+            padding: 9px 7px;
+            margin-top: 13px;
+            cursor: pointer;
+        }
+        .mc325-reading .toc-top:hover { color: var(--uni-red-dark); border-color: #cba29c; }
+        @media (max-width: 1350px) {
+            .mc325-reading .reading-toc-side {
+                width: 232px;
+            }
+            .mc325-reading .reading-layout.toc-docked {
+                grid-template-columns: minmax(0, 1fr) 232px;
+                column-gap: 18px;
+            }
+        }
+        @media (max-width: 1120px) {
+            .mc325-reading .reading-toc-side {
+                width: 210px;
+                padding: 15px 10px 14px;
+            }
+            .mc325-reading .reading-layout.toc-docked {
+                grid-template-columns: minmax(0, 1fr) 210px;
+                column-gap: 14px;
+            }
+        }
+        @media (max-width: 960px) {
+            .mc325-reading .reading-layout,
+            .mc325-reading .reading-layout.toc-docked {
+                grid-template-columns: minmax(0, 1fr);
+                column-gap: 0px;
+            }
+            .mc325-reading .reading-toc-side { display: none; }
+            .mc325-reading .reading-toc-top.is-faded { opacity: 1; }
+        }
+
+        .mc325-reading .toc-sub-nivel4 { padding-left:17px; }
+
+        .mc325-reading .toc-section .toc-link.capitulo-actual:not(.is-active) { border-left-color:var(--uni-red); font-weight:600; }
+
+html[data-theme="dark"] .mc325-reading .reading-toc {background:var(--dm-surface);border:1px solid var(--dm-border);}
+html[data-theme="dark"] .mc325-reading .toc-heading {border-bottom:1px solid var(--dm-border);}
+html[data-theme="dark"] .mc325-reading .toc-link {color:var(--dm-blue-text);}
+html[data-theme="dark"] .mc325-reading .toc-link:hover, html[data-theme="dark"] .mc325-reading .toc-link:focus-visible {background:var(--dm-tint-red);}
+html[data-theme="dark"] .mc325-reading .toc-link.is-active {background:var(--dm-tint-red);}
+html[data-theme="dark"] .mc325-reading .toc-expand {color:var(--dm-muted);}
+html[data-theme="dark"] .mc325-reading .toc-expand:hover {background:var(--dm-surface);}
+html[data-theme="dark"] .mc325-reading .toc-top {border:1px solid var(--dm-border);background:var(--dm-surface);color:var(--dm-text);}
+html[data-theme="dark"] .mc325-reading .toc-top:hover {border-color:var(--dm-border);}
+html[data-theme="dark"] .mc325-reading .toc-heading {color:var(--dm-accent-text);}
+html[data-theme="dark"] .mc325-reading .toc-link:hover,
+html[data-theme="dark"] .mc325-reading .toc-link.is-active {background:var(--dm-tint-red);color:#ffd8d4;}
+.mc325-reading .reading-toc[hidden] {display:none!important;}
+.mc325-reading .reading-toc .toc-expand:focus-visible,
+.mc325-reading .reading-toc .toc-top:focus-visible,
+.mc325-reading .reading-toc .toc-link:focus-visible {outline:2px solid var(--uni-red);outline-offset:-2px;}
+
+.mc325-reading .toc-empty {font-size:.8rem;line-height:1.5;color:#667;padding:8px;}
+html[data-theme="dark"] .mc325-reading .toc-empty {color:var(--dm-muted);}
+
+/* Misma separación del encabezado de navegación al índice superior. */
+.mc325-reading .ex-reader-bar { margin-bottom:25px; }

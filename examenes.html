@@ -6,8 +6,8 @@
     <title>Exámenes Pasados - Resistencia de Materiales II</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css?v=mc325-times-math-v1">
-    <link rel="stylesheet" href="ejercicios.css?v=20261115-04">
-    <link rel="stylesheet" href="examenes.css?v=20261115-indice-v5">
+    <link rel="stylesheet" href="ejercicios.css?v=indice-unificado-v1">
+    <link rel="stylesheet" href="examenes.css?v=indice-unificado-v1">
     <script>window.MathJax={output:{font:"mathjax-newcm"},options:{enableExplorerHelp:false},tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]]},svg:{fontCache:'global',displayAlign:'center'}};</script>
     <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
@@ -17,7 +17,7 @@
     <script defer src="lib/jszip.min.js"></script>
     <script defer src="js/datos-mc325.js"></script>
     <script defer src="js/examenes-datos.js?v=20261115-opcional-v6"></script>
-    <script defer src="js/examenes-mc325.js?v=20261124-tikz-real"></script>
+    <script defer src="js/examenes-mc325.js?v=indice-unificado-v1"></script>
 <style id="em-tikz-tamano-v4">
 
 /* Ajuste final TikZJax: el SVG ocupa el ancho disponible SIN scroll interno. */
@@ -60,7 +60,9 @@
 </style>
     <!-- Modo oscuro persistente: se aplica antes de pintar la página. -->
     <script src="js/tema-mc325.js?v=20261115-02"></script>
-    <link rel="stylesheet" href="modo-oscuro.css?v=20261124-tikz-real">
+    <link rel="stylesheet" href="modo-oscuro.css?v=indice-unificado-v1">
+    <link rel="stylesheet" href="css/indice-lectura.css?v=1">
+    <script src="js/indice-lectura.js?v=1"></script>
 
 
     <!-- Navegación entre exámenes WEB de una misma categoría: PC1/PC2/PC3/PC4,
@@ -220,10 +222,14 @@ Desarrollo en Markdown + LaTeX..."></textarea></label>
           </div>
           </div><!-- /em-vista-lista -->
           <!-- Vista de lectura independiente, con la misma estructura que Ejercicios Resueltos. -->
-          <section id="em-lector" hidden class="em-reader" aria-label="Lectura del examen">
+          <section id="em-lector" hidden class="em-reader mc325-reading" aria-label="Lectura del examen">
             <div class="ex-reader-bar"><button id="em-volver" type="button" class="ex-btn"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a exámenes</button></div>
-            <div class="ex-reader-layout">
-              <article class="ex-paper"><h1 id="em-lector-titulo"></h1><div id="em-lector-meta" class="ex-reader-meta"></div><div id="em-lector-contenido" class="ex-markdown em-markdown"></div>
+            <aside id="em-lector-indice-superior" class="reading-toc reading-toc-top" aria-label="Índice del examen" hidden>
+                <h2 class="toc-heading"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> En este examen</h2>
+                <nav id="em-indice-superior-links" aria-label="Secciones y subapartados del examen"></nav>
+            </aside>
+            <div class="reading-layout">
+              <article class="ex-paper reading-paper"><h1 id="em-lector-titulo"></h1><div id="em-lector-meta" class="ex-reader-meta"></div><div id="em-lector-contenido" class="ex-markdown em-markdown"></div>
                 <nav id="em-nav-web" hidden aria-label="Navegación entre exámenes de la misma categoría">
                   <div class="em-nav-presentacion">
                     <span class="em-nav-icono"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i></span>
@@ -242,7 +248,7 @@ Desarrollo en Markdown + LaTeX..."></textarea></label>
                   </div>
                 </nav>
               </article>
-              <aside id="em-lector-indice" class="ex-toc" hidden><h3><i class="fa-solid fa-list" aria-hidden="true"></i> En este examen</h3><nav id="em-indice-links" aria-label="Secciones y subapartados del examen"></nav><button type="button" id="em-indice-inicio" class="toc-top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Volver al inicio</button></aside>
+              <aside id="em-lector-indice" class="reading-toc reading-toc-side" aria-label="Índice lateral del examen" hidden><h2 class="toc-heading"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> En este examen</h2><nav id="em-indice-links" aria-label="Secciones y subapartados del examen"></nav><button type="button" id="em-indice-inicio" class="toc-top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Volver al inicio</button></aside>
             </div>
           </section>
         </main>

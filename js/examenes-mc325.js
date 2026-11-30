@@ -325,117 +325,18 @@
   function cambiarVista(vista){
     $('em-vista-lista').hidden=vista!=='lista';
     $('em-lector').hidden=vista!=='lector';
+    if(vista!=='lector') indiceLectura.reset(true);
     // La vista lectora reemplaza el catálogo completo, no se agrega debajo de él.
     const main=document.querySelector('.content-area');
     main.scrollTo?.({top:0,behavior:'instant'});
   }
-  // Índice jerárquico: comparte el patrón visual y de navegación de materiales.html.
-  let titulosIndice = [];
-  let indiceActivoId = '';
-  let scrollIndicePendiente = false;
-  const enlacesIndice = new Map();
-
-  function desplegarGrupo(grupo, abierto){
-    if(!grupo)return;
-    grupo.classList.toggle('toc-expanded',abierto);
-    const boton=grupo.querySelector('.toc-expand');
-    if(boton)boton.setAttribute('aria-expanded',String(abierto));
-  }
-  function activarIndice(id){
-    const enlace=enlacesIndice.get(id);
-    if(!enlace)return;
-    enlacesIndice.forEach((a,clave)=>{
-      const activo=clave===id;
-      a.classList.toggle('is-active',activo);
-      if(activo)a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    });
-    // Contraer los otros apartados solo cuando se cambia de sección.
-    if(indiceActivoId!==id){
-      const grupoActivo=enlace.closest('.toc-section');
-      $('em-indice-links').querySelectorAll('.toc-section').forEach(grupo=>{
-        desplegarGrupo(grupo,grupo===grupoActivo);
-      });
-      indiceActivoId=id;
-    }
-  }
-  function navegarIndice(nodo){
-    if(!nodo)return;
-    activarIndice(nodo.id);
-    nodo.scrollIntoView({
-      behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
-      block:'start'
-    });
-  }
-  function actualizarIndiceScroll(){
-    scrollIndicePendiente=false;
-    if($('em-lector').hidden||!titulosIndice.length)return;
-    const zona=document.querySelector('.content-area');
-    const umbral=zona.getBoundingClientRect().top+115;
-    let activo=titulosIndice[0].id;
-    for(const titulo of titulosIndice){
-      if(titulo.getBoundingClientRect().top<=umbral)activo=titulo.id;
-      else break;
-    }
-    activarIndice(activo);
-  }
-  function crearIndice(){
-    const destino=$('em-indice-links'),indice=$('em-lector-indice');
-    destino.replaceChildren();
-    enlacesIndice.clear();
-    indiceActivoId='';
-    titulosIndice=[...$('em-lector-contenido').querySelectorAll('h2,h3')];
-    indice.hidden=titulosIndice.length===0;
-    if(!titulosIndice.length)return;
-    const existeH2=titulosIndice.some(t=>t.tagName==='H2');
-    const lista=document.createElement('ul');
-    lista.className='toc-sections';
-    let grupoActual=null;
-    titulosIndice.forEach((titulo,i)=>{
-      titulo.id=`em-seccion-${i}`;
-      const principal=titulo.tagName==='H2'||!existeH2||!grupoActual;
-      const enlace=document.createElement('a');
-      enlace.className='toc-link';
-      enlace.href='#'+titulo.id;
-      enlace.textContent=titulo.textContent.trim();
-      enlace.addEventListener('click',ev=>{ev.preventDefault();navegarIndice(titulo);});
-      enlacesIndice.set(titulo.id,enlace);
-      if(principal){
-        grupoActual=document.createElement('li');
-        grupoActual.className='toc-section';
-        const fila=document.createElement('div');
-        fila.className='toc-section-row';
-        fila.appendChild(enlace);
-        grupoActual.appendChild(fila);
-        lista.appendChild(grupoActual);
-      } else {
-        let hijos=grupoActual.querySelector('.toc-children');
-        if(!hijos){
-          hijos=document.createElement('ul');
-          hijos.className='toc-children';
-          const boton=document.createElement('button');
-          boton.type='button';boton.className='toc-expand';
-          boton.setAttribute('aria-label','Mostrar u ocultar subapartados');
-          boton.setAttribute('aria-expanded','false');
-          const icono=document.createElement('i');
-          icono.className='fa-solid fa-chevron-right';
-          icono.setAttribute('aria-hidden','true');
-          boton.appendChild(icono);
-          const grupo=grupoActual;
-          boton.addEventListener('click',()=>{
-            const nuevo=!grupo.classList.contains('toc-expanded');
-            destino.querySelectorAll('.toc-section').forEach(g=>desplegarGrupo(g,g===grupo&&nuevo));
-          });
-          grupoActual.querySelector('.toc-section-row').appendChild(boton);
-          grupoActual.appendChild(hijos);
-        }
-        enlace.classList.add('toc-sub-link');
-        const li=document.createElement('li');li.appendChild(enlace);hijos.appendChild(li);
-      }
-    });
-    destino.appendChild(lista);
-    activarIndice(titulosIndice[0].id);
-  }
+  // Adaptador al mismo índice utilizado en Artículos y Ejercicios.
+  const indiceLectura = new MC325IndiceLectura({
+    root:'em-lector', content:'em-lector-contenido', prefix:'em-seccion-',
+    top:'em-lector-indice-superior', side:'em-lector-indice',
+    topLinks:'em-indice-superior-links', sideLinks:'em-indice-links', back:'em-indice-inicio'
+  });
+  function crearIndice(){return indiceLectura.build();}
   // Secuencias de lectura independientes por tipo. PC1, PC2, PC3 y PC4
   // se tratan como categorías distintas; PDF nunca entra en el recorrido.
   // Se conservan todos los ciclos de la misma categoría, aunque el catálogo
@@ -481,7 +382,7 @@
     $('em-lector-titulo').textContent=e.titulo;
     $('em-lector-meta').textContent=`${e.ciclo} · ${e.tipo==='pc'?'PC'+e.pc:NOMBRES[e.tipo]} · ${e.autor||'Sin autor'} · ${fechaBonita(e.fecha)}`;
     const out=$('em-lector-contenido');out.textContent='Cargando desarrollo...';
-    $('em-lector-indice').hidden=true;
+    indiceLectura.reset(true);
     $('em-nav-web').hidden=true;
     vecinoWebAnterior=null;vecinoWebSiguiente=null;
     try{
@@ -492,7 +393,7 @@
       crearIndice();
       actualizarNavegacionWeb(e);
       if(window.MathJax?.typesetPromise && !$('em-lector-indice').hidden){
-        window.MathJax.typesetPromise([$('em-indice-links')]).catch(console.warn);
+        window.MathJax.typesetPromise(indiceLectura.destinations).catch(console.warn);
       }
     }catch(err){
       if(solicitud===solicitudLecturaWeb){out.textContent='No se pudo abrir: '+err.message;$('em-nav-web').hidden=true;}
@@ -607,13 +508,6 @@
     $('em-volver').addEventListener('click',volver);$('em-modal-cerrar').addEventListener('click',cerrarModal);
     $('em-nav-anterior').addEventListener('click',()=>{if(vecinoWebAnterior)abrirSolucionWeb(vecinoWebAnterior);});
     $('em-nav-siguiente').addEventListener('click',()=>{if(vecinoWebSiguiente)abrirSolucionWeb(vecinoWebSiguiente);});
-    $('em-indice-inicio').addEventListener('click',()=>navegarIndice($('em-lector-titulo')));
-    document.querySelector('.content-area').addEventListener('scroll',()=>{
-      if(!scrollIndicePendiente){
-        scrollIndicePendiente=true;
-        requestAnimationFrame(actualizarIndiceScroll);
-      }
-    },{passive:true});
     $('em-descargar-aporte').addEventListener('click',exportarAporte);
     $('em-importar').addEventListener('change',async ev=>{await importarArchivo(ev.target.files[0]);ev.target.value='';});
     $('em-descartar').addEventListener('click',()=>{
