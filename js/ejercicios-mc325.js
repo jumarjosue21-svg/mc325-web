@@ -43,7 +43,9 @@
   const normalizar = texto => String(texto ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/\s+/g,' ').trim();
   const rutaImagenValida = ruta => typeof ruta === 'string' && /^ejercicios\/enunciados\/[a-zA-Z0-9_.-]+\.(png|jpe?g|webp)$/i.test(ruta);
   const rutaPdfValida = ruta => typeof ruta === 'string' && /^ejercicios\/pdfs\/[a-zA-Z0-9_.-]+\.pdf$/i.test(ruta);
-  const tieneEnunciado = e => e.formato === 'web' && Boolean(e.enunciadoLocalId || rutaImagenValida(e.enunciadoRuta));
+  const tieneEnunciadoMarkdown = e => typeof e.enunciadoMarkdown === 'string' && Boolean(e.enunciadoMarkdown.trim());
+  const tieneImagenEnunciado = e => Boolean(e.enunciadoLocalId || rutaImagenValida(e.enunciadoRuta));
+  const tieneEnunciado = e => e.formato === 'web' && (tieneEnunciadoMarkdown(e) || tieneImagenEnunciado(e));
   function setEstado(t, error=false) { $('ex-estado').textContent = t; $('ex-estado').classList.toggle('ex-error',error); }
   function nombreUnidad(id) { const idx=estado.unidades.findIndex(u=>u.id === id); return idx<0?'Unidad sin clasificar':`Unidad ${idx+1}: ${estado.unidades[idx].nombre}`; }
   function formatoFecha(valor) { if(!valor) return ''; const fecha=new Date(valor); return Number.isNaN(fecha.getTime())?'':fecha.toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'}); }
@@ -79,7 +81,7 @@
           <button class="ex-mover-btn" type="button" data-accion="subir" data-id="${escapar(e.id)}" aria-label="Subir ${titulo}" title="Subir este ejercicio" ${indiceUnidad<=0 || bloqueadoPorBusqueda?'disabled':''}><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
           <button class="ex-mover-btn" type="button" data-accion="bajar" data-id="${escapar(e.id)}" aria-label="Bajar ${titulo}" title="Bajar este ejercicio" ${indiceUnidad>=totalUnidad-1 || bloqueadoPorBusqueda?'disabled':''}><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
         </div><button class="ex-btn ex-btn-subtle ex-btn-mini" type="button" data-accion="editar" data-id="${escapar(e.id)}" title="Editar ejercicio"><i class="fa-solid fa-pen"></i> Editar</button><button class="ex-btn ex-btn-danger ex-btn-mini" type="button" data-accion="borrar" data-id="${escapar(e.id)}" title="Eliminar ejercicio"><i class="fa-solid fa-trash"></i></button>`:''}
-        ${esWeb?`<button class="ex-btn ex-btn-mini ex-btn-preview" type="button" data-accion="enunciado" data-id="${escapar(e.id)}" ${tieneEnunciado(e)?'':'disabled title="Este ejercicio no tiene imagen del enunciado"'}><i class="fa-regular fa-image" aria-hidden="true"></i> Enunciado</button>`:''}
+        ${esWeb?`<button class="ex-btn ex-btn-mini ex-btn-preview" type="button" data-accion="enunciado" data-id="${escapar(e.id)}" ${tieneEnunciado(e)?'':'disabled title="Este ejercicio no tiene enunciado separado"'}><i class="fa-regular fa-image" aria-hidden="true"></i> Enunciado</button>`:''}
         <button class="ex-btn ex-btn-mini" type="button" data-accion="leer" data-id="${escapar(e.id)}">${esWeb?'Leer solución':'Ver PDF'}</button>
       </div>
     </article>`;
@@ -247,7 +249,10 @@
   }
   function alternarFormato() {
     const web=$('ex-formato').value==='web';
-    $('ex-campo-web').hidden=!web; $('ex-campo-enunciado').hidden=!web; $('ex-campo-pdf').hidden=web;
+    $('ex-campo-web').hidden=!web; $('ex-campo-enunciado-tipo').hidden=!web; $('ex-campo-pdf').hidden=web;
+    const tipo=$('ex-enunciado-tipo').value;
+    $('ex-campo-enunciado').hidden=!web || tipo!=='imagen';
+    $('ex-campo-enunciado-md').hidden=!web || tipo!=='markdown';
     $('ex-contenido').required=web;$('ex-archivo').required=false;
   }
   function cerrarEditor() {
@@ -284,7 +289,10 @@
     alternarFormato();
     $('ex-pdf-actual').textContent=`${e.formato==='pdf'?'Se conserva el PDF actual si no seleccionas uno nuevo.':'Selecciona un PDF para sustituir la versión web.'} Máx. 25 MB.`;
     if(e.formato==='web') {
-      if(tieneEnunciado(e)) {
+      $('ex-enunciado-tipo').value=tieneEnunciadoMarkdown(e)?'markdown':tieneImagenEnunciado(e)?'imagen':'ninguno';
+      $('ex-enunciado-md').value=e.enunciadoMarkdown||'';
+      alternarFormato();
+      if(tieneImagenEnunciado(e)) {
         $('ex-imagen-actual').hidden=false;
         $('ex-imagen-actual').textContent='Este ejercicio ya tiene imagen del enunciado. Si no seleccionas otra, se conservará la existente.';
         $('ex-quitar-imagen-contenedor').hidden=false;
@@ -305,13 +313,17 @@
     const formato=$('ex-formato').value;
     const titulo=$('ex-titulo').value.trim();const autor=$('ex-autor').value.trim();
     const contenido=$('ex-contenido').value.trim(); const archivo=$('ex-archivo').files[0];
-    const imagen=$('ex-imagen-enunciado').files[0];
+    const tipoEnunciado=formato==='web'?$('ex-enunciado-tipo').value:'ninguno';
+    const imagen=tipoEnunciado==='imagen'?$('ex-imagen-enunciado').files[0]:null;
+    const enunciadoMarkdown=tipoEnunciado==='markdown'?$('ex-enunciado-md').value.trim():'';
+    if(tipoEnunciado==='markdown'&&!enunciadoMarkdown)return alert('Escribe o importa el enunciado Markdown.');
+    if(enunciadoMarkdown.length>100000)return alert('El enunciado Markdown no debe superar 100 000 caracteres.');
     if(formato==='web' && imagen && (
       imagen.size>8*1024*1024 || !/\.(jpg|jpeg|png|webp)$/i.test(imagen.name) ||
       !['image/jpeg','image/png','image/webp'].includes(imagen.type)
     )) return alert('La imagen del enunciado debe ser JPG, PNG o WebP y no superar 8 MB.');
     if (!titulo||!autor) return alert('Completa el título y el autor.');
-    if(formato==='web'&&!contenido) return alert('Escribe el enunciado y el desarrollo en Markdown + LaTeX.');
+    if(formato==='web'&&!contenido) return alert('Escribe o importa la solución en Markdown + LaTeX.');
     if(formato==='pdf') {
       if (!archivo && !(anterior&&anterior.formato==='pdf'&&(anterior.ruta||anterior.archivoLocalId))) return alert('Selecciona un archivo PDF.');
       if(archivo && (archivo.size>25*1024*1024 || (!/\.pdf$/i.test(archivo.name) && archivo.type!=='application/pdf'))) return alert('Solo se admiten archivos PDF de hasta 25 MB.');
@@ -329,6 +341,8 @@
     };
     if(formato==='web') {
       registro.contenido=contenido;
+      if(tipoEnunciado==='markdown')registro.enunciadoMarkdown=enunciadoMarkdown;
+      if(tipoEnunciado!=='imagen'){registro.enunciadoRuta=null;registro.enunciadoLocalId=null;}
       if(imagen) {
         const imagenId=`enunciado-${id}`;
         try { await D.ponerArchivo(imagenId,imagen); registro.enunciadoLocalId=imagenId; }
@@ -336,6 +350,7 @@
       } else if($('ex-quitar-imagen').checked) {
         registro.enunciadoRuta=null; registro.enunciadoLocalId=null;
       }
+      if(tipoEnunciado==='imagen'&&!tieneImagenEnunciado(registro)&&!$('ex-quitar-imagen').checked)return alert('Selecciona una imagen del enunciado o cambia el formato.');
     }
     if(formato==='pdf'&&archivo){
       const archivoId=`ejercicio-${id}`;
@@ -424,6 +439,8 @@
     const modal=$('ex-modal'); if(modal.hidden)return;
     modal.hidden=true;
     $('ex-modal-contenido').replaceChildren();
+    $('ex-modal-contenido').classList.remove('ex-modal-markdown');
+    document.querySelector('#ex-modal .ex-modal-dialog')?.classList.remove('ex-modal-dialog--markdown');
     if(estado.modalUrl){ URL.revokeObjectURL(estado.modalUrl); estado.modalUrl=null; }
     document.body.style.overflow=estado.bodyOverflow||'';
     if(estado.modalReturnFocus?.isConnected) estado.modalReturnFocus.focus({preventScroll:true});
@@ -435,6 +452,8 @@
     estado.bodyOverflow=document.body.style.overflow;
     $('ex-modal-titulo').textContent=titulo;
     $('ex-modal-contenido').replaceChildren(contenido);
+    $('ex-modal-contenido').classList.toggle('ex-modal-markdown', contenido.classList.contains('ex-enunciado-markdown'));
+    document.querySelector('#ex-modal .ex-modal-dialog')?.classList.toggle('ex-modal-dialog--markdown', contenido.classList.contains('ex-enunciado-markdown'));
     configurarRecorrido('pdf', ejercicioId); // No aparece al abrir una imagen de enunciado.
     $('ex-modal').hidden=false;
     document.body.style.overflow='hidden';
@@ -459,6 +478,13 @@
   async function abrirEnunciado(e){
     if(!tieneEnunciado(e))return;
     try {
+      if(tieneEnunciadoMarkdown(e)){
+        const articulo=document.createElement('article');
+        articulo.className='ex-markdown ex-enunciado-markdown';
+        mostrarModal(`Enunciado · ${e.titulo}`,articulo);
+        renderMarkdownSegura(e.enunciadoMarkdown,articulo);
+        return;
+      }
       let url=e.enunciadoRuta;
       if(e.enunciadoLocalId){
         const img=await D.leerArchivo(e.enunciadoLocalId);
@@ -481,13 +507,44 @@
     configurarNavegacionEjercicios(e);
     configurarRecorrido('lector', e.id);
     $('ex-lector-titulo').textContent=e.titulo;
+    $('ex-lector-enunciado').hidden=!tieneEnunciado(e);
     const fechaTexto=formatoFecha(e.fecha);
     $('ex-lector-meta').textContent=`${nombreUnidad(e.unidad)} · ${e.origen==='clase'?'Hecho en clase':'Aporte de estudiante'} · ${e.autor||'Sin autor'}${fechaTexto?` · ${fechaTexto}`:''}`;
     const out=$('ex-lector-contenido');out.replaceChildren();out.textContent='Cargando ejercicio...';$('ex-lector-indice').hidden=true;
     try {
       const markdown=await D.obtenerMarkdown(e);
       if (version!==estado.lecturaVersion || String(estado.seleccionadoId)!==String(e.id)) return;
-      renderMarkdownSegura(markdown,out,crearIndice);
+      // Un único enunciado alimenta la vista previa y el lector completo.
+      let contenido=markdown;
+      let imagenEnunciado=null;
+      if(tieneEnunciadoMarkdown(e)) {
+        contenido=`## Enunciado\n\n${e.enunciadoMarkdown}\n\n${markdown}`;
+      } else if(tieneImagenEnunciado(e)) {
+        imagenEnunciado=document.createElement('img');
+        imagenEnunciado.alt=`Enunciado completo de ${e.titulo}`;
+        try {
+          if(e.enunciadoLocalId) {
+            const archivo=await D.leerArchivo(e.enunciadoLocalId);
+            if(!archivo?.blob)throw new Error('No se encontró la imagen del enunciado.');
+            const url=URL.createObjectURL(archivo.blob);
+            imagenEnunciado.addEventListener('load',()=>URL.revokeObjectURL(url),{once:true});
+            imagenEnunciado.addEventListener('error',()=>URL.revokeObjectURL(url),{once:true});
+            imagenEnunciado.src=url;
+          } else if(rutaImagenValida(e.enunciadoRuta)) imagenEnunciado.src=e.enunciadoRuta;
+        } catch(err) {console.warn('Enunciado no disponible:',err);imagenEnunciado=null;}
+      }
+      if(version!==estado.lecturaVersion || String(estado.seleccionadoId)!==String(e.id))return;
+      renderMarkdownSegura(contenido,out,()=>{
+        if(imagenEnunciado) {
+          const seccion=document.createElement('section');
+          seccion.className='ex-enunciado-integrado';
+          const encabezado=document.createElement('h2');
+          encabezado.textContent='Enunciado';
+          seccion.append(encabezado,imagenEnunciado);
+          out.prepend(seccion);
+        }
+        return crearIndice();
+      });
     } catch(err) {
       if (version===estado.lecturaVersion) out.textContent='No se pudo abrir el ejercicio: '+err.message;
     }
@@ -511,6 +568,19 @@
     $('ex-editor-cerrar').addEventListener('click',cerrarEditor);
     $('ex-cancelar').addEventListener('click',cerrarEditor);
     $('ex-formato').addEventListener('change',alternarFormato);
+    $('ex-enunciado-tipo').addEventListener('change',alternarFormato);
+    async function importarMarkdown(inputId,destino,limite){
+      const input=$(inputId), archivo=input.files[0];
+      if(!archivo)return;
+      try{
+        if(!/\.(md|markdown)$/i.test(archivo.name)||archivo.size>limite)throw new Error('Selecciona un archivo Markdown válido de tamaño permitido.');
+        $(destino).value=await archivo.text();
+      }catch(err){alert(err.message);}
+      finally{input.value='';}
+    }
+    $('ex-enunciado-archivo-md').addEventListener('change',()=>importarMarkdown('ex-enunciado-archivo-md','ex-enunciado-md',200000));
+    $('ex-solucion-md').addEventListener('change',()=>importarMarkdown('ex-solucion-md','ex-contenido',2000000));
+    $('ex-lector-enunciado').addEventListener('click',()=>{const e=estado.ejercicios.find(x=>String(x.id)===String(estado.seleccionadoId));if(e)abrirEnunciado(e);});
     $('ex-form').addEventListener('submit',guardar);
     $('ex-volver').addEventListener('click',()=>cambiarVista('lista'));
     // Controles propios de Ejercicios: coexisten con la continuación del curso.

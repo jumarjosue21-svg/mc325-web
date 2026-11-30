@@ -6,7 +6,7 @@
     <title>Ejercicios Resueltos - Resistencia de Materiales II</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css?v=mc325-times-math-v1">
-    <link rel="stylesheet" href="ejercicios.css?v=orden-editorial-20261123">
+    <link rel="stylesheet" href="ejercicios.css?v=enunciado-md-v4">
     <!-- MOTOR TIKZJAX -->
     <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
     <script src="https://tikzjax.com/v1/tikzjax.js"></script>
@@ -93,8 +93,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
     <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-svg-nofont.js"></script>
-    <script defer src="js/ejercicios-datos.js?v=orden-editorial-20261123"></script>
-    <script defer src="js/ejercicios-mc325.js?v=20261124-tikz-real"></script>
+    <script defer src="js/ejercicios-datos.js?v=enunciado-md-v1"></script>
+    <script defer src="js/ejercicios-mc325.js?v=enunciado-md-v4"></script>
     <!-- Modo oscuro persistente: se aplica antes de pintar la página. -->
     <script src="js/tema-mc325.js?v=20261115-02"></script>
     <link rel="stylesheet" href="modo-oscuro.css?v=20261124-tikz-real">
@@ -156,11 +156,21 @@
                         <div class="ex-form-field"><label for="ex-formato">Formato de la solución *</label><select id="ex-formato"><option value="web">Artículo web (Markdown + LaTeX)</option><option value="pdf">Documento PDF</option></select></div>
                         <div class="ex-form-field"><label for="ex-descripcion">Descripción breve (opcional)</label><input id="ex-descripcion" type="text" maxlength="280" placeholder="Ej. Desarrollo por equilibrio y polígonos de fuerza"></div>
                     </div>
-                    <div class="ex-form-field" id="ex-campo-web"><label for="ex-contenido">Enunciado y solución en Markdown + LaTeX *</label><textarea id="ex-contenido" class="ex-large-editor" spellcheck="false" placeholder="## Enunciado&#10;&#10;Describe el problema...&#10;&#10;## Solución paso a paso&#10;&#10;$$&#10;\\sum F_x = 0&#10;$$"></textarea><p class="ex-hint">Usa `##` para títulos; `$...$` para fórmulas en línea y `$$...$$` para ecuaciones centradas. No necesitas código HTML. Las imágenes referenciadas deben incorporarse por separado al repositorio.</p></div>
-                    <div class="ex-form-field ex-enunciado-input" id="ex-campo-enunciado">
+                    <div class="ex-form-field" id="ex-campo-web"><label for="ex-contenido">Solución en Markdown + LaTeX *</label><label for="ex-solucion-md">Cargar archivo de solución (.md, opcional)</label><input id="ex-solucion-md" type="file" accept=".md,.markdown,text/markdown,text/plain"><textarea id="ex-contenido" class="ex-large-editor" spellcheck="false" placeholder="## Enunciado&#10;&#10;Describe el problema...&#10;&#10;## Solución paso a paso&#10;&#10;$$&#10;\\sum F_x = 0&#10;$$"></textarea><p class="ex-hint">Usa `##` para títulos; `$...$` para fórmulas en línea y `$$...$$` para ecuaciones centradas. No necesitas código HTML. Las imágenes referenciadas deben incorporarse por separado al repositorio.</p></div>
+                    <div class="ex-form-field" id="ex-campo-enunciado-tipo">
+                        <label for="ex-enunciado-tipo">Formato del enunciado (opcional)</label>
+                        <select id="ex-enunciado-tipo"><option value="ninguno">Sin enunciado separado</option><option value="markdown">Markdown + LaTeX / TikZ (vectorizado)</option><option value="imagen">Imagen (JPG, PNG o WebP)</option></select>
+                    </div>
+                    <div class="ex-form-field" id="ex-campo-enunciado-md" hidden>
+                        <label for="ex-enunciado-md">Enunciado en Markdown + LaTeX</label>
+                        <input id="ex-enunciado-archivo-md" type="file" accept=".md,.markdown,text/markdown,text/plain" aria-label="Cargar archivo Markdown del enunciado">
+                        <textarea id="ex-enunciado-md" class="ex-large-editor" spellcheck="false" placeholder="Escribe o pega el enunciado, sus ecuaciones y las figuras TikZ."></textarea>
+                        <p class="ex-hint">Puedes importar un .md o pegar el código. Las figuras se dibujan con bloques &lt;script type="text/tikz"&gt;. El enunciado se muestra en vista previa al pulsar «Enunciado» y al comienzo de la solución.</p>
+                    </div>
+                    <div class="ex-form-field ex-enunciado-input" id="ex-campo-enunciado" hidden>
                         <label for="ex-imagen-enunciado">Imagen del enunciado (opcional)</label>
                         <input id="ex-imagen-enunciado" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
-                        <p class="ex-hint">Una imagen con el enunciado completo y su figura (JPG, PNG o WebP, máximo 8 MB). Si no añades ninguna, el botón «Enunciado» aparecerá deshabilitado. La solución en LaTeX seguirá siendo visible.</p>
+                        <p class="ex-hint">Una imagen con el enunciado completo y su figura (JPG, PNG o WebP, máximo 8 MB). Puedes elegir Markdown + LaTeX / TikZ en lugar de una imagen.</p>
                         <p class="ex-hint" id="ex-imagen-actual" hidden></p>
                         <label class="ex-remove-image" id="ex-quitar-imagen-contenedor" hidden><input type="checkbox" id="ex-quitar-imagen"> Quitar imagen actual del enunciado</label>
                     </div>
@@ -196,7 +206,7 @@
                 </div>
             </div>
             <section id="ex-lector" hidden aria-label="Lectura del ejercicio">
-                <div class="ex-reader-bar"><button type="button" id="ex-volver" class="ex-btn ex-btn-outline"><i class="fa-solid fa-arrow-left"></i> Volver a ejercicios</button></div>
+                <div class="ex-reader-bar"><button type="button" id="ex-volver" class="ex-btn ex-btn-outline"><i class="fa-solid fa-arrow-left"></i> Volver a ejercicios</button><button type="button" id="ex-lector-enunciado" class="ex-btn ex-btn-outline" hidden><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Enunciado</button></div>
                 <div class="ex-reader-layout">
                     <article class="ex-paper"><h1 id="ex-lector-titulo"></h1><div id="ex-lector-meta" class="ex-reader-meta"></div><div id="ex-lector-contenido" class="ex-markdown"></div>
                         <nav id="mc325-nav-ejercicios" class="mc325-route-panel mc325-route-panel--exercises" aria-label="Seguir resolviendo ejercicios" hidden>

@@ -23,7 +23,7 @@
     @media(max-width:600px){.pe-counts{grid-template-columns:1fr;}.pe-card{padding:20px;}}
   </style>
   <script defer src="lib/jszip.min.js"></script>
-  <script defer src="js/ejercicios-datos.js?v=orden-editorial-20261123"></script>
+  <script defer src="js/ejercicios-datos.js?v=enunciado-md-v1"></script>
     <!-- Modo oscuro persistente: se aplica antes de pintar la página. -->
     <script src="js/tema-mc325.js?v=20261115-02"></script>
     <link rel="stylesheet" href="modo-oscuro.css?v=20261115-05">
@@ -109,6 +109,8 @@ async function exportar(){
         zip.file(ruta,img.blob); e.enunciadoRuta=ruta;
       }
       if(e.formato!=='web') e.enunciadoRuta=null;
+      if(e.formato!=='web')delete e.enunciadoMarkdown;
+      if(e.enunciadoMarkdown!=null && (typeof e.enunciadoMarkdown!=='string' || e.enunciadoMarkdown.length>100000))throw new Error('Enunciado Markdown no válido: '+e.titulo);
       if(e.enunciadoRuta && !imagenValida(e.enunciadoRuta))throw new Error(`Ruta del enunciado no permitida: ${e.enunciadoRuta}`);
       if(original?.ruta && e.ruta!==original.ruta && rutaValida(original.ruta))retirados.add(original.ruta);
       if(original?.enunciadoRuta && e.enunciadoRuta!==original.enunciadoRuta && imagenValida(original.enunciadoRuta))retirados.add(original.enunciadoRuta);

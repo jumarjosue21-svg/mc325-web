@@ -96,6 +96,8 @@
         zip.file(e.enunciadoRuta, archivo.blob);
       }
       if (e.formato !== 'web') e.enunciadoRuta = null;
+      if(e.formato!=='web')delete e.enunciadoMarkdown;
+      if(e.enunciadoMarkdown!=null && (typeof e.enunciadoMarkdown!=='string' || e.enunciadoMarkdown.length>100000))throw new Error('Enunciado Markdown no válido: '+e.titulo);
       if (e.ruta && !rutaEjercicio(e.ruta)) throw new Error('Ruta del ejercicio no válida: '+e.ruta);
       if (e.enunciadoRuta && !rutaImagenEjercicio(e.enunciadoRuta)) throw new Error('Ruta de imagen no válida: '+e.enunciadoRuta);
       if (original?.ruta && original.ruta !== e.ruta && rutaEjercicio(original.ruta)) propuestos.add(original.ruta);
