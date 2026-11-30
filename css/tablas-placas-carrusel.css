@@ -109,3 +109,9 @@ html[data-theme="dark"] #lectura-contenido .pcr-tab:hover {background:#333244;}
     #lectura-contenido .pcr-panel.is-active {animation: none;}
     #lectura-contenido .pcr-tab {transition:none;}
 }
+
+/* Figuras 21 y 22: reducir solo el margen superior del contenedor TikZ. */
+#lectura-contenido #pcr17-panel10 .tikz-figure,
+#lectura-contenido #pcr17-panel11 .tikz-figure {
+    margin-top: 0.5em;
+}

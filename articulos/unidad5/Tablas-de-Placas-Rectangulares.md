@@ -1158,18 +1158,168 @@ $$
 a_{mn}=\frac{16p_1}{\pi^2mn},\qquad m,n=1,3,5,\ldots
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel2" aria-labelledby="pcr17-tab2" aria-hidden="true" class="pcr-panel" data-case-panel="1"><div class="pcr-panel-heading">Carga 2. Carga linealmente variable</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_02.png" alt="Esquema original de la Tabla 18-17, carga 2" loading="lazy"><figcaption>Figura 13: Carga 2, distribución linealmente variable.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel2" aria-labelledby="pcr17-tab2" aria-hidden="true" class="pcr-panel" data-case-panel="1"><div class="pcr-panel-heading">Carga 2. Carga linealmente variable</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.019cm,y=-0.019cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 13: distribucion linealmente variable.
+  % Redibujo vectorial de la captura mejorada, en perspectiva oblicua.
+  \path[use as bounding box] (10,5) rectangle (515,312);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    carga/.style={draw=black,line width=1.95pt,->},
+    eje/.style={draw=black,line width=1.90pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    cotaext/.style={draw=black,line width=1.55pt,->},
+    interior/.style={draw=black,line width=1.50pt,dash pattern=on 6pt off 4pt}
+  }
+
+  % Plano de referencia, superficie de carga y arista posterior oculta.
+  \draw[contorno] (102,180) -- (185,69) -- (400,19) -- (320,130) -- cycle;
+  \draw[contorno] (102,180) -- (320,180) -- (400,66) -- (400,19);
+  \draw[interior] (185,69) -- (364,69);
+
+  % Carga triangular en la cara frontal y uniforme en la cara lateral.
+  \draw[carga] (159,167) -- (159,180);
+  \draw[carga] (193,159) -- (193,180);
+  \draw[carga] (229,151) -- (229,180);
+  \draw[carga] (273,141) -- (273,180);
+  \draw[carga] (320,130) -- (320,180);
+  \draw[carga] (348,91.15) -- (348,140.1);
+  \draw[carga] (374,55.075) -- (374,103.05);
+  \draw[carga] (400,19) -- (400,66);
+
+  % Ejes cartesianos y rotulo de la variacion de presion.
+  \draw[eje] (400,66) -- (476,66);
+  \node[font=\Large,anchor=west,inner sep=2pt] at (482,66) {$x$};
+  \draw[eje] (102,180) -- (24,283);
+  \node[font=\Large,anchor=north,inner sep=1pt] at (43,282) {$y$};
+  \draw[eje] (184,88) -- (184,139);
+  \node[font=\Large,anchor=east,inner sep=2pt] at (176,132) {$z$};
+  \node[font=\Large,inner sep=1pt] at (250,109) {$\Delta p$};
+
+  % Cota transversal L_y paralela al eje y.
+  \draw[auxiliar] (320,180) -- (401,180);
+  \draw[dimension] (360,176) -- (430,70);
+  \node[font=\Large,fill=white,inner sep=3pt] at (400,123) {$L_y$};
+
+  % Cota longitudinal L y prolongacion de la arista lateral derecha.
+  \draw[auxiliar] (320,180) -- (264,260);
+  \draw[dimension] (47,253) -- (269,253);
+  \node[font=\Large,fill=white,inner sep=3pt] at (156,253) {$L$};
+
+  % Incremento de longitud: flechas exteriores hacia ambas referencias.
+  \draw[auxiliar] (150,180) -- (121,219);
+  \draw[cotaext] (49,207) -- (82,207);
+  \draw[cotaext] (166,211) -- (127,211);
+  \node[font=\Large,anchor=east,inner sep=1pt] at (75,169) {$\Delta\ell$};
+\end{tikzpicture}
+</script><figcaption>Figura 13: Carga 2, distribución linealmente variable.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=(-1)^n\frac{8L}{mn\pi}\frac{\Delta p}{\Delta\ell},
 \qquad m=1,3,5,\ldots,\quad n=1,2,3,\ldots
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel3" aria-labelledby="pcr17-tab3" aria-hidden="true" class="pcr-panel" data-case-panel="2"><div class="pcr-panel-heading">Carga 3. Carga uniforme sobre una región rectangular</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_03.png" alt="Esquema original de la Tabla 18-17, carga 3" loading="lazy"><figcaption>Figura 14: Carga 3, región cargada delimitada por $a_1,a_2,b_1,b_2$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel3" aria-labelledby="pcr17-tab3" aria-hidden="true" class="pcr-panel" data-case-panel="2"><div class="pcr-panel-heading">Carga 3. Carga uniforme sobre una región rectangular</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 14: carga uniforme sobre una region rectangular.
+  % Redibujo vectorial fiel al esquema original, en perspectiva oblicua.
+  \path[use as bounding box] (0,5) rectangle (625,258);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    carga/.style={draw=black,line width=1.95pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    cotaext/.style={draw=black,line width=1.55pt,->}
+  }
+
+  % Contorno de la placa y superficie superior de la carga uniforme.
+  \draw[contorno] (56,188) -- (204,40) -- (560,40) -- (412,188) -- cycle;
+  \draw[contorno] (214,116) -- (282,48) -- (434,48) -- (366,116) -- cycle;
+  \draw[contorno] (214,116) -- (214,162) -- (366,162) -- (434,94) -- (434,48);
+
+  % Presion uniforme: cuatro flechas en el frente y tres en el lateral.
+  \foreach \xx in {214,265,315,366}{
+    \draw[carga] (\xx,116) -- (\xx,162);
+  }
+  \foreach \xx/\yy in {389/93,411/71,434/48}{
+    \draw[carga] (\xx,\yy) -- (\xx,{\yy+46});
+  }
+  \node[font=\Large,inner sep=1pt] at (324,81) {$p_1$};
+
+  % Cotas a_1 y a_2 medidas desde el mismo borde de la placa.
+  \draw[dimension] (82,162) -- (214,162);
+  \node[font=\Large,fill=white,inner sep=3pt] at (148,162) {$a_1$};
+  \draw[auxiliar] (56,188) -- (18,226);
+  \draw[auxiliar] (350,178) -- (302,226);
+  \draw[dimension] (24,220) -- (308,220);
+  \node[font=\Large,fill=white,inner sep=3pt] at (166,220) {$a_2$};
+
+  % Cota b_1: flechas exteriores, como en la captura original.
+  \draw[auxiliar] (447,94) -- (478,94);
+  \draw[cotaext] (520,24) -- (504,40);
+  \draw[cotaext] (436,108) -- (450,94);
+  \node[font=\Large,inner sep=1pt] at (487,66) {$b_1$};
+
+  % Cota b_2: referencias y flechas paralelas a los bordes oblicuos.
+  \draw[auxiliar] (438,162) -- (497,162);
+  \draw[auxiliar] (560,40) -- (611,40);
+  \draw[dimension] (482,162) -- (604,40);
+  \node[font=\Large,fill=white,inner sep=3pt] at (548,101) {$b_2$};
+\end{tikzpicture}
+</script><figcaption>Figura 14: Carga 3, región cargada delimitada por $a_1,a_2,b_1,b_2$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=\frac{4p_1}{mn\pi^2}
 \left(\cos\frac{n\pi a_1}{L}-\cos\frac{n\pi a_2}{L}\right)
 \left(\cos\frac{m\pi b_1}{L_y}-\cos\frac{m\pi b_2}{L_y}\right).
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel4" aria-labelledby="pcr17-tab4" aria-hidden="true" class="pcr-panel" data-case-panel="3"><div class="pcr-panel-heading">Carga 4. Carga variable sobre una región rectangular</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_04.png" alt="Esquema original de la Tabla 18-17, carga 4" loading="lazy"><figcaption>Figura 15: Carga 4, distribución variable en la región indicada.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel4" aria-labelledby="pcr17-tab4" aria-hidden="true" class="pcr-panel" data-case-panel="3"><div class="pcr-panel-heading">Carga 4. Carga variable sobre una región rectangular</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 15: carga variable sobre una region rectangular.
+  % Redibujo vectorial del esquema original, en perspectiva oblicua.
+  \path[use as bounding box] (0,5) rectangle (625,315);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    carga/.style={draw=black,line width=1.95pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    cotaext/.style={draw=black,line width=1.55pt,->}
+  }
+
+  % Placa rectangular y superficie inclinada de la distribucion de presion.
+  \draw[contorno] (56,242) -- (202,51) -- (536,51) -- (390,242) -- cycle;
+  \draw[contorno] (225,190) -- (281,117) -- (396,74) -- (340,147) -- cycle;
+  \draw[contorno] (225,190) -- (340,190) -- (396,117) -- (396,74);
+
+  % Flechas de presion en el borde de maxima intensidad.
+  \draw[carga] (340,147) -- (340,190);
+  \draw[carga] (368,110.5) -- (368,153.5);
+  \draw[carga] (396,74) -- (396,117);
+  \node[font=\Large,inner sep=1pt] at (306,136) {$\Delta p$};
+
+  % Incremento de longitud, indicado bajo la cara triangular.
+  \draw[auxiliar] (270,173.17) -- (270,190);
+  \node[font=\Large,inner sep=1pt,anchor=north] at (253,196) {$\Delta\ell$};
+
+  % Cotas a_1 y a_2 desde el borde izquierdo de la placa.
+  \draw[dimension] (118,161) -- (247.25,161);
+  \node[font=\Large,fill=white,inner sep=3pt] at (178,161) {$a_1$};
+  \draw[auxiliar] (56,242) -- (22,286.5);
+  \draw[auxiliar] (325,210) -- (267,286);
+  \draw[dimension] (27,280) -- (272,280);
+  \node[font=\Large,fill=white,inner sep=3pt] at (149,280) {$a_2$};
+
+  % Cota b_1: flechas exteriores y referencia horizontal.
+  \draw[auxiliar] (396,117) -- (470,117);
+  \draw[cotaext] (485,28) -- (467,51);
+  \draw[cotaext] (402,140) -- (420,117);
+  \node[font=\Large,inner sep=1pt] at (452,83) {$b_1$};
+
+  % Cota b_2: paralela a los bordes oblicuos de la placa.
+  \draw[auxiliar] (340,190) -- (486,190);
+  \draw[auxiliar] (536,51) -- (596,51);
+  \draw[dimension] (477,190) -- (583.25,51);
+  \node[font=\Large,fill=white,inner sep=3pt] at (548,121) {$b_2$};
+\end{tikzpicture}
+</script><figcaption>Figura 15: Carga 4, distribución variable en la región indicada.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 \begin{aligned}
 a_{mn}={}&\frac{4}{nm\pi^2}\frac{\Delta p}{\Delta\ell}
 \left(\cos\frac{m\pi b_1}{L_y}-\cos\frac{m\pi b_2}{L_y}\right)\\
@@ -1178,7 +1328,37 @@ a_{mn}={}&\frac{4}{nm\pi^2}\frac{\Delta p}{\Delta\ell}
 \end{aligned}
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel5" aria-labelledby="pcr17-tab5" aria-hidden="true" class="pcr-panel" data-case-panel="4"><div class="pcr-panel-heading">Carga 5. Fuerza lineal por unidad de longitud</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_05.png" alt="Fuerza lineal W en una placa rectangular" loading="lazy"><figcaption>Figura 16: Carga 5, fuerza lineal $W$ localizada en $x=a$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel5" aria-labelledby="pcr17-tab5" aria-hidden="true" class="pcr-panel" data-case-panel="4"><div class="pcr-panel-heading">Carga 5. Fuerza lineal por unidad de longitud</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.020cm,y=-0.020cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 16: fuerza lineal W localizada en x=a.
+  \path[use as bounding box] (18,12) rectangle (475,270);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.10pt},
+    carga/.style={draw=black,line width=1.95pt,->},
+    auxiliar/.style={draw=black,line width=1.50pt},
+    dimension/.style={draw=black,line width=1.60pt,<->}
+  }
+
+  % Placa rectangular en perspectiva oblicua.
+  \draw[contorno] (70,210) -- (165,110) -- (452,110) -- (357,210) -- cycle;
+
+  % Fuerza lineal uniforme: cuatro flechas verticales de igual longitud.
+  \draw[contorno] (210,210) -- (305,110);
+  \draw[contorno] (210,150) -- (305,50);
+  \foreach \t in {0,0.333333,0.666667,1}{
+    \draw[carga] ({210+95*\t},{150-100*\t}) -- ({210+95*\t},{210-100*\t});
+  }
+
+  % Rotulo de la carga lineal.
+  \node[font=\Large,inner sep=1pt] at (254,44) {$W$};
+
+  % Cota a sobre el borde frontal.
+  \draw[auxiliar] (70,210) -- (36,249);
+  \draw[auxiliar] (210,210) -- (172,250);
+  \draw[dimension] (39,245) -- (177,245);
+  \node[font=\Large,fill=white,inner sep=3pt] at (108,245) {$a$};
+\end{tikzpicture}
+</script><figcaption>Figura 16: Carga 5, fuerza lineal $W$ localizada en $x=a$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=\frac{8W}{\pi Lm}\sin\frac{n\pi a}{L},
 \qquad m=1,3,5,\ldots,\quad n=1,2,3,\ldots
 $$</div>
@@ -1188,7 +1368,61 @@ a_{mn}=\frac{4W}{m\pi L}\sin\frac{n\pi a}{L}
 \left(\cos\frac{m\pi b_1}{L_y}-\cos\frac{m\pi b_2}{L_y}\right).
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel6" aria-labelledby="pcr17-tab6" aria-hidden="true" class="pcr-panel" data-case-panel="5"><div class="pcr-panel-heading">Carga 6. Fuerza lineal sobre un segmento rectangular</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_06.png" alt="Fuerza lineal aplicada en región rectangular" loading="lazy"><figcaption>Figura 17: Carga 6, carga lineal distribuida según los límites $a_1,a_2,b_1,b_2$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel6" aria-labelledby="pcr17-tab6" aria-hidden="true" class="pcr-panel" data-case-panel="5"><div class="pcr-panel-heading">Carga 6. Fuerza lineal sobre un segmento rectangular</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 17: carga lineal uniforme sobre un contorno rectangular.
+  \path[use as bounding box] (0,0) rectangle (625,280);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    carga/.style={draw=black,line width=1.95pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    cotaext/.style={draw=black,line width=1.55pt,->}
+  }
+
+  % Placa rectangular en perspectiva oblicua.
+  \draw[contorno] (70,205) -- (190,85) -- (520,85) -- (400,205) -- cycle;
+
+  % Contorno inferior y superior de la carga lineal, sin superficie rellena.
+  \draw[contorno] (215,173) -- (285,103) -- (410,103) -- (340,173) -- cycle;
+  \draw[contorno] (215,131) -- (285,61) -- (410,61) -- (340,131) -- cycle;
+  \foreach \xx/\yy in {215/173,285/103,410/103,340/173}{
+    \draw[auxiliar] (\xx,{\yy-42}) -- (\xx,\yy);
+  }
+
+  % Carga W por unidad de longitud sobre los cuatro lados del contorno.
+  \foreach \xx in {240,278,315}{
+    \draw[carga] (\xx,131) -- (\xx,173);
+  }
+  \foreach \xx in {310,348,385}{
+    \draw[carga] (\xx,61) -- (\xx,103);
+  }
+  \foreach \t in {0.32,0.67}{
+    \draw[carga] ({215+70*\t},{131-70*\t}) -- ({215+70*\t},{173-70*\t});
+    \draw[carga] ({340+70*\t},{131-70*\t}) -- ({340+70*\t},{173-70*\t});
+  }
+  \draw[carga] (410,61) -- (410,103);
+  \node[font=\Large,inner sep=1pt] at (354,37) {$W$};
+
+  % Cotas a_1 y a_2 desde el borde izquierdo de la placa.
+  \draw[dimension] (102,173) -- (215,173);
+  \node[font=\Large,fill=white,inner sep=3pt] at (158,173) {$a_1$};
+  \draw[auxiliar] (70,205) -- (34,241);
+  \draw[auxiliar] (340,173) -- (272,241);
+  \draw[dimension] (40,235) -- (278,235);
+  \node[font=\Large,fill=white,inner sep=3pt] at (159,235) {$a_2$};
+
+  % Cotas b_1 y b_2 desde el borde posterior.
+  \draw[auxiliar] (520,85) -- (602,85);
+  \draw[auxiliar] (430,103) -- (466,103);
+  \draw[cotaext] (495,60) -- (470,85);
+  \draw[cotaext] (431,124) -- (452,103);
+  \node[font=\Large,inner sep=1pt] at (486,45) {$b_1$};
+  \draw[auxiliar] (365,173) -- (501,173);
+  \draw[dimension] (493,173) -- (581,85);
+  \node[font=\Large,fill=white,inner sep=3pt] at (546,133) {$b_2$};
+\end{tikzpicture}
+</script><figcaption>Figura 17: Carga 6, carga lineal distribuida según los límites $a_1,a_2,b_1,b_2$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 \begin{aligned}
 a_{mn}={}&\frac{4W}{LL_y}\Bigg[
 \frac{L_y}{m\pi}\left(\sin\frac{n\pi a_1}{L}+\sin\frac{n\pi a_2}{L}\right)
@@ -1199,7 +1433,56 @@ a_{mn}={}&\frac{4W}{LL_y}\Bigg[
 \end{aligned}
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel7" aria-labelledby="pcr17-tab7" aria-hidden="true" class="pcr-panel" data-case-panel="6"><div class="pcr-panel-heading">Carga 7. Fuerza lineal sobre una trayectoria inclinada</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_07.png" alt="Fuerza lineal inclinada descrita por x=c1+c2y" loading="lazy"><figcaption>Figura 18: Carga 7, fuerza lineal sobre $x=c_1+c_2y$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel7" aria-labelledby="pcr17-tab7" aria-hidden="true" class="pcr-panel" data-case-panel="6"><div class="pcr-panel-heading">Carga 7. Fuerza lineal sobre una trayectoria inclinada</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 18: fuerza lineal sobre una trayectoria inclinada.
+  \path[use as bounding box] (0,0) rectangle (625,280);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    carga/.style={draw=black,line width=1.95pt,->},
+    eje/.style={draw=black,line width=1.90pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    cotaext/.style={draw=black,line width=1.55pt,->}
+  }
+
+  % Placa rectangular y ejes x, y en perspectiva oblicua.
+  \draw[contorno] (90,177) -- (220,87) -- (465,87) -- (335,177) -- cycle;
+  \draw[eje] (465,87) -- (570,87);
+  \node[font=\Large,anchor=west,inner sep=3pt] at (580,87) {$x$};
+  \draw[eje] (90,177) -- (24,222);
+  \node[font=\Large,anchor=north,inner sep=2pt] at (24,225) {$y$};
+
+  % Fuerza W constante por unidad de longitud sobre una recta inclinada.
+  \draw[contorno] (257,115) -- (318,155);
+  \draw[contorno] (257,39) -- (318,79);
+  \foreach \t in {0,0.5,1}{
+    \draw[carga] ({257+61*\t},{39+40*\t}) -- ({257+61*\t},{115+40*\t});
+  }
+  \node[font=\Large,inner sep=1pt] at (325,29) {$W$};
+
+  % Cotas a_1 y a_2, medidas paralelamente al eje x.
+  \draw[auxiliar] (257,115) -- (220,141);
+  \draw[dimension] (142,141) -- (220,141);
+  \node[font=\Large,fill=white,inner sep=3pt] at (181,141) {$a_1$};
+  \draw[auxiliar] (318,155) -- (247,204);
+  \draw[dimension] (51,204) -- (247,204);
+  \node[font=\Large,fill=white,inner sep=3pt] at (149,204) {$a_2$};
+
+  % Cotas b_1 y b_2, medidas desde el borde posterior de la placa.
+  \draw[auxiliar] (257,115) -- (400,115);
+  \draw[auxiliar] (318,155) -- (489,155);
+  \draw[cotaext] (434,65) -- (402,87);
+  \draw[cotaext] (337,137) -- (369,115);
+  \node[font=\Large,inner sep=1pt] at (453,40) {$b_1$};
+  \draw[dimension] (463,155) -- (561,87);
+  \node[font=\Large,fill=white,inner sep=3pt] at (512,121) {$b_2$};
+
+  % Llamada a la ecuacion de la trayectoria.
+  \draw[auxiliar] (304,146) -- (330,212);
+  \node[font=\Large,anchor=west,inner sep=1pt] at (330,221) {$x=c_1+c_2y$};
+\end{tikzpicture}
+</script><figcaption>Figura 18: Carga 7, fuerza lineal sobre $x=c_1+c_2y$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 \begin{aligned}
 a_{mn}={}&\frac{2W}{LL_yc_3}
 \Bigg\{\left[\sin\left(c_3b_2-\frac{n\pi c_1}{L}\right)-\sin\left(c_3b_1-\frac{n\pi c_1}{L}\right)\right]\\
@@ -1211,33 +1494,279 @@ c_3=\frac{m\pi L-n\pi c_2L_y}{LL_y},\qquad
 c_4=\frac{m\pi L+n\pi c_2L_y}{LL_y}.
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel8" aria-labelledby="pcr17-tab8" aria-hidden="true" class="pcr-panel" data-case-panel="7"><div class="pcr-panel-heading">Carga 8. Fuerza concentrada en un punto</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_08.png" alt="Fuerza concentrada WT aplicada en el punto a b" loading="lazy"><figcaption>Figura 19: Carga 8, fuerza puntual $W_T$ en $(a,b)$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel8" aria-labelledby="pcr17-tab8" aria-hidden="true" class="pcr-panel" data-case-panel="7"><div class="pcr-panel-heading">Carga 8. Fuerza concentrada en un punto</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 19: fuerza puntual W_T en (a,b).
+  \path[use as bounding box] (20,5) rectangle (470,225);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    carga/.style={draw=black,line width=1.95pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->}
+  }
+
+  % Contorno de la placa rectangular en perspectiva oblicua.
+  \draw[contorno] (40,205) -- (130,25) -- (450,25) -- (360,205) -- cycle;
+
+  % Fuerza concentrada perpendicular a la placa.
+  \draw[carga] (240,35) -- (240,125);
+  \node[font=\Large,anchor=east,inner sep=3pt] at (229,54) {$W_T$};
+
+  % Cota a: distancia desde el borde izquierdo hasta el punto de carga.
+  \draw[auxiliar] (240,125) -- (214,177);
+  \draw[dimension] (61,163) -- (221,163);
+  \node[font=\Large,fill=white,inner sep=3pt] at (141,163) {$a$};
+
+  % Cota b: distancia medida desde el borde posterior, paralela al lado.
+  \draw[auxiliar] (246,125) -- (325,125);
+  \draw[dimension] (292,125) -- (342,25);
+  \node[font=\Large,fill=white,inner sep=3pt] at (317,75) {$b$};
+\end{tikzpicture}
+</script><figcaption>Figura 19: Carga 8, fuerza puntual $W_T$ en $(a,b)$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=\frac{4W_T}{LL_y}\sin\frac{n\pi a}{L}\sin\frac{m\pi b}{L_y}.
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel9" aria-labelledby="pcr17-tab9" aria-hidden="true" class="pcr-panel" data-case-panel="8"><div class="pcr-panel-heading">Carga 9. Cuatro fuerzas concentradas</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_09.png" alt="Cuatro fuerzas concentradas en posiciones simétricas" loading="lazy"><figcaption>Figura 20: Carga 9, fuerzas puntuales $W_T$ ubicadas simétricamente.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel9" aria-labelledby="pcr17-tab9" aria-hidden="true" class="pcr-panel" data-case-panel="8"><div class="pcr-panel-heading">Carga 9. Cuatro fuerzas concentradas</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.017cm,y=-0.017cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 20: cuatro fuerzas puntuales W_T.
+  \path[use as bounding box] (5,0) rectangle (610,330);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    carga/.style={draw=black,line width=1.95pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    cotaext/.style={draw=black,line width=1.55pt,->},
+    interior/.style={draw=black,line width=1.45pt,dash pattern=on 6pt off 4pt}
+  }
+
+  % Placa rectangular en perspectiva oblicua.
+  \draw[contorno] (65,265) -- (195,125) -- (500,125) -- (370,265) -- cycle;
+
+  % Rectangulo de referencia entre los cuatro puntos de aplicacion.
+  \draw[interior] (260,151) -- (355,151) -- (292,219) -- (197,219) -- cycle;
+
+  % Cuatro fuerzas concentradas de igual magnitud.
+  \foreach \xx/\yy in {260/151,355/151,197/219,292/219}{
+    \draw[carga] (\xx,{\yy-94}) -- (\xx,\yy);
+  }
+  \node[font=\Large,inner sep=1pt] at (245,33) {$W_T$};
+  \node[font=\Large,inner sep=1pt] at (372,33) {$W_T$};
+
+  % Cotas a_1 y a_2, medidas desde el lado izquierdo.
+  \draw[auxiliar] (197,219) -- (175,243);
+  \draw[cotaext] (62,237) -- (91,237);
+  \draw[cotaext] (212,237) -- (180,237);
+  \node[font=\Large,inner sep=1pt] at (135,237) {$a_1$};
+  \draw[auxiliar] (65,265) -- (27,306);
+  \draw[auxiliar] (292,219) -- (212,306);
+  \draw[dimension] (33,300) -- (218,300);
+  \node[font=\Large,fill=white,inner sep=3pt] at (126,300) {$a_2$};
+
+  % Cotas b_1 y b_2, paralelas al lado oblicuo de la placa.
+  \draw[auxiliar] (500,125) -- (585,125);
+  \draw[auxiliar] (355,151) -- (445,151);
+  \draw[cotaext] (461,111) -- (448,125);
+  \draw[cotaext] (407,169) -- (424,151);
+  \node[font=\Large,inner sep=1pt] at (480,91) {$b_1$};
+  \draw[auxiliar] (292,219) -- (500,219);
+  \draw[dimension] (486,219) -- (573,125);
+  \node[font=\Large,fill=white,inner sep=3pt] at (530,172) {$b_2$};
+\end{tikzpicture}
+</script><figcaption>Figura 20: Carga 9, fuerzas puntuales $W_T$ ubicadas simétricamente.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=\frac{4W_T}{LL_y}
 \left(\sin\frac{n\pi a_1}{L}+\sin\frac{n\pi a_2}{L}\right)
 \left(\sin\frac{m\pi b_1}{L_y}+\sin\frac{m\pi b_2}{L_y}\right).
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel10" aria-labelledby="pcr17-tab10" aria-hidden="true" class="pcr-panel" data-case-panel="9"><div class="pcr-panel-heading">Carga 10. Momento lineal distribuido</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_10.png" alt="Momento lineal C sobre un segmento" loading="lazy"><figcaption>Figura 21: Carga 10, momento lineal $C$ por unidad de longitud.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel10" aria-labelledby="pcr17-tab10" aria-hidden="true" class="pcr-panel" data-case-panel="9"><div class="pcr-panel-heading">Carga 10. Momento lineal distribuido</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 21: momento lineal C sobre un segmento.
+  \path[use as bounding box] (5,28) rectangle (655,335);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    momento/.style={draw=black,line width=1.95pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    cotaext/.style={draw=black,line width=1.55pt,->}
+  }
+
+  % Placa rectangular en perspectiva oblicua.
+  \draw[contorno] (30,312) -- (205,135) -- (535,135) -- (360,312) -- cycle;
+
+  % Segmento de aplicacion del momento lineal, situado en x=a.
+  \draw[auxiliar] (230,276) -- (319,186);
+  \draw[auxiliar] (230,276) -- (495,276);
+  \draw[auxiliar] (319,186) -- (460,186);
+
+  % Tres flechas curvas de momento, con la misma orientacion.
+  \draw[momento] (250,181) .. controls (269,104) and (338,91) .. (371,177)
+    .. controls (379,196) and (380,207) .. (381,222);
+  \draw[momento] (220,211) .. controls (239,134) and (308,121) .. (341,207)
+    .. controls (349,226) and (350,237) .. (351,252);
+  \draw[momento] (190,241) .. controls (209,164) and (278,151) .. (311,237)
+    .. controls (319,256) and (320,267) .. (321,276);
+  \node[font=\Large,inner sep=1pt] at (150,245) {$C$};
+
+  % Cota a, medida sobre la prolongacion del borde posterior.
+  \draw[auxiliar] (205,135) -- (269,70);
+  \draw[auxiliar] (319,186) -- (434,70);
+  \draw[dimension] (259,80) -- (424,80);
+  \node[font=\Large,fill=white,inner sep=3pt] at (341,80) {$a$};
+
+  % Cotas b_1 y b_2, paralelas al lado oblicuo de la placa.
+  \draw[auxiliar] (535,135) -- (637,135);
+  \draw[cotaext] (528,103) -- (496,135);
+  \draw[cotaext] (416,217) -- (447,186);
+  \node[font=\Large,inner sep=1pt] at (565,50) {$b_1$};
+  \draw[dimension] (460,276) -- (600,135);
+  \node[font=\Large,fill=white,inner sep=3pt] at (555,205) {$b_2$};
+\end{tikzpicture}
+</script><figcaption>Figura 21: Carga 10, momento lineal $C$ por unidad de longitud.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=-\frac{4nC}{mL^2}\cos\frac{n\pi a}{L}
 \left(\cos\frac{m\pi b_1}{L_y}-\cos\frac{m\pi b_2}{L_y}\right).
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel11" aria-labelledby="pcr17-tab11" aria-hidden="true" class="pcr-panel" data-case-panel="10"><div class="pcr-panel-heading">Carga 11. Momento concentrado</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_11.png" alt="Momento concentrado CT aplicado en un punto" loading="lazy"><figcaption>Figura 22: Carga 11, momento concentrado $C_T$ en $(a,b)$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel11" aria-labelledby="pcr17-tab11" aria-hidden="true" class="pcr-panel" data-case-panel="10"><div class="pcr-panel-heading">Carga 11. Momento concentrado</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.023cm,y=-0.023cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 22: momento concentrado CT en (a,b).
+  \path[use as bounding box] (12,49) rectangle (435,235);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    momento/.style={draw=black,line width=1.95pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    cotaext/.style={draw=black,line width=1.55pt,->}
+  }
+
+  % Placa rectangular en perspectiva oblicua.
+  \draw[contorno] (30,220) -- (140,113) -- (420,113) -- (310,220) -- cycle;
+
+  % Lineas de referencia y cotas del punto de aplicacion.
+  \draw[auxiliar] (181,204) -- (244,143);
+  \draw[auxiliar] (210,170) -- (329,170);
+  \draw[dimension] (58,193) -- (192,193);
+  \node[font=\Large,fill=white,inner sep=3pt] at (125,193) {$a$};
+  \draw[cotaext] (396,94) -- (377,113);
+  \draw[cotaext] (299,191) -- (320,170);
+  \node[font=\Large,inner sep=1pt] at (355,141) {$b$};
+
+  % Flecha curva del momento concentrado, en el sentido original.
+  \draw[momento] (182,157) .. controls (194,86) and (248,73) .. (273,127)
+    .. controls (281,143) and (285,157) .. (287,173);
+  \node[font=\Large,inner sep=1pt] at (226,66) {$C_T$};
+\end{tikzpicture}
+</script><figcaption>Figura 22: Carga 11, momento concentrado $C_T$ en $(a,b)$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=-\frac{4nC_T}{L^2L_y}\cos\frac{n\pi a}{L}\sin\frac{m\pi b}{L_y}.
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel12" aria-labelledby="pcr17-tab12" aria-hidden="true" class="pcr-panel" data-case-panel="11"><div class="pcr-panel-heading">Carga 12. Momento concentrado en una dirección inclinada</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_12.png" alt="Momento concentrado CT con orientación inclinada" loading="lazy"><figcaption>Figura 23: Carga 12, momento $C_T$ orientado según la dirección indicada en el esquema.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel12" aria-labelledby="pcr17-tab12" aria-hidden="true" class="pcr-panel" data-case-panel="11"><div class="pcr-panel-heading">Carga 12. Momento concentrado en una dirección inclinada</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.019cm,y=-0.019cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 23: momento concentrado CT de orientacion inclinada.
+  \path[use as bounding box] (5,0) rectangle (560,310);
+  \tikzset{
+    contorno/.style={draw=black,line width=2.15pt},
+    momento/.style={draw=black,line width=1.95pt,->},
+    eje/.style={draw=black,line width=1.90pt,->},
+    auxiliar/.style={draw=black,line width=1.45pt},
+    dimension/.style={draw=black,line width=1.55pt,<->},
+    interior/.style={draw=black,line width=1.45pt,dash pattern=on 6pt off 4pt}
+  }
+
+  % Placa rectangular y ejes cartesianos en perspectiva oblicua.
+  \draw[contorno] (66,227) -- (208,85) -- (430,85) -- (288,227) -- cycle;
+  \draw[eje] (438,85) -- (500,85);
+  \node[font=\Large,anchor=west,inner sep=2pt] at (505,85) {$x$};
+  \draw[eje] (66,227) -- (27,266);
+  \node[font=\Large,anchor=north,inner sep=2pt] at (29,270) {$y$};
+
+  % Recta inclinada de orientacion y trazo transversal del momento.
+  \draw[interior] (237,85) -- (317,202);
+  \draw[auxiliar] (252,168) -- (312,138);
+
+  % Cota a: referencia paralela al eje y y dimension paralela a x.
+  \draw[auxiliar] (282,151) -- (230,203);
+  \draw[dimension] (90,203) -- (230,203);
+  \node[font=\Large,fill=white,inner sep=3pt] at (160,203) {$a$};
+
+  % Cota b: medida desde el borde posterior de la placa.
+  \draw[auxiliar] (282,151) -- (346,151);
+  \draw[dimension] (338,151) -- (404,85);
+  \node[font=\Large,fill=white,inner sep=2pt] at (372,118) {$b$};
+
+  % Momento concentrado: flecha curva en el sentido de la figura original.
+  \draw[momento] (237,176) .. controls (214,127) and (230,97) .. (263,94)
+    .. controls (286,91) and (309,108) .. (324,132);
+  \node[font=\Large,inner sep=1pt] at (260,40) {$C_T$};
+  \node[font=\Large,anchor=west,inner sep=2pt] at (327,230) {$x=c_1+c_2y$};
+\end{tikzpicture}
+</script><figcaption>Figura 23: Carga 12, momento $C_T$ orientado según la dirección indicada en el esquema.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=\frac{4\pi C_T}{LL_y}
 \frac{\displaystyle \frac{c_2m}{L_y}\cos\frac{m\pi b}{L_y}\sin\frac{n\pi a}{L}
 +\frac{n}{L}\sin\frac{m\pi b}{L_y}\cos\frac{n\pi a}{L}}
 {(1+c_2^2)^{1/2}}.
 $$</div>
 </div></section>
-<section role="tabpanel" id="pcr17-panel13" aria-labelledby="pcr17-tab13" aria-hidden="true" class="pcr-panel" data-case-panel="12"><div class="pcr-panel-heading">Carga 13. Distribución arbitraria de carga transversal</div><figure class="pcr-figure"><img src="tabla_rect_18_17_caso_13.png" alt="Carga transversal distribuida arbitraria pz(x,y)" loading="lazy"><figcaption>Figura 24: Carga 13, distribución transversal general $p_z(x,y)$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
+<section role="tabpanel" id="pcr17-panel13" aria-labelledby="pcr17-tab13" aria-hidden="true" class="pcr-panel" data-case-panel="12"><div class="pcr-panel-heading">Carga 13. Distribución arbitraria de carga transversal</div><figure class="pcr-figure"><script type="text/tikz">
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,>=latex,line cap=round,line join=round]
+  % Tabla 18-17, Figura 24: distribucion transversal general p_z(x,y).
+  \path[use as bounding box] (8,8) rectangle (485,339);
+  \tikzset{
+    contorno/.style={draw=black,line width=1.95pt},
+    interior/.style={draw=black,line width=1.45pt,dash pattern=on 5pt off 4pt},
+    carga/.style={draw=black,line width=1.75pt,->},
+    curva/.style={draw=black,line width=1.55pt},
+    eje/.style={draw=black,line width=1.75pt,->},
+    dimension/.style={draw=black,line width=1.50pt,->},
+    auxiliar/.style={draw=black,line width=1.35pt}
+  }
+
+  % Planta: contorno exterior y linea interior discontinua.
+  \draw[contorno] (170,139) rectangle (338,252);
+  \draw[interior] (180,149) rectangle (328,242);
+
+  % Vista superior independiente: linea de apoyo y dos apoyos simples.
+  \draw[contorno] (170,88) -- (338,88);
+  \draw[auxiliar] (170,88) -- (158,107) -- (182,107) -- cycle;
+  \draw[auxiliar] (338,88) -- (326,107) -- (350,107) -- cycle;
+  % Envolvente de carga; cada flecha termina sobre la linea de apoyo.
+  \draw[curva] (170,53) .. controls (189,46) and (207,42) .. (226,42)
+    .. controls (245,42) and (263,46) .. (282,48)
+    .. controls (301,50) and (319,53) .. (338,56);
+  \draw[carga] (170,53) -- (170,88);
+  \draw[carga] (226,42) -- (226,88);
+  \draw[carga] (282,48) -- (282,88);
+  \draw[carga] (338,56) -- (338,88);
+  \node[font=\Large,inner sep=1pt] at (254,20) {$p_z(x\mathpunct{\hbox{,}}y)$};
+
+  % Vista lateral independiente, girada 90 grados respecto de la superior.
+  \draw[contorno] (119,139) -- (119,252);
+  \draw[auxiliar] (119,139) -- (139,127) -- (139,151) -- cycle;
+  \draw[auxiliar] (119,252) -- (139,240) -- (139,264) -- cycle;
+  \draw[curva] (80,139) .. controls (67,158) and (67,178) .. (74,195.5)
+    .. controls (80,213) and (80,234) .. (86,252);
+  \draw[carga] (80,139) -- (119,139);
+  \draw[carga] (74,195.5) -- (119,195.5);
+  \draw[carga] (86,252) -- (119,252);
+  \node[font=\Large,inner sep=1pt] at (66,109) {$p_z(x\mathpunct{\hbox{,}}y)$};
+
+  % Ejes: x horizontal sobre el borde superior; y vertical a la izquierda.
+  \draw[eje] (338,139) -- (428,139);
+  \node[font=\Large,anchor=west,inner sep=2pt] at (434,139) {$x$};
+  \draw[eje] (170,252) -- (170,312);
+  \node[font=\Large,anchor=north,inner sep=1pt] at (170,317) {$y$};
+
+  % Cotas medidas entre los bordes exteriores de la planta.
+  \draw[auxiliar] (338,252) -- (338,284);
+  \draw[dimension] (239,279) -- (170,279);
+  \draw[dimension] (269,279) -- (338,279);
+  \node[font=\Large,inner sep=1pt] at (254,279) {$L$};
+
+  \draw[auxiliar] (338,252) -- (381,252);
+  \draw[dimension] (369,178) -- (369,139);
+  \draw[dimension] (369,213) -- (369,252);
+  \node[font=\Large,inner sep=1pt] at (369,195.5) {$L_y$};
+\end{tikzpicture}
+</script><figcaption>Figura 24: Carga 13, distribución transversal general $p_z(x,y)$.</figcaption></figure><div class="pcr-panel-body"><div class="pcr-math">$$
 a_{mn}=\frac{4}{LL_y}\int_0^L\int_0^{L_y}
 p_z(x,y)\sin\frac{n\pi x}{L}\sin\frac{m\pi y}{L_y}\,dx\,dy.
 $$</div>
