@@ -48,6 +48,16 @@
     "numeroCapitulos": 2
   },
   {
+    "id": "9b57d27a-d9bf-4af2-bef2-b7f0dcb5c966",
+    "unidad": "unidad5",
+    "titulo": "Tablas de Placas Circulares",
+    "revision": "pcc-20261130-v1",
+    "ruta": "articulos/unidad5/Tablas-de-Placas-Circulares.md",
+    "orden": 3,
+    "modoLectura": "capitulos",
+    "numeroCapitulos": 5
+  },
+  {
     "id": "1794671307819",
     "unidad": "unidad6",
     "titulo": "Tubos de Paredes Gruesas, Casos Especiales y Deformación Radial",
