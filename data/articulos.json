@@ -25,7 +25,8 @@
     "ruta": "articulos/unidad5/1794561295175-Placas-Planas-Rectangulares.md",
     "orden": 0,
     "modoLectura": "capitulos",
-    "numeroCapitulos": 12
+    "numeroCapitulos": 12,
+    "ejercicioId": "a137e931-f343-4a57-96ba-1a9a563c0001"
   },
   {
     "id": "tabla-placas-rectangulares",
@@ -55,7 +56,8 @@
     "ruta": "articulos/unidad5/Tablas-de-Placas-Circulares.md",
     "orden": 3,
     "modoLectura": "capitulos",
-    "numeroCapitulos": 5
+    "numeroCapitulos": 5,
+    "ejercicioId": "278986eb-1684-43ec-9bdf-0ec5019f3dc0"
   },
   {
     "id": "1794671307819",

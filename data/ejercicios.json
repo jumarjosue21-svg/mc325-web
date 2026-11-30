@@ -125,7 +125,8 @@
     "formato": "web",
     "fecha": "2026-11-22T23:49:57.569Z",
     "ruta": "ejercicios/articulos/1dc81492-884c-4c7e-8d65-68b2825da3c3.md",
-    "enunciadoRuta": null
+    "enunciadoRuta": null,
+    "orden": 9
   },
   {
     "id": "3e78073c-b562-4701-8f8b-fc919d58e766",
@@ -302,12 +303,26 @@
     "enunciadoMarkdown": "Se tiene una placa cuadrada de lado $a=2\\,\\text{m}$, simplemente apoyada en sus cuatro bordes, sometida a una carga uniformemente distribuida de $q=300\\,\\text{kg/m}^2$. El material de la placa presenta un esfuerzo máximo permisible de $\\sigma_{adm}=2000\\,\\text{kg/cm}^2$ y un coeficiente de Poisson $\\mu=0.30$. Asimismo, se establece que la deflexión máxima permisible corresponde a $a/100$, es decir, una centésima parte de la luz libre. Se requiere: a) Determinar el espesor mínimo de la placa que garantice el cumplimiento del criterio de resistencia) Calcular la deflexión máxima de la placa bajo la carga dada. c) Calcular el esfuerzo máximo actuante en la placa.\n\n<script type=\"text/tikz\">\n\\begin{tikzpicture}[x=1.18cm,y=1.18cm,>=latex,line cap=round,line join=round]\n  \\coordinate (A) at (0,0);\n  \\coordinate (B) at (4.4,0);\n  \\coordinate (C) at (5.96,0.90);\n  \\coordinate (D) at (1.56,0.90);\n  \\coordinate (A2) at (0,-0.53);\n  \\coordinate (B2) at (4.4,-0.53);\n  \\coordinate (C2) at (5.96,0.37);\n  \\coordinate (At) at (0,1);\n  \\coordinate (Bt) at (4.4,1);\n  \\coordinate (Ct) at (5.96,1.90);\n  \\coordinate (Dt) at (1.56,1.90);\n  % Carga uniforme: aristas superiores y flechas hacia la superficie.\n  \\draw[red!65,line width=.38pt] (At)--(Bt)--(Ct)--(Dt)--cycle;\n  \\draw[red!65,line width=.38pt,->] (At)--(A);\n  \\draw[red!65,line width=.38pt,->] (0.440,1)--(0.440,0);\n  \\draw[red!65,line width=.38pt,->] (0.880,1)--(0.880,0);\n  \\draw[red!65,line width=.38pt,->] (1.320,1)--(1.320,0);\n  \\draw[red!65,line width=.38pt,->] (1.760,1)--(1.760,0);\n  \\draw[red!65,line width=.38pt,->] (2.200,1)--(2.200,0);\n  \\draw[red!65,line width=.38pt,->] (2.640,1)--(2.640,0);\n  \\draw[red!65,line width=.38pt,->] (3.080,1)--(3.080,0);\n  \\draw[red!65,line width=.38pt,->] (3.520,1)--(3.520,0);\n  \\draw[red!65,line width=.38pt,->] (3.960,1)--(3.960,0);\n  \\draw[red!65,line width=.38pt,->] (4.400,1)--(4.400,0);\n  \\draw[red!65,line width=.38pt,->] (4.712,1.180)--(4.712,0.180);\n  \\draw[red!65,line width=.38pt,->] (5.024,1.360)--(5.024,0.360);\n  \\draw[red!65,line width=.38pt,->] (5.336,1.540)--(5.336,0.540);\n  \\draw[red!65,line width=.38pt,->] (5.648,1.720)--(5.648,0.720);\n  \\draw[red!65,line width=.38pt,->] (5.960,1.900)--(5.960,0.900);\n  % Bordes de la placa y aristas ocultas.\n  \\draw[line width=.85pt] (A)--(B)--(C);\n  \\draw[line width=.85pt] (A)--(A2)--(B2)--(C2)--(C);\n  \\draw[line width=.85pt] (B)--(B2);\n  \\draw[dashed,line width=.85pt] (A)--(D)--(C);\n  \\node[blue,anchor=west,inner sep=1pt] at (5.98,1.72) {$q$};\n  % Cotas paralelas a los bordes, con lineas auxiliares.\n  \\draw[blue,line width=.38pt] (A2)--(-.92,-1.06);\n  \\draw[blue,line width=.38pt] (B2)--(3.48,-1.06);\n  \\draw[blue,line width=.38pt,<->] (-.92,-1.06)--(3.48,-1.06);\n  \\node[blue,above,inner sep=1pt] at (1.28,-1.06) {$a$};\n  \\draw[blue,line width=.38pt] (B2)--(5.56,-.53);\n  \\draw[blue,line width=.38pt] (C2)--(7.12,.37);\n  \\draw[blue,line width=.38pt,<->] (5.56,-.53)--(7.12,.37);\n  \\node[blue,rotate=30,above,inner sep=1pt] at (6.34,-.08) {$b$};\n\\end{tikzpicture}\n</script>"
   },
   {
+    "id": "278986eb-1684-43ec-9bdf-0ec5019f3dc0",
+    "origen": "clase",
+    "unidad": "unidad5",
+    "titulo": "Ejercicio N°2",
+    "descripcion": "Placa circular simplemente apoyada bajo presión axisimétrica parcial y carga puntual central opuesta.",
+    "autor": "Docente",
+    "formato": "web",
+    "fecha": null,
+    "ruta": "ejercicios/articulos/278986eb-1684-43ec-9bdf-0ec5019f3dc0.md",
+    "enunciadoRuta": null,
+    "orden": 10,
+    "enunciadoMarkdown": "Una placa circular de radio $a$ es cargada axisimétricamente por una carga distribuida circularmente de radio $b=0.5a$, tal como se muestra en la siguiente figura. Por motivos de funcionalidad, en estas condiciones la deflexión máxima excede de los límites permisibles para el proyecto desarrollado, por lo que se deberá aplicar una carga puntual en el centro de la placa en dirección contraria hasta lograr que la deflexión máxima se reduzca a la mitad. Calcule el valor de la carga requerida para lograr esta condición.\n\n<script type=\"text/tikz\">\n\\begin{tikzpicture}[x=1.1cm,y=1.1cm,>=latex,line cap=round,line join=round]\n  \\definecolor{plateblue}{RGB}{20,20,255}\n  \\definecolor{loadred}{RGB}{160,30,35}\n  \\fill[loadred!12] (0,0) circle (.68);\n  \\begin{scope}\n    \\clip (0,0) circle (.68);\n    \\foreach \\s in {-2.0,-1.95,...,1.4}{\n      \\draw[loadred!65,line width=.25pt] (\\s,-1)--++(2,2);\n    }\n  \\end{scope}\n  \\draw[plateblue,line width=.95pt] (0,0) circle (2);\n  \\draw[loadred,line width=.8pt] (0,0) circle (.68);\n  \\draw[gray,line width=.4pt,dash pattern=on 12pt off 3pt on 2pt off 3pt] (-2.58,0)--(2.58,0);\n  \\draw[gray,line width=.4pt,dash pattern=on 12pt off 3pt on 2pt off 3pt] (0,2.40)--(0,-2.10);\n  \\draw[gray,line width=.45pt] (-2,0)--(-2,-3.95) (2,0)--(2,-3.95);\n  \\draw[gray,dashed,line width=.45pt] (-.68,-.05)--(-.68,-2.58) (.68,-.05)--(.68,-2.58);\n  \\draw[gray,line width=.4pt] (0,-2.10)--(0,-3.95);\n  \\draw[plateblue,line width=.95pt] (-2,-3.35)--(2,-3.35);\n  \\filldraw[fill=purple!65,draw=black,line width=.7pt] (-2,-3.35)--(-2.13,-3.59)--(-1.87,-3.59)--cycle;\n  \\draw[black,line width=.8pt] (2,-3.47) circle (.12);\n  \\draw[loadred,line width=.8pt] (-.68,-2.58)--(.68,-2.58);\n  \\foreach \\x in {-.68,-.408,-.136,.136,.408,.68}{\n    \\draw[loadred,line width=.85pt,->] (\\x,-2.58)--(\\x,-3.35);\n  }\n  \\node[loadred,right,inner sep=2pt] at (.68,-2.73) {$p$};\n  \\draw[gray,line width=.45pt] (.68,-2.58)--(.68,-2.15);\n  \\draw[line width=.5pt,<->] (0,-2.36)--(.68,-2.36);\n  \\node[above,inner sep=1pt] at (.34,-2.36) {$b$};\n  \\draw[line width=.5pt,<->] (0,-3.73)--(2,-3.73);\n  \\node[above,inner sep=1pt] at (1,-3.73) {$a$};\n\\end{tikzpicture}\n</script>\n"
+  },
+  {
     "id": "6b943781-3e42-4cf6-8cbe-f2ff1cbb3e03",
-    "origen": "estudiante",
+    "origen": "clase",
     "unidad": "unidad5",
     "titulo": "Ejercicio N°3",
     "descripcion": "Placa cuadrada de acero bajo carga sinusoidal doble: deflexión máxima y carga admisible.",
-    "autor": "Alumno",
+    "autor": "Docente",
     "formato": "web",
     "fecha": null,
     "ruta": "ejercicios/articulos/6b943781-3e42-4cf6-8cbe-f2ff1cbb3e03.md",
@@ -317,16 +332,16 @@
   },
   {
     "id": "d2a6d0b9-8f1b-4f94-a9e7-2ce40b67d505",
-    "origen": "estudiante",
+    "origen": "clase",
     "unidad": "unidad5",
     "titulo": "Ejercicio N°5",
     "descripcion": "Placa rectangular larga y angosta con bordes empotrados bajo carga uniforme.",
-    "autor": "Alumno",
+    "autor": "Docente",
     "formato": "web",
     "fecha": null,
     "ruta": "ejercicios/articulos/d2a6d0b9-8f1b-4f94-a9e7-2ce40b67d505.md",
     "enunciadoRuta": null,
-    "orden": 1,
+    "orden": 2,
     "enunciadoMarkdown": "Una carga uniforme $p_0$ actúa sobre una placa rectangular larga y angosta, con bordes en $y=0$ y $y=b$, ambos empotrados. Determine: (a) la ecuación de la deflexión de la superficie y (b) el esfuerzo máximo $\\sigma_y$ en el borde empotrado. Use $\\nu=1/3$.\n\n<script type=\"text/tikz\">\n\\begin{tikzpicture}[x=1.2cm,y=1.2cm,>=latex,line cap=round,line join=round]\n  \\fill[gray!20] (0,0) rectangle (4.8,0.92);\n  \\draw[line width=.8pt] (0,0) rectangle (4.8,0.92);\n  \\draw[line width=.45pt] (0.00,0.92) -- (0.16,1.12);\n  \\draw[line width=.45pt] (0.00,-0.20) -- (0.16,0);\n  \\draw[line width=.45pt] (0.10,0.92) -- (0.26,1.12);\n  \\draw[line width=.45pt] (0.10,-0.20) -- (0.26,0);\n  \\draw[line width=.45pt] (0.20,0.92) -- (0.36,1.12);\n  \\draw[line width=.45pt] (0.20,-0.20) -- (0.36,0);\n  \\draw[line width=.45pt] (0.30,0.92) -- (0.46,1.12);\n  \\draw[line width=.45pt] (0.30,-0.20) -- (0.46,0);\n  \\draw[line width=.45pt] (0.40,0.92) -- (0.56,1.12);\n  \\draw[line width=.45pt] (0.40,-0.20) -- (0.56,0);\n  \\draw[line width=.45pt] (0.50,0.92) -- (0.66,1.12);\n  \\draw[line width=.45pt] (0.50,-0.20) -- (0.66,0);\n  \\draw[line width=.45pt] (0.60,0.92) -- (0.76,1.12);\n  \\draw[line width=.45pt] (0.60,-0.20) -- (0.76,0);\n  \\draw[line width=.45pt] (0.70,0.92) -- (0.86,1.12);\n  \\draw[line width=.45pt] (0.70,-0.20) -- (0.86,0);\n  \\draw[line width=.45pt] (0.80,0.92) -- (0.96,1.12);\n  \\draw[line width=.45pt] (0.80,-0.20) -- (0.96,0);\n  \\draw[line width=.45pt] (0.90,0.92) -- (1.06,1.12);\n  \\draw[line width=.45pt] (0.90,-0.20) -- (1.06,0);\n  \\draw[line width=.45pt] (1.00,0.92) -- (1.16,1.12);\n  \\draw[line width=.45pt] (1.00,-0.20) -- (1.16,0);\n  \\draw[line width=.45pt] (1.10,0.92) -- (1.26,1.12);\n  \\draw[line width=.45pt] (1.10,-0.20) -- (1.26,0);\n  \\draw[line width=.45pt] (1.20,0.92) -- (1.36,1.12);\n  \\draw[line width=.45pt] (1.20,-0.20) -- (1.36,0);\n  \\draw[line width=.45pt] (1.30,0.92) -- (1.46,1.12);\n  \\draw[line width=.45pt] (1.30,-0.20) -- (1.46,0);\n  \\draw[line width=.45pt] (1.40,0.92) -- (1.56,1.12);\n  \\draw[line width=.45pt] (1.40,-0.20) -- (1.56,0);\n  \\draw[line width=.45pt] (1.50,0.92) -- (1.66,1.12);\n  \\draw[line width=.45pt] (1.50,-0.20) -- (1.66,0);\n  \\draw[line width=.45pt] (1.60,0.92) -- (1.76,1.12);\n  \\draw[line width=.45pt] (1.60,-0.20) -- (1.76,0);\n  \\draw[line width=.45pt] (1.70,0.92) -- (1.86,1.12);\n  \\draw[line width=.45pt] (1.70,-0.20) -- (1.86,0);\n  \\draw[line width=.45pt] (1.80,0.92) -- (1.96,1.12);\n  \\draw[line width=.45pt] (1.80,-0.20) -- (1.96,0);\n  \\draw[line width=.45pt] (1.90,0.92) -- (2.06,1.12);\n  \\draw[line width=.45pt] (1.90,-0.20) -- (2.06,0);\n  \\draw[line width=.45pt] (2.00,0.92) -- (2.16,1.12);\n  \\draw[line width=.45pt] (2.00,-0.20) -- (2.16,0);\n  \\draw[line width=.45pt] (2.10,0.92) -- (2.26,1.12);\n  \\draw[line width=.45pt] (2.10,-0.20) -- (2.26,0);\n  \\draw[line width=.45pt] (2.20,0.92) -- (2.36,1.12);\n  \\draw[line width=.45pt] (2.20,-0.20) -- (2.36,0);\n  \\draw[line width=.45pt] (2.30,0.92) -- (2.46,1.12);\n  \\draw[line width=.45pt] (2.30,-0.20) -- (2.46,0);\n  \\draw[line width=.45pt] (2.40,0.92) -- (2.56,1.12);\n  \\draw[line width=.45pt] (2.40,-0.20) -- (2.56,0);\n  \\draw[line width=.45pt] (2.50,0.92) -- (2.66,1.12);\n  \\draw[line width=.45pt] (2.50,-0.20) -- (2.66,0);\n  \\draw[line width=.45pt] (2.60,0.92) -- (2.76,1.12);\n  \\draw[line width=.45pt] (2.60,-0.20) -- (2.76,0);\n  \\draw[line width=.45pt] (2.70,0.92) -- (2.86,1.12);\n  \\draw[line width=.45pt] (2.70,-0.20) -- (2.86,0);\n  \\draw[line width=.45pt] (2.80,0.92) -- (2.96,1.12);\n  \\draw[line width=.45pt] (2.80,-0.20) -- (2.96,0);\n  \\draw[line width=.45pt] (2.90,0.92) -- (3.06,1.12);\n  \\draw[line width=.45pt] (2.90,-0.20) -- (3.06,0);\n  \\draw[line width=.45pt] (3.00,0.92) -- (3.16,1.12);\n  \\draw[line width=.45pt] (3.00,-0.20) -- (3.16,0);\n  \\draw[line width=.45pt] (3.10,0.92) -- (3.26,1.12);\n  \\draw[line width=.45pt] (3.10,-0.20) -- (3.26,0);\n  \\draw[line width=.45pt] (3.20,0.92) -- (3.36,1.12);\n  \\draw[line width=.45pt] (3.20,-0.20) -- (3.36,0);\n  \\draw[line width=.45pt] (3.30,0.92) -- (3.46,1.12);\n  \\draw[line width=.45pt] (3.30,-0.20) -- (3.46,0);\n  \\draw[line width=.45pt] (3.40,0.92) -- (3.56,1.12);\n  \\draw[line width=.45pt] (3.40,-0.20) -- (3.56,0);\n  \\draw[line width=.45pt] (3.50,0.92) -- (3.66,1.12);\n  \\draw[line width=.45pt] (3.50,-0.20) -- (3.66,0);\n  \\draw[line width=.45pt] (3.60,0.92) -- (3.76,1.12);\n  \\draw[line width=.45pt] (3.60,-0.20) -- (3.76,0);\n  \\draw[line width=.45pt] (3.70,0.92) -- (3.86,1.12);\n  \\draw[line width=.45pt] (3.70,-0.20) -- (3.86,0);\n  \\draw[line width=.45pt] (3.80,0.92) -- (3.96,1.12);\n  \\draw[line width=.45pt] (3.80,-0.20) -- (3.96,0);\n  \\draw[line width=.45pt] (3.90,0.92) -- (4.06,1.12);\n  \\draw[line width=.45pt] (3.90,-0.20) -- (4.06,0);\n  \\draw[line width=.45pt] (4.00,0.92) -- (4.16,1.12);\n  \\draw[line width=.45pt] (4.00,-0.20) -- (4.16,0);\n  \\draw[line width=.45pt] (4.10,0.92) -- (4.26,1.12);\n  \\draw[line width=.45pt] (4.10,-0.20) -- (4.26,0);\n  \\draw[line width=.45pt] (4.20,0.92) -- (4.36,1.12);\n  \\draw[line width=.45pt] (4.20,-0.20) -- (4.36,0);\n  \\draw[line width=.45pt] (4.30,0.92) -- (4.46,1.12);\n  \\draw[line width=.45pt] (4.30,-0.20) -- (4.46,0);\n  \\draw[line width=.45pt] (4.40,0.92) -- (4.56,1.12);\n  \\draw[line width=.45pt] (4.40,-0.20) -- (4.56,0);\n  \\draw[line width=.45pt] (4.50,0.92) -- (4.66,1.12);\n  \\draw[line width=.45pt] (4.50,-0.20) -- (4.66,0);\n  \\draw[line width=.45pt] (4.60,0.92) -- (4.76,1.12);\n  \\draw[line width=.45pt] (4.60,-0.20) -- (4.76,0);\n  \\draw[line width=.45pt] (4.70,0.92) -- (4.86,1.12);\n  \\draw[line width=.45pt] (4.70,-0.20) -- (4.86,0);\n  \\draw[line width=.65pt,->] (4.90,0.92) -- (5.62,0.92) node[right] {$x$};\n  \\draw[line width=.65pt,->] (2.45,0.77) -- (2.45,-0.74) node[right] {$y$};\n  \\draw[line width=.45pt] (-0.66,0) -- (-0.07,0);\n  \\draw[line width=.45pt] (-0.66,0.92) -- (-0.07,0.92);\n  \\draw[line width=.55pt,<->] (-0.38,0) -- (-0.38,0.92) node[midway,left,inner sep=2pt] {$b$};\n\\end{tikzpicture}\n</script>\n"
   },
   {
@@ -345,11 +360,11 @@
   },
   {
     "id": "f3c15e77-15ce-4d5e-8477-a8c20c7d7007",
-    "origen": "estudiante",
+    "origen": "clase",
     "unidad": "unidad5",
     "titulo": "Ejercicio N°7",
     "descripcion": "Placa rectangular larga y angosta bajo carga uniforme, con un borde simplemente apoyado y otro empotrado.",
-    "autor": "Alumno",
+    "autor": "Docente",
     "formato": "web",
     "fecha": null,
     "ruta": "ejercicios/articulos/f3c15e77-15ce-4d5e-8477-a8c20c7d7007.md",
@@ -373,11 +388,11 @@
   },
   {
     "id": "5c6e3ee4-3c9d-4be8-a1de-4e3a1bc41f09",
-    "origen": "estudiante",
+    "origen": "clase",
     "unidad": "unidad5",
     "titulo": "Ejercicio N°9",
     "descripcion": "Placa rectangular delgada sometida a momentos uniformemente distribuidos en los bordes; ecuaciones de la superficie para flexión general y para momento opuesto.",
-    "autor": "Alumno",
+    "autor": "Docente",
     "formato": "web",
     "fecha": null,
     "ruta": "ejercicios/articulos/5c6e3ee4-3c9d-4be8-a1de-4e3a1bc41f09.md",
@@ -412,5 +427,19 @@
     "enunciadoRuta": null,
     "orden": 8,
     "enunciadoMarkdown": "<div class=\"ex-enunciado-compacto\">\n\nUna placa cuadrada simplemente apoyada $(a=b)$ soporta la carga\n\n$$\np=p_0\\,\\sin\\left(\\frac{m\\pi x}{a}\\right)\\sin\\left(\\frac{n\\pi y}{b}\\right)\n$$\n\n</div>\n\n(a) Determine la deflexión máxima.\n\n(b) Conservando los dos primeros términos de la solución en serie, evalúe el valor de $p_0$ para el cual la deflexión máxima no exceda $8\\ \\text{mm}$. Se aplican los siguientes datos: $t=25\\ \\text{mm}$, $E=210\\ \\text{GPa}$ y $\\nu=0.3$."
+  },
+  {
+    "id": "34b7cf9f-da41-4d7f-8e17-55cc12f55c49",
+    "origen": "clase",
+    "unidad": "unidad5",
+    "titulo": "Ejercicio N°12",
+    "descripcion": "Placa circular empotrada sometida a presión uniforme: cálculo del espesor requerido para el cierre de un circuito.",
+    "autor": "Docente",
+    "formato": "web",
+    "fecha": null,
+    "ruta": "ejercicios/articulos/34b7cf9f-da41-4d7f-8e17-55cc12f55c49.md",
+    "enunciadoRuta": null,
+    "orden": 11,
+    "enunciadoMarkdown": "Una placa circular empotrada de radio $a$ y espesor $t$ debe cerrar un circuito al deflectarse $1.5\\,\\mathrm{mm}$ en el centro bajo una presión de $p=10\\,\\mathrm{MPa}$. ¿Cuál es el valor requerido de $t$? Tome $a=50\\,\\mathrm{mm}$, $E=200\\,\\mathrm{GPa}$ y $\\nu=0.3$.\n\n<script type=\"text/tikz\">\n\\begin{tikzpicture}[x=1cm,y=1cm,>=latex,line cap=round,line join=round]\n  % Vista en planta: corona rayada del empotramiento.\n  \\begin{scope}\n    \\clip (0,0) circle (1.92);\n    \\foreach \\s in {-5.2,-5.05,...,1.0}{\n      \\draw[line width=.48pt] (\\s,-2.1)--++(4.2,4.2);\n    }\n  \\end{scope}\n  \\fill[gray!20] (0,0) circle (1.55);\n  \\draw[line width=.65pt] (0,0) circle (1.55);\n  % Ejes de centro, con interrupciones como en el enunciado.\n  \\draw[line width=.45pt] (-2.08,0)--(-.34,0) (.34,0)--(2.08,0);\n  \\draw[line width=.45pt] (0,-2.08)--(0,-.34) (0,.34)--(0,2.08);\n  \\draw[line width=.45pt] (-.13,0)--(.13,0) (0,-.13)--(0,.13);\n  \\draw[->,line width=.5pt] (0,0)--(1.16,1.025);\n  \\node[fill=gray!20,inner sep=1pt] at (.58,.55) {$a$};\n  % Corte diametral, a la derecha y por debajo del centro de la planta.\n  \\begin{scope}[shift={(6.25,-.70)}]\n    % Placa indeformada y empotramientos.\n    \\fill[gray!20] (-1.62,-.12) rectangle (1.62,.12);\n    \\draw[line width=.65pt] (-1.62,-.12) rectangle (1.62,.12);\n    \\draw[line width=.5pt] (-1.62,-.46)--(-1.62,.36) (1.62,-.46)--(1.62,.36);\n    \\foreach \\yy in {-.47,-.35,-.23,-.11,.01,.13,.25}{\n      \\draw[line width=.45pt] (-1.91,\\yy)--(-1.62,\\yy+.22);\n      \\draw[line width=.45pt] (1.62,\\yy)--(1.91,\\yy+.22);\n    }\n    % Presion uniforme: linea superior y ocho flechas.\n    \\draw[line width=.55pt] (-1.62,.77)--(1.62,.77);\n    \\draw[line width=.5pt] (-1.62,.77)--(-1.62,.12) (1.62,.77)--(1.62,.12);\n    \\foreach \\xx in {-1.26,-.90,-.54,-.18,.18,.54,.90,1.26}{\n      \\draw[->,line width=.55pt] (\\xx,.77)--(\\xx,.12);\n    }\n    \\node[above,inner sep=1pt] at (0,.77) {$p_0$};\n    % Elastica y ejes.\n    \\draw[dashed,line width=.55pt] plot[smooth] coordinates {(-1.62,0) (-1.30,-.06) (-.97,-.17) (-.65,-.25) (-.32,-.30) (0,-.32) (.32,-.30) (.65,-.25) (.97,-.17) (1.30,-.06) (1.62,0)};\n    \\draw[line width=.5pt,->] (0,0)--(0,-.94) node[below,inner sep=1pt] {$z$};\n    \\draw[line width=.5pt,->] (0,0)--(2.40,0) node[right,inner sep=2pt] {$r$};\n    \\draw[line width=.5pt,->] (.84,-.91)--(.65,-.25);\n    \\node[below,inner sep=1pt] at (.84,-.91) {$w$};\n    % Cota del espesor t, con flechas exteriores.\n    \\draw[line width=.45pt] (-2.49,.12)--(-2.02,.12) (-2.49,-.12)--(-2.02,-.12);\n    \\draw[line width=.5pt,->] (-2.27,.65)--(-2.27,.12);\n    \\draw[line width=.5pt,->] (-2.27,-.65)--(-2.27,-.12);\n    \\node[left,inner sep=1pt] at (-2.45,0) {$t$};\n  \\end{scope}\n\\end{tikzpicture}\n</script>\n"
   }
 ]

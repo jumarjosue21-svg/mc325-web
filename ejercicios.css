@@ -177,3 +177,33 @@ html[data-theme="dark"] #ex-modal-contenido.ex-modal-markdown {background:var(--
 .ex-markdown .ex-enunciado-compacto > p {margin:0 0 .35em;}
 .ex-markdown .ex-enunciado-compacto .ex-mathblock {margin:.35em auto .45em;padding:2px 0;}
 .ex-markdown .ex-enunciado-compacto mjx-container[display="true"] {margin:0 auto!important;}
+
+
+/* Caso individual de las tablas de placas dentro de una solución WEB.
+   Reutiliza la presentación del artículo sin carrusel ni JavaScript adicional. */
+.ex-markdown .ex-tabla-caso {
+  --pcr-red:var(--color-uni,#7b241c); --pcr-border:#dae0e8;
+  --pcr-bg:#fff; --pcr-muted:#f4f6f9; --pcr-secondary:#56657a;
+  box-sizing:border-box; min-width:0; max-width:100%; margin:18px 0 24px;
+  padding:20px 22px; background:var(--pcr-muted);
+  border:1px solid var(--pcr-border); border-radius:10px;
+}
+.ex-markdown .ex-tabla-caso .pcr-panel-heading {
+  font-weight:700; font-size:1rem; line-height:1.45; color:var(--pcr-red); margin-bottom:16px;
+}
+.ex-markdown .ex-tabla-caso .pcr-figure {text-align:center; margin:0 auto 20px; max-width:680px;}
+.ex-markdown .ex-tabla-caso .pcr-figure .tikz-figure {margin:1em auto .65em;}
+.ex-markdown .ex-tabla-caso .pcr-figure figcaption {font-size:.79rem; color:var(--pcr-secondary); line-height:1.5;}
+.ex-markdown .ex-tabla-caso .pcr-panel-body {min-width:0; font-size:.92rem; line-height:1.62; overflow-wrap:anywhere;}
+.ex-markdown .ex-tabla-caso .pcr-math {border:1px solid var(--pcr-border); background:var(--pcr-bg); border-radius:8px; padding:9px 7px; margin:12px 0; max-width:100%; overflow-x:auto;}
+.ex-markdown .ex-tabla-caso .pcr-math:last-child {margin-bottom:0;}
+.ex-markdown .ex-tabla-caso .pcr-math .ex-mathblock {margin:0!important; padding:4px 0; max-width:100%; overflow-x:auto;}
+.ex-markdown .ex-tabla-caso .pcr-math mjx-container[display="true"] {margin:0 auto!important; max-width:100%; overflow-x:auto; overflow-y:hidden;}
+html[data-theme="dark"] .ex-markdown .ex-tabla-caso {
+  --pcr-red:#f0aaa4; --pcr-bg:#242a3c; --pcr-muted:#1b2232;
+  --pcr-border:#485269; --pcr-secondary:#b7c2d3;
+}
+@media(max-width:700px){
+  .ex-markdown .ex-tabla-caso {padding:16px 11px;}
+  .ex-markdown .ex-tabla-caso .pcr-panel-body {font-size:.85rem;}
+}
