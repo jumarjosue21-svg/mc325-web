@@ -23511,7 +23511,7 @@ El proceso consta de dos integraciones: una recorre la longitud de la placa y la
 
 El problema puede reducirse a resolver infinitas ecuaciones diferenciales de segundo orden, de la siguiente forma:
 
-$$ \frac{\partial^4 w}{\partial x^4} + 2\frac{\partial^4 w}{\partial x^2\partial y^2} + \frac{\partial^4 w}{\partial y^4} = \frac{q_0}{D}\sin\!\left(\tfrac{m\pi x}{a}\right)\sin\!\left(\tfrac{n\pi y}{b}\right), \qquad \forall m,n \in \mathbb{N} $$
+$$ \frac{\partial^4 w}{\partial x^4} + 2\frac{\partial^4 w}{\partial x^2\partial y^2} + \frac{\partial^4 w}{\partial y^4} = \frac{q_0}{D}\sin\!\left(\dfrac{m\pi x}{a}\right)\sin\!\left(\dfrac{n\pi y}{b}\right), \qquad \forall m,n \in \mathbb{N} $$
 
 Y debido a la linealidad de la ecuación diferencial analizada, la solución del problema será la sumatoria de las soluciones parciales de cada una de las ecuaciones diferenciales. Sea $w_{m,n}$ la solución asociada a la ecuación diferencial correspondiente a estos enteros; entonces, la solución general será la sumatoria de estas, es decir:
 
@@ -23521,11 +23521,11 @@ La superposición puede utilizarse porque la ecuación es lineal respecto de $w$
 
 Pero la solución de la ecuación diferencial analizada fue resuelta anteriormente para el caso más general, y tiene la siguiente forma:
 
-$$ w_{m,n} = \frac{q_0}{\pi^4 D\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi x}{a}\right)\sin\left(\frac{n\pi y}{b}\right) $$
+$$ w_{m,n} = \frac{q_0}{\pi^4 D\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi x}{a}\right)\sin\left(\frac{n\pi y}{b}\right) $$
 
 Finalmente, la solución general de la deflexión de una placa plana con apoyos simples sometida a una carga distribuida arbitraria se puede expresar de la siguiente forma:
 
-$$ w = \frac{1}{\pi^4 D}\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{a_{mn}}{\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi x}{a}\right)\sin\left(\frac{n\pi y}{b}\right) $$
+$$ w = \frac{1}{\pi^4 D}\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{a_{mn}}{\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi x}{a}\right)\sin\left(\frac{n\pi y}{b}\right) $$
 
 Así, el problema se reduce al cálculo de ciertas integrales que dependen de la función de carga y de funciones senoidales, algo que siempre es posible, incluso mediante el uso de métodos numéricos.
 
@@ -23557,35 +23557,35 @@ $$ A_{mn} = \frac{169q_0}{mn\pi^2},\quad m,n\text{ impares}; \qquad A_{mn} = 0,\
 
 La deflexión de la placa rectangular se puede obtener sustituyendo estos coeficientes en la serie trigonométrica, obteniendo:
 
-$$ \omega = \frac{1}{\pi^4 D}\cdot\frac{16q_0}{\pi^2}\sum_m\sum_n \frac{1}{\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi x}{a}\right)\sin\left(\frac{n\pi y}{b}\right) $$
+$$ \omega = \frac{1}{\pi^4 D}\cdot\frac{16q_0}{\pi^2}\sum_m\sum_n \frac{1}{\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi x}{a}\right)\sin\left(\frac{n\pi y}{b}\right) $$
 
-$$ \omega = \frac{16q_0}{\pi^6 D}\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{1}{mn\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi x}{a}\right)\sin\left(\frac{n\pi y}{b}\right) $$
+$$ \omega = \frac{16q_0}{\pi^6 D}\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{1}{mn\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi x}{a}\right)\sin\left(\frac{n\pi y}{b}\right) $$
 
 $$ x = \frac{a}{2}, \qquad y = \frac{b}{2} $$
 
-$$ \omega = \frac{16q_0}{\pi^6 D}\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{1}{mn\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi}{2}\right)\sin\left(\frac{n\pi}{2}\right) $$
+$$ \omega = \frac{16q_0}{\pi^6 D}\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{1}{mn\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi}{2}\right)\sin\left(\frac{n\pi}{2}\right) $$
 
 Las dos últimas expresiones corresponden a evaluar la serie en el centro geométrico de la placa. En ese punto se reemplazan $x$ por $a/2$ e $y$ por $b/2$; por eso los argumentos de los senos pasan a ser múltiplos de $\pi/2$.
 
 #### Cálculo de los momentos flectores en dirección X
 
-$$ \frac{\partial^2\omega}{\partial x^2} = \frac{16q_0}{\pi^6 D}\sum_m\sum_n \left(\frac{m\pi}{a}\right)^2\frac{1}{mn\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\!\left(\tfrac{m\pi x}{a}\right)\sin\!\left(\tfrac{n\pi y}{b}\right) $$
+$$ \frac{\partial^2\omega}{\partial x^2} = \frac{16q_0}{\pi^6 D}\sum_m\sum_n \left(\frac{m\pi}{a}\right)^2\frac{1}{mn\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\!\left(\dfrac{m\pi x}{a}\right)\sin\!\left(\dfrac{n\pi y}{b}\right) $$
 
-$$ \frac{\partial^2\omega}{\partial y^2} = \frac{16q_0}{\pi^6 D}\sum_m\sum_n \left(\frac{n\pi}{b}\right)^2\frac{1}{mn\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\!\left(\tfrac{m\pi x}{a}\right)\sin\!\left(\tfrac{n\pi y}{b}\right) $$
+$$ \frac{\partial^2\omega}{\partial y^2} = \frac{16q_0}{\pi^6 D}\sum_m\sum_n \left(\frac{n\pi}{b}\right)^2\frac{1}{mn\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\!\left(\dfrac{m\pi x}{a}\right)\sin\!\left(\dfrac{n\pi y}{b}\right) $$
 
-$$ \frac{\partial^2\omega}{\partial x^2} + \nu\frac{\partial^2\omega}{\partial y^2} = \frac{16q_0}{\pi^6 D}\sum_m\sum_n \frac{\pi^2}{mn}\frac{\left(\frac{m^2}{a^2}+\nu\frac{n^2}{b^2}\right)}{\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\!\left(\tfrac{m\pi x}{a}\right)\sin\!\left(\tfrac{n\pi y}{b}\right) $$
+$$ \frac{\partial^2\omega}{\partial x^2} + \nu\frac{\partial^2\omega}{\partial y^2} = \frac{16q_0}{\pi^6 D}\sum_m\sum_n \frac{\pi^2}{mn}\frac{\left(\dfrac{m^2}{a^2}+\nu\dfrac{n^2}{b^2}\right)}{\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\!\left(\dfrac{m\pi x}{a}\right)\sin\!\left(\dfrac{n\pi y}{b}\right) $$
 
-$$ M_x = -\frac{16q_0}{\pi^4}\sum_m\sum_n \frac{\left(\frac{m^2}{a^2}+\nu\frac{n^2}{b^2}\right)}{mn\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\!\left(\tfrac{m\pi x}{a}\right)\sin\!\left(\tfrac{n\pi y}{b}\right) $$
+$$ M_x = -\frac{16q_0}{\pi^4}\sum_m\sum_n \frac{\left(\dfrac{m^2}{a^2}+\nu\dfrac{n^2}{b^2}\right)}{mn\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\!\left(\dfrac{m\pi x}{a}\right)\sin\!\left(\dfrac{n\pi y}{b}\right) $$
 
 $$ x = \frac{a}{2}, \qquad y = \frac{b}{2} $$
 
-$$ (M_x)_{\max} = -\frac{16q_0}{\pi^4}\sum_m\sum_n \frac{\left(\frac{m^2}{a^2}+\nu\frac{n^2}{b^2}\right)}{mn\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\!\left(\tfrac{m\pi}{2}\right)\sin\!\left(\tfrac{n\pi}{2}\right) $$
+$$ (M_x)_{\max} = -\frac{16q_0}{\pi^4}\sum_m\sum_n \frac{\left(\dfrac{m^2}{a^2}+\nu\dfrac{n^2}{b^2}\right)}{mn\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\!\left(\dfrac{m\pi}{2}\right)\sin\!\left(\dfrac{n\pi}{2}\right) $$
 
 #### Cálculo de los momentos flectores en dirección Y
 
 $$ M_y = D\left(\frac{\partial^2\omega}{\partial y^2} + \nu\frac{\partial^2\omega}{\partial x^2}\right) $$
 
-$$ M_y = -\frac{16q_0}{\pi^4 D}\sum_m\sum_n \frac{\left(\nu\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)}{mn\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi}{2}\right)\sin\left(\frac{n\pi}{2}\right) $$
+$$ M_y = -\frac{16q_0}{\pi^4 D}\sum_m\sum_n \frac{\left(\nu\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)}{mn\left(\dfrac{m^2}{a^2}+\dfrac{n^2}{b^2}\right)^2}\sin\left(\frac{m\pi}{2}\right)\sin\left(\frac{n\pi}{2}\right) $$
 
 Las expresiones de los momentos se obtienen a partir de las curvaturas de la placa, de modo que el cálculo exige derivar la serie de deflexión. Cuando se trabaja con una serie truncada, cada término incluido aporta una parte de la respuesta. Cuantos más términos se conserven, mejor puede representarse la distribución, siempre que la serie converja en la región evaluada.
 
@@ -23636,10 +23636,10 @@ La ecuación de la placa se convierte así en una ecuación diferencial para cad
 La solución general de esta ecuación se obtiene como una combinación lineal de funciones seno y coseno, además del producto de funciones lineales por el seno y el coseno, tal como se muestra a continuación:
 
 $$ \begin{aligned}
-Y_m = \frac{qa^4}{D}\Bigl[
-&\phantom{+\;} A_m\cosh\!\left(\tfrac{m\pi y}{a}\right) + B_m\tfrac{m\pi y}{a}\sinh\!\left(\tfrac{m\pi y}{a}\right) \\[8pt]
-&+\; C_m\sinh\!\left(\tfrac{m\pi y}{a}\right) + D_m\tfrac{m\pi y}{a}\cosh\!\left(\tfrac{m\pi y}{a}\right)
-\Bigr]
+Y_m = \frac{qa^4}{D}\Biggl[
+&\phantom{+\;} A_m\cosh\!\left(\dfrac{m\pi y}{a}\right) + B_m\dfrac{m\pi y}{a}\sinh\!\left(\dfrac{m\pi y}{a}\right) \\[8pt]
+&+\; C_m\sinh\!\left(\dfrac{m\pi y}{a}\right) + D_m\dfrac{m\pi y}{a}\cosh\!\left(\dfrac{m\pi y}{a}\right)
+\Biggr]
 \end{aligned} $$
 
 Las funciones $\cosh$ y $\sinh$ se llaman coseno hiperbólico y seno hiperbólico. Aparecen al resolver la ecuación diferencial correspondiente a $Y_m$; su forma es distinta de la de los senos que se utilizaron para satisfacer los apoyos en la dirección $x$. Los coeficientes $A_m$, $B_m$, $C_m$ y $D_m$ deben determinarse con las condiciones del problema.
@@ -23648,7 +23648,7 @@ Debido a que el problema analizado es simétrico con respecto al eje $y$, y a qu
 
 $$ \begin{aligned}
 w &= \frac{q}{24D}(x^4 - 2ax^3 + a^3 x) \\[8pt]
-&\quad + \frac{qa^4}{D}\sum_{m=1}^{\infty}\left[A_m\cosh\!\left(\tfrac{m\pi y}{a}\right) + B_m\tfrac{m\pi y}{a}\sinh\!\left(\tfrac{m\pi y}{a}\right)\right]\sin\!\left(\tfrac{m\pi x}{a}\right)
+&\quad + \frac{qa^4}{D}\sum_{m=1}^{\infty}\left[A_m\cosh\!\left(\dfrac{m\pi y}{a}\right) + B_m\dfrac{m\pi y}{a}\sinh\!\left(\dfrac{m\pi y}{a}\right)\right]\sin\!\left(\dfrac{m\pi x}{a}\right)
 \end{aligned} $$
 
 Las otras dos constantes de integración se pueden obtener aplicando las condiciones de contorno para los extremos siguientes, es decir:
@@ -23663,7 +23663,7 @@ $$ \frac{q}{24D}(x^4 - 2ax^3 + a^3 x) = \frac{4qa^4}{\pi^5 D}\sum_{m=1}^{\infty}
 
 Sustituyendo esta expresión en la deflexión se tiene:
 
-$$ w = \frac{qa^4}{D}\sum_{m=1}^{\infty}\left[\frac{4}{\pi^5 m^5} + A_m\cosh\!\left(\tfrac{m\pi y}{a}\right) + B_m\tfrac{m\pi y}{a}\sinh\!\left(\tfrac{m\pi y}{a}\right)\right]\sin\!\left(\tfrac{m\pi x}{a}\right) $$
+$$ w = \frac{qa^4}{D}\sum_{m=1}^{\infty}\left[\frac{4}{\pi^5 m^5} + A_m\cosh\!\left(\dfrac{m\pi y}{a}\right) + B_m\dfrac{m\pi y}{a}\sinh\!\left(\dfrac{m\pi y}{a}\right)\right]\sin\!\left(\dfrac{m\pi x}{a}\right) $$
 
 Expresar todos los términos mediante los mismos senos permite aplicar una condición de borde a cada modo por separado. Es la misma idea de ortogonalidad utilizada antes, ahora para calcular las constantes que aparecen en la solución complementaria.
 
@@ -23689,9 +23689,9 @@ Sustituyendo estos resultados en la serie se obtiene lo siguiente:
 
 $$ \begin{aligned}
 w = \frac{4qa^4}{\pi^5 D}\sum_{m=1,3,5,\ldots}^{\infty}\frac{1}{m^5}\Biggl[
-&\phantom{+\;} 1 - \frac{\alpha_m\tanh\alpha_m + 2}{2\cosh\alpha_m}\cosh\!\left(\tfrac{2\alpha_m y}{b}\right) \\[8pt]
-&+\; \frac{\alpha_m}{2\cosh\alpha_m}\frac{2y}{b}\sinh\!\left(\tfrac{2\alpha_m y}{b}\right)
-\Biggr]\sin\!\left(\tfrac{m\pi x}{a}\right)
+&\phantom{+\;} 1 - \frac{\alpha_m\tanh\alpha_m + 2}{2\cosh\alpha_m}\cosh\!\left(\dfrac{2\alpha_m y}{b}\right) \\[8pt]
+&+\; \frac{\alpha_m}{2\cosh\alpha_m}\frac{2y}{b}\sinh\!\left(\dfrac{2\alpha_m y}{b}\right)
+\Biggr]\sin\!\left(\dfrac{m\pi x}{a}\right)
 \end{aligned} $$
 
 La deflexión máxima se da en el centro de la placa, es decir cuando $x = a/2$ y $y = 0$:
