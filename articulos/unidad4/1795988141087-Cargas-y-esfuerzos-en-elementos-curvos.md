@@ -88,7 +88,7 @@ En la siguiente figura se muestra un arco general isostático sometido a un conj
 \end{tikzpicture}
 </script>
 
-Figura 7: Diagrama de carga libre de arco con carga gravitacional distribuida.
+Figura 1: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
 Como se puede apreciar de esta figura la carga distribuida es una función compleja de teta, que inicia en teta1 y termina en teta2, de igual forma se puede decir que el arco da comienza en la coordenada teta0 y termina en teta=180°.
 
@@ -198,7 +198,7 @@ Un caso frecuente en el análisis y diseño de arcos son las cargas distribuidas
 \end{tikzpicture}
 </script>
 
-Figura 8: Diagrama de carga libre de arco con carga gravitacional distribuida.
+Figura 2: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
 En la figura anterior se muestra un arco con carga distribuida central. Para calcular la resultante de esta carga se realiza una integración con coordenada de arco o coordenada angular, encontrándose a la siguiente expresión:
 
@@ -315,7 +315,7 @@ A menudo las cargas actuantes sobre los arcos no se limitan solo a cargas o mome
 \end{tikzpicture}
 </script>
 
-Figura 9: Diagrama de carga libre de arco con carga gravitacional distribuida.
+Figura 3: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
 <script type="text/tikz">
 \begin{tikzpicture}[>=stealth, font=\itshape\normalsize, scale=0.95]
@@ -441,7 +441,7 @@ Figura 9: Diagrama de carga libre de arco con carga gravitacional distribuida.
 \end{tikzpicture}
 </script>
 
-Figura 10: Diferencial de carga vertical en un arco.
+Figura 4: Diferencial de carga vertical en un arco.
 
 El cálculo de las reacciones en este tipo de estructuras requiere tomar en cuenta que las cargas distribuidas gravitacionales mantienen su dirección hacia el centro de la tierra, por lo que la integración de estas debe tomar en cuenta esta característica. En el ejemplo anterior, nos interesa el cálculo de las fuerzas internas en la sección Ω, por lo que se deberá tomar momentos respecto de este punto.
 
@@ -587,7 +587,7 @@ Si se considera el equilibrio del arco mas pequeño existen cuatro fuerzas, pero
 \end{tikzpicture}
 </script>
 
-Figura 11: Diagrama de carga libre de arco con carga gravitacional distribuida.
+Figura 5: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
 Del triángulo mostrado se pueden encontrar relaciones directas para las fuerzas normales y cortantes. Las expresiones más generales serian:
 
@@ -667,7 +667,7 @@ Un arco semicircular de radio R se encuentra sujeto a una carga puntual P en su 
 \end{tikzpicture}
 </script>
 
-Figura 12: Semiarco con carga puntual en la cúspide.
+Figura 6: Semiarco con carga puntual en la cúspide.
 
 **Solución:**
 
@@ -709,7 +709,7 @@ Por la simetría del problema se deduce que las reacciones son fuerzas verticale
     \draw[->, thick, red] (110:0.4) arc (110:340:0.4);
     \node[blue] at (-0.22,1.2) {$N$};
     \node[blue] at (1.14,0.38) {$v$};
-    \node[blue] at (-0.9,-0.6) {$M$};
+    \node[blue] at (-0.67,-0.58) {$M$};
   \end{scope}
 
   \draw[gr, ->, thick] (1.5,0) arc (0:150:1.5);
@@ -734,7 +734,11 @@ Por la simetría del problema se deduce que las reacciones son fuerzas verticale
     \node[red] at (-0.67,3.09) {$P/2$};
     \node[blue] at (1.11,4.17) {$N$};
     \node[blue] at (1.11,2.41) {$v$};
-    \node[blue] at (0.53,3.5) {$\Theta$};
+
+    \begin{scope}[shift={(0.17,4.48)}]
+      \draw[gr, ->, thick] (270:0.7) arc (270:310:0.7);
+    \end{scope}
+    \node[blue] at (0.5,3.46) {$\Theta$};
 
     \draw[gr, ->, thick] (1.1,0) arc (0:40:1.1);
     \node[blue] at (1.6,0.55) {$\Theta$};
@@ -745,7 +749,7 @@ Por la simetría del problema se deduce que las reacciones son fuerzas verticale
       \draw[<-, thick, red] (110:0.35) arc (110:340:0.35);
       \node[blue] at (-0.7,1.2) {$N$};
       \node[blue] at (-1.1,-0.5) {$v$};
-      \node[blue] at (0.87,0.38) {$M$};
+      \node[blue] at (0.46,0.44) {$M$};
     \end{scope}
 
     \draw[dotted, thick, gray!70!black] (0,0) -- (0,-1.8);
@@ -774,7 +778,7 @@ Por la simetría del problema se deduce que las reacciones son fuerzas verticale
 \end{tikzpicture}
 </script>
 
-Figura 13: Diagrama de cuerpo libre de arco seccionado a un ángulo θ.
+Figura 7: Diagrama de cuerpo libre de arco seccionado a un ángulo θ.
 
 El calculo de las fuerzas internas requiere de la consideración de dos dominios, uno antes de la aplicación de la fuerza P, y otro después de la fuerza P. Considerando el primer dominio, se realiza un corte general a un ángulo θ y se toma la parte derecha del corte. En estas condiciones existen exactamente tres fuerzas actuando sobre el elemento aislado y ya que el arco se encuentra en equilibrio estos deben formar un polígono cerrado, en este caso un triángulo, tal como se muestra en la figura.
 
@@ -874,7 +878,7 @@ $$
 \end{tikzpicture}
 </script>
 
-Figura 14: Diagrama de cuerpo libre de arco seccionado a un ángulo θ en el segundo dominio.
+Figura 8: Diagrama de cuerpo libre de arco seccionado a un ángulo θ en el segundo dominio.
 
 Los cálculos necesarios en el segundo dominio se hacen de forma idéntica al caso presentado para el primer dominio, la cortante y la norma presentan las siguientes expresiones:
 
@@ -938,7 +942,7 @@ Un arco semicircular de radio R se encuentra sujeto a una carga distribuida P, t
 \end{tikzpicture}
 </script>
 
-Figura 15: Diagrama de carga libre de arco con carga gravitacional distribuida.
+Figura 9: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
 **Solución:**
 
@@ -1013,7 +1017,7 @@ Figura 15: Diagrama de carga libre de arco con carga gravitacional distribuida.
 \end{tikzpicture}
 </script>
 
-Figura 16: Diagrama de carga libre de arco con carga gravitacional distribuida.
+Figura 10: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
 
 
@@ -1053,7 +1057,7 @@ Figura 16: Diagrama de carga libre de arco con carga gravitacional distribuida.
 \end{tikzpicture}
 </script>
 
-Figura 17: Diagrama de carga libre de arco con carga gravitacional distribuida.
+Figura 11: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
 
 
@@ -1104,942 +1108,382 @@ Figura 17: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
 \end{tikzpicture}
 </script>
-Figura 18: Diagrama de carga libre de arco con carga gravitacional distribuida.
+Figura 12: Diagrama de carga libre de arco con carga gravitacional distribuida.
 
-A continuación, se muestran los ejes centroidales de un sistema estructural en equilibrio que está conformado por un arco de sección rectangular de 30cm x 50cm y una viga de eje recto de 30cm x 70cm.
+A continuación se muestran los ejes centroidales de un sistema estructural en equilibrio, formado por un arco de sección rectangular de 30 cm50 cm y una viga de eje recto de 30 cm70 cm.
 
 - Dibuje los diagramas de fuerzas axiales, cortantes y momentos flectores de todo el sistema.
 - Encuentre el máximo momento flector y su ubicación.
-- Encuentre el esfuerzo de compresión y tracción en esta sección y dibuje la distribución de esfuerzos.
+- Encuentre el esfuerzo de compresión y tracción en esa sección y dibuje la distribución de esfuerzos.
 
-<!-- INSERTAR FIGURA: SISTEMA ESTRUCTURAL GENERAL -->
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\normalsize, scale=0.6]
+  \colorlet{gr}{green!50!black}
+  \draw[dotted, thick, gray!70!black] (0,0) -- (-0.0,-5);
+  \draw[dotted, thick, gray!70!black] (5,0) -- (5,-6.4);
+  \draw[dotted, thick, gray!70!black] (12,-0.8) -- (12,-6.4);
+  \draw[dotted, thick, gray!70!black] (0,0) -- (-0,-6.4);
+  \draw[dashed, gray!70!black] (0,0) -- (-50:5);
+  \node[gray!70!black] at (0.7,-2.5) {R=5 m};
+  \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12}{
+    \draw[gr, ->] (\x,0.9) -- (\x,0.1);
+  }
+  \draw[gr, thick] (0,0.9) -- (12,0.9);
+  \node[gr] at (10.5,1.4) {13 kN/m};
+  \draw[red, ->, very thick] (0,2.6) -- (0,0.15);
+  \node[red] at (0.2,3.0) {20 kN};
+  \draw[red, ->, very thick] (15.5,0) -- (12.3,0);
+  \node[red] at (14.6,0.5) {30 kN};
+  \draw[very thick, violet!80!black] (0,0) -- (12,0);
+  \draw[very thick, violet!80!black] (0,-5) arc (-90:0:5);
+  \draw[thick, fill=white] (0,-5) -- (-0.25,-5.5) -- (0.25,-5.5) -- cycle;
+  \draw[thick] (-0.5,-5.5) -- (0.5,-5.5);
+  \fill[yellow!30] (-0.5,-5.5) rectangle (0.5,-5.7);
+  \draw[thick, fill=white] (12,0) -- (11.75,-0.5) -- (12.25,-0.5) -- cycle;
+  \foreach \dx in {-0.15,0.15}{
+    \draw[thick, fill=white] (12+\dx,-0.58) circle (0.08);
+  }
+  \draw[thick] (11.5,-0.75) -- (12.5,-0.75);
+  \fill[yellow!30] (11.5,-0.75) rectangle (12.5,-0.95);
+  \draw[<->, thick] (0,-6.1) -- (5,-6.1);
+  \draw[<->, thick] (5,-6.1) -- (12,-6.1);
+  \node at (2.5,-6.6) {5 m};
+  \node at (8.5,-6.6) {7 m};
+  \node at (-0.45,0.4) {O};
+  \node at (5.3,0.4) {J};
+  \node at (12.5,0.45) {B};
+  \node at (-0.5,-4.7) {A};
+  \node[violet!80!black, font=\itshape\small] at (7.6,-3.2) {Arco 3050 cm};
+  \node[violet!80!black, font=\itshape\small] at (8.0,-0.7) {Viga 3070 cm};
+\end{tikzpicture}
+</script>
 
-### 13.1 Análisis de reacciones
+*Figura 8.1 — Geometría y cargas del sistema.*
 
-<!-- INSERTAR FIGURA 1.2: DIAGRAMA DE CUERPO LIBRE -->
+Se coloca el origen O en el extremo izquierdo de la viga, que es también el centro del arco (R=5 m). La viga va de x=0 m a x=12 m. El arco nace en el apoyo fijo A(0;-5) y se une rígidamente a la viga en J(5;0).
 
-*Figura 1.2 — Diagrama de cuerpo libre.*
+**Cargas:**
 
-**Equilibrio horizontal:**
+- Carga puntual de 20 kN hacia abajo en x=0.
+- Carga distribuida de 13 kN/m sobre toda la viga (resultante de 156 kN en x=6 m).
+- Carga puntual de 30 kN horizontal hacia la izquierda en B.
+
+Son 3 reacciones y no hay contornos cerrados, por lo tanto el sistema es **isostático**.
+
+### 8.1 Análisis de reacciones
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\normalsize, scale=0.6]
+  \colorlet{gr}{green!50!black}
+  \draw[dotted, thick, gray!70!black] (0,0) -- (0,-5);
+  \draw[dashed, gray!70!black] (0,0) -- (-55:5);
+  \fill (2.87,-4.1) circle (2pt);
+  \node at (3.7,-4.4) {P()};
+  \draw[->, thick, gray!70!black] (0,-1.3) arc (-90:-55:1.3);
+  \node at (0.55,-1.9) {};
+  \node[font=\itshape\small] at (2.2,-2.0) {090};
+  \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12}{
+    \draw[gr, ->] (\x,0.9) -- (\x,0.1);
+  }
+  \draw[gr, thick] (0,0.9) -- (12,0.9);
+  \node[gr] at (10.5,1.4) {13 kN/m};
+  \draw[red, ->, very thick] (0,2.6) -- (0,0.15);
+  \node[red] at (0.2,3.0) {20 kN};
+  \draw[red, ->, very thick] (15.5,0) -- (12.3,0);
+  \node[red] at (14.6,0.5) {30 kN};
+  \draw[very thick, violet!80!black] (0,0) -- (12,0);
+  \draw[very thick, violet!80!black] (0,-5) arc (-90:0:5);
+  \draw[thick, fill=white] (0,-5) -- (-0.25,-5.5) -- (0.25,-5.5) -- cycle;
+  \draw[thick] (-0.5,-5.5) -- (0.5,-5.5);
+  \fill[yellow!30] (-0.5,-5.5) rectangle (0.5,-5.7);
+  \draw[thick, fill=white] (12,0) -- (11.75,-0.5) -- (12.25,-0.5) -- cycle;
+  \foreach \dx in {-0.15,0.15}{
+    \draw[thick, fill=white] (12+\dx,-0.58) circle (0.08);
+  }
+  \draw[thick] (11.5,-0.75) -- (12.5,-0.75);
+  \fill[yellow!30] (11.5,-0.75) rectangle (12.5,-0.95);
+  \draw[blue, ->, very thick] (-2.6,-5.0) -- (-0.4,-5.0);
+  \node[blue] at (-1.6,-4.5) {Ax};
+  \draw[blue, ->, very thick] (0,-7.6) -- (0,-5.9);
+  \node[blue] at (0.7,-7.0) {Ay};
+  \draw[blue, ->, very thick] (12,-3.4) -- (12,-1.1);
+  \node[blue] at (12.8,-2.6) {By};
+  \node at (-0.45,0.4) {O};
+  \node at (5.3,0.4) {J};
+  \node at (12.5,0.45) {B};
+  \node at (-0.5,-4.6) {A};
+\end{tikzpicture}
+</script>
+
+*Figura 8.2 — Diagrama de cuerpo libre.*
+
+| Fx=0 | MA=0 | Fy=0 |
+|:---:|:---:|:---:|
+| Ax-30=0 | 12By+30(5)-156(6)-20(0)=0 | Ay+65.5-20-156=0 |
+| Ax=30 kN () | By=65.5 kN () | Ay=110.5 kN () |
+
+**Resultados:**
 
 $$
-\sum F_x=0
+\boxed{A_x=30\ \text{kN}\ (\rightarrow),\qquad A_y=110.5\ \text{kN}\ (\uparrow),\qquad B_y=65.5\ \text{kN}\ (\uparrow)}
+$$
+
+### 8.2 Fuerzas internas por tramos
+
+#### 8.2.1 Tramo 1 — Voladizo OJ (0x5 m), cuerpo libre a la izquierda del corte
+
+$$
+N(x)=0,\qquad V(x)=-20-13x,\qquad M(x)=-20x-6.5x^2
+$$
+
+V y M se dibujaron en el sentido positivo de la convención. Un valor negativo indica que la dirección supuesta era la contraria.
+
+**En J (x=5 m):**
+
+$$
+V(5)=-20-13(5)=-85\ \text{kN}
 $$
 
 $$
-A_x-30=0
-$$
-
-$$
-\boxed{A_x=30\ \text{kN}\quad(\rightarrow)}
-$$
-
-**Equilibrio de momentos respecto a A:**
-
-$$
-\sum M_A=0
-$$
-
-$$
-12B_y+30(5)-156(6)-20(0)=0
-$$
-
-$$
-\boxed{B_y=65.5\ \text{kN}\quad(\uparrow)}
-$$
-
-**Equilibrio vertical:**
-
-$$
-\sum F_y=0
-$$
-
-$$
-A_y+65.5-20-156=0
-$$
-
-$$
-\boxed{A_y=110.5\ \text{kN}\quad(\uparrow)}
-$$
-
-### 13.2 Fuerzas internas por tramos
-
-#### 13.2.1 Tramo 1 — Voladizo OJ ($0 \le x \le 5$ m), cuerpo libre a la izquierda del corte
-
-**Fuerza normal:**
-
-$$
-N(x)=0
-$$
-
-**Fuerza cortante:**
-
-$$
-V(x)=-20-13x
-$$
-
-**Momento flector:**
-
-$$
-M(x)=-20x-6.5x^2
-$$
-
-Donde:
-
-- $V$ y $M$ fueron dibujados en el sentido positivo de la convención. El sentido negativo que resulta al reemplazar valores indica que la dirección supuesta de ambos es incorrecta.
-
-**En J ($x=5\ \text{m}$):**
-
-Fuerza cortante:
-
-$$
-V(5)=-20-13(5)
-$$
-
-$$
-\boxed{V(5)=-85\ \text{kN}}
-$$
-
-Momento flector:
-
-$$
-M(5)=-20(5)-6.5(25)
-$$
-
-$$
-\boxed{M(5)=-262.5\ \text{kN}\cdot\text{m}}
+M(5)=-20(5)-6.5(25)=-262.5\ \text{kN}\cdot\text{m}
 $$
 
 *(Tracción en la fibra superior).*
 
-#### 13.2.2 Tramo 2 — Viga JB ($5 \le x \le 12$ m), cuerpo libre a la derecha del corte ($u = 12 - x$)
-
-**Fuerza normal:**
+#### 8.2.2 Tramo 2 — Viga JB (5x12 m), cuerpo libre a la derecha del corte (u=12-x)
 
 $$
-\boxed{N=-30\ \text{kN}\quad\text{(compresión)}}
+N=-30\ \text{kN}\ \text{(compresión)},\qquad V(u)=13u-65.5,\qquad M(u)=65.5u-6.5u^2
 $$
 
-**Fuerza cortante:**
+**En J (u=7 m):**
 
 $$
-V(u)=13u-65.5
-$$
-
-**Momento flector:**
-
-$$
-M(u)=65.5u-6.5u^2
-$$
-
-Donde:
-
-- $V$ y $M$ fueron dibujados en el sentido positivo de la convención.
-
-**En J ($u=7\ \text{m}$):**
-
-Fuerza cortante:
-
-$$
-V(7)=13(7)-65.5
+V(7)=13(7)-65.5=+25.5\ \text{kN}
 $$
 
 $$
-\boxed{V(7)=25.5\ \text{kN}}
+M(7)=65.5(7)-6.5(49)=+140\ \text{kN}\cdot\text{m}
 $$
 
-Momento flector:
+**En B (u=0):** V=-65.5 kN y M=0.
+
+El cortante se anula cuando:
 
 $$
-M(7)=65.5(7)-6.5(49)
+13u-65.5=0\quad\Rightarrow\quad u=\frac{65.5}{13}\quad\Rightarrow\quad x=12-\frac{65.5}{13}\approx6.96\ \text{m}
 $$
 
-$$
-\boxed{M(7)=140\ \text{kN}\cdot\text{m}}
-$$
-
-**En B ($u=0\ \text{m}$):**
+Ahí el momento de la viga es máximo:
 
 $$
-V(0)=-65.5\ \text{kN}
+M_{\max,\text{viga}}=\frac{65.5^2}{2(13)}=165\ \text{kN}\cdot\text{m}\qquad(x=6.96\ \text{m})
 $$
 
-$$
-M(0)=0
-$$
+#### 8.2.3 Tramo 3 — Arco AJ (090)
 
-**Punto donde el cortante se anula:**
+Un punto P del arco tiene coordenadas (R;-R). Respecto de A, P está desplazado R en horizontal y R(1-) en vertical.
+
+Sobre el tramo AP solo actúan las reacciones de A, porque el arco no lleva carga. Entonces:
 
 $$
-V(u)=0
+N(\varphi)=-A_x\cos\varphi-A_y\sin\varphi=-30\cos\varphi-110.5\sin\varphi
 $$
 
 $$
-13u-65.5=0
+V(\varphi)=A_y\cos\varphi-A_x\sin\varphi=110.5\cos\varphi-30\sin\varphi
 $$
 
 $$
-u=\frac{65.5}{13}
+M(\varphi)=A_yR\sin\varphi-A_xR(1-\cos\varphi)=552.5\sin\varphi-150(1-\cos\varphi)
 $$
 
-Como $u=12-x$:
+**Comprobación del nudo J:** los momentos que llegan al nudo deben equilibrarse.
 
 $$
-x=12-\frac{65.5}{13}\approx6.96\ \text{m}
+262.5\ (\text{voladizo})+140\ (\text{viga }JB)=402.5\ \text{kN}\cdot\text{m}=M(90^\circ)\ \text{del arco}\ \checkmark
 $$
 
-**Momento flector máximo de la viga:**
-
-$$
-M_{\max,\text{viga}}=\frac{65.5^2}{2(13)}
-$$
-
-$$
-\boxed{M_{\max,\text{viga}}=165\ \text{kN}\cdot\text{m}}
-$$
-
-#### 13.2.3 Tramo 3 — Arco AJ ($0 \le \varphi \le 90°$)
-
-Un punto $P$ del arco tiene coordenadas:
-
-$$
-P=(R\sin\varphi;\,-R\cos\varphi)
-$$
-
-Respecto de A, $P$ está desplazado $R\sin\varphi$ en horizontal y $R(1-\cos\varphi)$ en vertical.
-
-Sobre el tramo AP solo actúan las reacciones de A (el arco no lleva carga). Entonces:
-
-**Fuerza normal:**
-
-$$
-N(\varphi)=-A_x\cos\varphi-A_y\sin\varphi
-$$
-
-Sustituyendo:
-
-$$
-N(\varphi)=-30\cos\varphi-110.5\sin\varphi
-$$
-
-**Fuerza cortante:**
-
-$$
-V(\varphi)=A_x\sin\varphi-A_y\cos\varphi
-$$
-
-Sustituyendo:
-
-$$
-V(\varphi)=30\sin\varphi-110.5\cos\varphi
-$$
-
-**Momento flector:**
-
-$$
-M(\varphi)=A_yR\sin\varphi-A_xR(1-\cos\varphi)
-$$
-
-Sustituyendo:
-
-$$
-M(\varphi)=552.5\sin\varphi-150(1-\cos\varphi)
-$$
-
-**Comprobación del nudo J:**
-
-Los momentos que llegan al nudo deben equilibrarse.
-
-$$
-M(90^\circ)=262.5\ (\text{voladizo})+140\ (\text{viga }JB)
-$$
-
-$$
-\boxed{M(90^\circ)=402.5\ \text{kN}\cdot\text{m}}
-$$
-
-En fuerzas: el arco entrega 110.5 kN vertical = 85 + 25.5 de los cortantes de la viga, y 30 kN horizontal = compresión de la viga JB.
+En fuerzas, el arco entrega 110.5 kN vertical =85+25.5 (cortantes de la viga), y los 30 kN horizontales son la compresión de la viga JB.
 
 **Resumen de fuerzas internas:**
 
-**O (extremo libre), $x=0$:**
+| Sección | Coordenada | N (kN) | V (kN) | M (kN·m) |
+|:---|:---:|---:|---:|---:|
+| O (extremo libre) | x=0 | 0 | -20 | 0 |
+| J (lado voladizo) | x=5 m | 0 | -85 | -262.5 |
+| J (lado viga JB) | x=5 m | -30 | +25.5 | +140.0 |
+| Máx. en viga | x=6.96 m | -30 | 0 | +165.0 |
+| B | x=12 m | -30 | -65.5 | 0 |
+| A (arco) | =0 | -30 | +110.5 | 0 |
+| Máx. en arco | =74.81 | -114.5 | 0 | +422.5 |
+| J (arco) | =90 | -110.5 | -30 | +402.5 |
+
+#### 8.2.4 Diagramas
+
+**Convención de dibujo:** en los diagramas N y V, las ordenadas positivas se dibujan hacia arriba en la viga y hacia afuera en el arco. El diagrama M se dibuja del lado de la fibra traccionada.
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\normalsize, scale=0.6]
+  \filldraw[fill=red!15, draw=red!60!black, thin] (5,0) -- (5.5,0) -- (6,0) -- (6.5,0) -- (7,0) -- (7.5,0) -- (8,0) -- (8.5,0) -- (9,0) -- (9.5,0) -- (10,0) -- (10.5,0) -- (11,0) -- (11.5,0) -- (12,0) -- (12,-0.6) -- (11.5,-0.6) -- (11,-0.6) -- (10.5,-0.6) -- (10,-0.6) -- (9.5,-0.6) -- (9,-0.6) -- (8.5,-0.6) -- (8,-0.6) -- (7.5,-0.6) -- (7,-0.6) -- (6.5,-0.6) -- (6,-0.6) -- (5.5,-0.6) -- (5,-0.6) -- cycle;
+  \filldraw[fill=red!15, draw=red!60!black, thin] (0,-5) -- (0.44,-4.98) -- (0.87,-4.92) -- (1.29,-4.83) -- (1.71,-4.7) -- (2.11,-4.53) -- (2.5,-4.33) -- (2.87,-4.1) -- (3.21,-3.83) -- (3.54,-3.54) -- (3.83,-3.21) -- (4.1,-2.87) -- (4.33,-2.5) -- (4.53,-2.11) -- (4.7,-1.71) -- (4.83,-1.29) -- (4.92,-0.87) -- (4.98,-0.44) -- (5,0) -- (2.79,0) -- (2.74,-0.24) -- (2.68,-0.47) -- (2.62,-0.7) -- (2.55,-0.93) -- (2.49,-1.16) -- (2.41,-1.39) -- (2.33,-1.63) -- (2.24,-1.88) -- (2.13,-2.13) -- (2.01,-2.39) -- (1.86,-2.65) -- (1.69,-2.92) -- (1.49,-3.19) -- (1.26,-3.46) -- (1,-3.72) -- (0.7,-3.96) -- (0.37,-4.19) -- (0,-4.4) -- cycle;
+  \draw[red!60!black, very thin] (5,0) -- (5,-0.6) (5.5,0) -- (5.5,-0.6) (6,0) -- (6,-0.6) (6.5,0) -- (6.5,-0.6) (7,0) -- (7,-0.6) (7.5,0) -- (7.5,-0.6) (8,0) -- (8,-0.6) (8.5,0) -- (8.5,-0.6) (9,0) -- (9,-0.6) (9.5,0) -- (9.5,-0.6) (10,0) -- (10,-0.6) (10.5,0) -- (10.5,-0.6) (11,0) -- (11,-0.6) (11.5,0) -- (11.5,-0.6) (12,0) -- (12,-0.6) (0,-5) -- (0,-4.4) (0.44,-4.98) -- (0.37,-4.19) (0.87,-4.92) -- (0.7,-3.96) (1.29,-4.83) -- (1,-3.72) (1.71,-4.7) -- (1.26,-3.46) (2.11,-4.53) -- (1.49,-3.19) (2.5,-4.33) -- (1.69,-2.92) (2.87,-4.1) -- (1.86,-2.65) (3.21,-3.83) -- (2.01,-2.39) (3.54,-3.54) -- (2.13,-2.13) (3.83,-3.21) -- (2.24,-1.88) (4.1,-2.87) -- (2.33,-1.63) (4.33,-2.5) -- (2.41,-1.39) (4.53,-2.11) -- (2.49,-1.16) (4.7,-1.71) -- (2.55,-0.93) (4.83,-1.29) -- (2.62,-0.7) (4.92,-0.87) -- (2.68,-0.47) (4.98,-0.44) -- (2.74,-0.24) (5,0) -- (2.79,0);
+  \draw[very thick, violet!80!black] (0,0) -- (12,0);
+  \draw[very thick, violet!80!black] (0,-5) arc (-90:0:5);
+  \draw[thick, fill=white] (0,-5) -- (-0.25,-5.5) -- (0.25,-5.5) -- cycle;
+  \draw[thick] (-0.5,-5.5) -- (0.5,-5.5);
+  \draw[thick, fill=white] (12,0) -- (11.75,-0.5) -- (12.25,-0.5) -- cycle;
+  \foreach \dx in {-0.15,0.15}{ \draw[thick, fill=white] (12+\dx,-0.58) circle (0.08); }
+  \draw[thick] (11.5,-0.75) -- (12.5,-0.75);
+  \node[black, font=\itshape\small] at (2.5,0.6) {N=0};
+  \node[black, font=\itshape\small] at (8.5,-1.1) {-30};
+  \node[black, font=\itshape\small] at (4.3,-1) {-110.5};
+  \node[black, font=\itshape\small] at (1.3,-3.6) {-114.5};
+  \node[black, font=\itshape\small] at (-1,-5) {-30};
+\end{tikzpicture}
+</script>
+
+*Figura 8.3 — Diagrama de fuerza normal (D.F.N.).*
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\normalsize, scale=0.6]
+  \filldraw[fill=blue!15, draw=blue!60!black, thin] (0,0) -- (0.5,0) -- (1,0) -- (1.5,0) -- (2,0) -- (2.5,0) -- (3,0) -- (3.5,0) -- (4,0) -- (4.5,0) -- (5,0) -- (5,-1.7) -- (4.5,-1.57) -- (4,-1.44) -- (3.5,-1.31) -- (3,-1.18) -- (2.5,-1.05) -- (2,-0.92) -- (1.5,-0.79) -- (1,-0.66) -- (0.5,-0.53) -- (0,-0.4) -- cycle;
+  \filldraw[fill=blue!15, draw=blue!60!black, thin] (5,0) -- (5.5,0) -- (6,0) -- (6.5,0) -- (6.96,0) -- (7,0) -- (7.5,0) -- (8,0) -- (8.5,0) -- (9,0) -- (9.5,0) -- (10,0) -- (10.5,0) -- (11,0) -- (11.5,0) -- (12,0) -- (12,-1.31) -- (11.5,-1.18) -- (11,-1.05) -- (10.5,-0.92) -- (10,-0.79) -- (9.5,-0.66) -- (9,-0.53) -- (8.5,-0.4) -- (8,-0.27) -- (7.5,-0.14) -- (7,-0.01) -- (6.96,0) -- (6.5,0.12) -- (6,0.25) -- (5.5,0.38) -- (5,0.51) -- cycle;
+  \filldraw[fill=blue!15, draw=blue!60!black, thin] (0,-5) -- (0.44,-4.98) -- (0.87,-4.92) -- (1.29,-4.83) -- (1.71,-4.7) -- (2.11,-4.53) -- (2.5,-4.33) -- (2.87,-4.1) -- (3.21,-3.83) -- (3.54,-3.54) -- (3.83,-3.21) -- (4.1,-2.87) -- (4.33,-2.5) -- (4.53,-2.11) -- (4.7,-1.71) -- (4.83,-1.31) -- (4.83,-1.29) -- (4.92,-0.87) -- (4.98,-0.44) -- (5,0) -- (4.4,0) -- (4.58,-0.4) -- (4.72,-0.83) -- (4.82,-1.29) -- (4.83,-1.31) -- (4.88,-1.78) -- (4.89,-2.28) -- (4.84,-2.79) -- (4.73,-3.31) -- (4.57,-3.83) -- (4.34,-4.34) -- (4.05,-4.83) -- (3.71,-5.3) -- (3.31,-5.73) -- (2.85,-6.12) -- (2.35,-6.46) -- (1.81,-6.74) -- (1.23,-6.96) -- (0.62,-7.12) -- (0,-7.21) -- cycle;
+  \draw[blue!60!black, very thin] (0,0) -- (0,-0.4) (0.5,0) -- (0.5,-0.53) (1,0) -- (1,-0.66) (1.5,0) -- (1.5,-0.79) (2,0) -- (2,-0.92) (2.5,0) -- (2.5,-1.05) (3,0) -- (3,-1.18) (3.5,0) -- (3.5,-1.31) (4,0) -- (4,-1.44) (4.5,0) -- (4.5,-1.57) (5,0) -- (5,-1.7) (5,0) -- (5,0.51) (5.5,0) -- (5.5,0.38) (6,0) -- (6,0.25) (6.5,0) -- (6.5,0.12) (7,0) -- (7,-0.01) (7.5,0) -- (7.5,-0.14) (8,0) -- (8,-0.27) (8.5,0) -- (8.5,-0.4) (9,0) -- (9,-0.53) (9.5,0) -- (9.5,-0.66) (10,0) -- (10,-0.79) (10.5,0) -- (10.5,-0.92) (11,0) -- (11,-1.05) (11.5,0) -- (11.5,-1.18) (12,0) -- (12,-1.31) (0,-5) -- (0,-7.21) (0.44,-4.98) -- (0.62,-7.12) (0.87,-4.92) -- (1.23,-6.96) (1.29,-4.83) -- (1.81,-6.74) (1.71,-4.7) -- (2.35,-6.46) (2.11,-4.53) -- (2.85,-6.12) (2.5,-4.33) -- (3.31,-5.73) (2.87,-4.1) -- (3.71,-5.3) (3.21,-3.83) -- (4.05,-4.83) (3.54,-3.54) -- (4.34,-4.34) (3.83,-3.21) -- (4.57,-3.83) (4.1,-2.87) -- (4.73,-3.31) (4.33,-2.5) -- (4.84,-2.79) (4.53,-2.11) -- (4.89,-2.28) (4.7,-1.71) -- (4.88,-1.78) (4.92,-0.87) -- (4.72,-0.83) (4.98,-0.44) -- (4.58,-0.4) (5,0) -- (4.4,0);
+  \draw[very thick, violet!80!black] (0,0) -- (12,0);
+  \draw[very thick, violet!80!black] (0,-5) arc (-90:0:5);
+  \draw[thick, fill=white] (0,-5) -- (-0.25,-5.5) -- (0.25,-5.5) -- cycle;
+  \draw[thick] (-0.5,-5.5) -- (0.5,-5.5);
+  \draw[thick, fill=white] (12,0) -- (11.75,-0.5) -- (12.25,-0.5) -- cycle;
+  \foreach \dx in {-0.15,0.15}{ \draw[thick, fill=white] (12+\dx,-0.58) circle (0.08); }
+  \draw[thick] (11.5,-0.75) -- (12.5,-0.75);
+  \node[black, font=\itshape\small] at (-0.7,-0.5) {-20};
+  \node[black, font=\itshape\small] at (4.2,-2.1) {-85};
+  \node[black, font=\itshape\small] at (5.7,0.8) {+25.5};
+  \node[black, font=\itshape\small] at (12.9,-1.3) {-65.5};
+  \node[black, font=\itshape\small] at (7,0.5) {V=0};
+  \node[black, font=\itshape\small] at (-1.2,-7) {+110.5};
+\end{tikzpicture}
+</script>
+
+*Figura 8.4 — Diagrama de fuerza cortante (D.F.C.).*
+
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\normalsize, scale=0.6]
+  \filldraw[fill=green!20, draw=green!50!black, thin] (0,0) -- (0.5,0) -- (1,0) -- (1.5,0) -- (2,0) -- (2.5,0) -- (3,0) -- (3.5,0) -- (4,0) -- (4.5,0) -- (5,0) -- (5,1.31) -- (4.5,1.11) -- (4,0.92) -- (3.5,0.75) -- (3,0.59) -- (2.5,0.45) -- (2,0.33) -- (1.5,0.22) -- (1,0.13) -- (0.5,0.06) -- (0,0) -- cycle;
+  \filldraw[fill=green!20, draw=green!50!black, thin] (5,0) -- (5.5,0) -- (6,0) -- (6.5,0) -- (7,0) -- (7.5,0) -- (8,0) -- (8.5,0) -- (9,0) -- (9.5,0) -- (10,0) -- (10.5,0) -- (11,0) -- (11.5,0) -- (12,0) -- (12,0) -- (11.5,-0.16) -- (11,-0.29) -- (10.5,-0.42) -- (10,-0.53) -- (9.5,-0.62) -- (9,-0.69) -- (8.5,-0.75) -- (8,-0.79) -- (7.5,-0.82) -- (7,-0.83) -- (6.5,-0.82) -- (6,-0.8) -- (5.5,-0.76) -- (5,-0.7) -- cycle;
+  \filldraw[fill=green!20, draw=green!50!black, thin] (0,-5) -- (0.44,-4.98) -- (0.87,-4.92) -- (1.29,-4.83) -- (1.71,-4.7) -- (2.11,-4.53) -- (2.5,-4.33) -- (2.87,-4.1) -- (3.21,-3.83) -- (3.54,-3.54) -- (3.83,-3.21) -- (4.1,-2.87) -- (4.33,-2.5) -- (4.53,-2.11) -- (4.7,-1.71) -- (4.83,-1.31) -- (4.83,-1.29) -- (4.92,-0.87) -- (4.98,-0.44) -- (5,0) -- (7.01,0) -- (7.04,-0.62) -- (6.99,-1.23) -- (6.87,-1.84) -- (6.86,-1.86) -- (6.67,-2.43) -- (6.41,-2.99) -- (6.08,-3.51) -- (5.69,-3.98) -- (5.25,-4.4) -- (4.76,-4.76) -- (4.24,-5.06) -- (3.7,-5.28) -- (3.14,-5.44) -- (2.58,-5.53) -- (2.02,-5.54) -- (1.47,-5.5) -- (0.95,-5.39) -- (0.46,-5.22) -- (0,-5) -- cycle;
+  \draw[green!50!black, very thin] (0.5,0) -- (0.5,0.06) (1,0) -- (1,0.13) (1.5,0) -- (1.5,0.22) (2,0) -- (2,0.33) (2.5,0) -- (2.5,0.45) (3,0) -- (3,0.59) (3.5,0) -- (3.5,0.75) (4,0) -- (4,0.92) (4.5,0) -- (4.5,1.11) (5,0) -- (5,1.31) (5,0) -- (5,-0.7) (5.5,0) -- (5.5,-0.76) (6,0) -- (6,-0.8) (6.5,0) -- (6.5,-0.82) (7,0) -- (7,-0.83) (7.5,0) -- (7.5,-0.82) (8,0) -- (8,-0.79) (8.5,0) -- (8.5,-0.75) (9,0) -- (9,-0.69) (9.5,0) -- (9.5,-0.62) (10,0) -- (10,-0.53) (10.5,0) -- (10.5,-0.42) (11,0) -- (11,-0.29) (11.5,0) -- (11.5,-0.16) (0.44,-4.98) -- (0.46,-5.22) (0.87,-4.92) -- (0.95,-5.39) (1.29,-4.83) -- (1.47,-5.5) (1.71,-4.7) -- (2.02,-5.54) (2.11,-4.53) -- (2.58,-5.53) (2.5,-4.33) -- (3.14,-5.44) (2.87,-4.1) -- (3.7,-5.28) (3.21,-3.83) -- (4.24,-5.06) (3.54,-3.54) -- (4.76,-4.76) (3.83,-3.21) -- (5.25,-4.4) (4.1,-2.87) -- (5.69,-3.98) (4.33,-2.5) -- (6.08,-3.51) (4.53,-2.11) -- (6.41,-2.99) (4.7,-1.71) -- (6.67,-2.43) (4.83,-1.31) -- (6.86,-1.86) (4.92,-0.87) -- (6.99,-1.23) (4.98,-0.44) -- (7.04,-0.62) (5,0) -- (7.01,0);
+  \draw[very thick, violet!80!black] (0,0) -- (12,0);
+  \draw[very thick, violet!80!black] (0,-5) arc (-90:0:5);
+  \draw[thick, fill=white] (0,-5) -- (-0.25,-5.5) -- (0.25,-5.5) -- cycle;
+  \draw[thick] (-0.5,-5.5) -- (0.5,-5.5);
+  \draw[thick, fill=white] (12,0) -- (11.75,-0.5) -- (12.25,-0.5) -- cycle;
+  \foreach \dx in {-0.15,0.15}{ \draw[thick, fill=white] (12+\dx,-0.58) circle (0.08); }
+  \draw[thick] (11.5,-0.75) -- (12.5,-0.75);
+  \node[black, font=\itshape\small] at (4,1.9) {-262.5};
+  \node[black, font=\itshape\small] at (5.5,-0.9) {+140};
+  \node[black, font=\itshape\small] at (7.9,-1.2) {+165};
+  \node[black, font=\itshape\small] at (5.9,-2.9) {+422.5};
+\end{tikzpicture}
+</script>
+
+*Figura 8.5 — Diagrama de momento flector (D.M.F.)*
+
+### 8.3 Máximo momento flector y su ubicación
+
+En el arco, dM/d=0 equivale a V=0:
 
 $$
-N=0,\qquad V=-20\ \text{kN},\qquad M=0
-$$
-
-**J (lado voladizo), $x=5\ \text{m}$:**
-
-$$
-N=0,\qquad V=-85\ \text{kN},\qquad M=-262.5\ \text{kN}\cdot\text{m}
-$$
-
-**J (lado viga JB), $x=5\ \text{m}$:**
-
-$$
-N=-30\ \text{kN},\qquad V=+25.5\ \text{kN},\qquad M=+140.0\ \text{kN}\cdot\text{m}
-$$
-
-**Máximo en viga, $x=6.96\ \text{m}$:**
-
-$$
-N=-30\ \text{kN},\qquad V=0,\qquad M=+165.0\ \text{kN}\cdot\text{m}
-$$
-
-**B, $x=12\ \text{m}$:**
-
-$$
-N=-30\ \text{kN},\qquad V=-65.5\ \text{kN},\qquad M=0
-$$
-
-**A (arco), $\varphi=0^\circ$:**
-
-$$
-N=-30\ \text{kN},\qquad V=+110.5\ \text{kN},\qquad M=0
-$$
-
-**Máximo en arco, $\varphi=74.81^\circ$:**
-
-$$
-N=-114.5\ \text{kN},\qquad V=0,\qquad M=+422.5\ \text{kN}\cdot\text{m}
-$$
-
-**J (arco), $\varphi=90^\circ$:**
-
-$$
-N=-110.5\ \text{kN},\qquad V=-30\ \text{kN},\qquad M=+402.5\ \text{kN}\cdot\text{m}
-$$
-
-#### 13.2.4 Diagramas
-
-<!-- INSERTAR FIGURA 1.3: DIAGRAMA DE FUERZA AXIAL -->
-
-*Figura 1.3 — Diagrama de fuerza normal (D.F.N.).*
-
-<!-- INSERTAR FIGURA 1.4: DIAGRAMA DE FUERZA CORTANTE -->
-
-*Figura 1.4 — Diagrama de fuerza cortante (D.F.C.).*
-
-<!-- INSERTAR FIGURA 1.5: DIAGRAMA DE MOMENTO FLECTOR -->
-
-*Figura 1.5 — Diagrama de momento flector (D.M.F.).*
-
-### 13.3 Máximo momento flector y su ubicación
-
-**Ubicación del momento flector máximo en el arco:**
-
-En el arco, $dM/d\varphi=0$ (equivale a $V=0$):
-
-$$
-\frac{dM}{d\varphi}
-=552.5\cos\varphi-150\sin\varphi=0
-$$
-
-$$
-\tan\varphi=\frac{A_y}{A_x}
-=\frac{110.5}{30}
-$$
-
-$$
+\frac{dM}{d\varphi}=552.5\cos\varphi-150\sin\varphi=0
+\quad\Rightarrow\quad
+\tan\varphi=\frac{A_y}{A_x}=\frac{110.5}{30}
+\quad\Rightarrow\quad
 \varphi=74.81^\circ
 $$
 
-**Cálculo del momento flector máximo:**
-
 $$
-M_{\max}=R\sqrt{A_x^2+A_y^2}-A_xR
+M_{\max}=R\sqrt{A_x^2+A_y^2}-A_xR=5(114.5)-150
 $$
 
 $$
-M_{\max}=5(114.5)-150
+\boxed{M_{\max}=422.5\ \text{kN}\cdot\text{m}\quad\text{en}\quad\varphi=74.81^\circ}
 $$
 
-$$
-\boxed{
-M_{\max}=422.5\ \text{kN}\cdot\text{m}
-\quad\text{en}\quad\varphi=74.81^\circ
-}
-$$
+**Ubicación:** en el arco, a =74.81 medidos desde la vertical OA. Es decir, a 4.825 m a la derecha de A y 1.310 m por debajo del eje de la viga. Es mayor que los máximos de la viga (262.5 y 165.0 kN·m).
 
-**Ubicación:**
+En esa sección V=0 y N=-114.5 kN, porque la resultante de las reacciones en A (114.5 kN) es tangente al arco. El momento tracciona la fibra exterior del arco.
 
-En el arco, a $\varphi = 74.81°$ medidos desde la vertical OA; a 4.825 m a la derecha de A y 1.310 m por debajo del eje de la viga. Es mayor que los máximos de la viga (262.5 y 165.0 kN·m). En esa sección $V = 0$ y $N = -114.5$ kN (la resultante de las reacciones en A, de 114.5 kN, es tangente al arco). El momento tracciona la fibra exterior del arco.
+### 8.4 Esfuerzos de tracción y compresión en la sección crítica
 
-### 13.4 Esfuerzos de tracción y compresión en la sección crítica
-
-Sección rectangular del arco: $b = 0.30$ m, $h = 0.50$ m.
-
-**Datos de la sección:**
+Sección rectangular del arco: b=0.30 m, h=0.50 m, de donde:
 
 $$
-A=0.15\ \text{m}^2,\qquad r=5\ \text{m}
+A=0.15\ \text{m}^2,\qquad \bar r=5\ \text{m},\qquad r_1=4.75\ \text{m (interior)},\qquad r_2=5.25\ \text{m (exterior)}
 $$
 
-$$
-r_1=4.75\ \text{m},\qquad r_2=5.25\ \text{m}
-$$
+Como R/h=10, se aplica la fórmula de viga curva.
 
-**Radio del eje neutro:**
+**Radio del eje neutro y excentricidad:**
 
 $$
-r_n=\frac{h}{\ln(r_2/r_1)}
-=\frac{0.50}{\ln(5.25/4.75)}
-=4.99583\ \text{m}
-$$
-
-**Excentricidad:**
-
-$$
-e=5-4.99583=0.004169\ \text{m}
+r_n=\frac{h}{\ln(r_2/r_1)}=\frac{0.50}{\ln(5.25/4.75)}=4.99583\ \text{m},\qquad e=5-4.99583=0.004169\ \text{m}
 $$
 
 **Esfuerzo normal promedio:**
 
 $$
-\frac{N}{A}=\frac{-114.5}{0.15}
-=-763.3\ \text{kPa}
-=-0.763\ \text{MPa}
+\frac{N}{A}=\frac{-114.5}{0.15}=-763.3\ \text{kPa}=-0.763\ \text{MPa}
 $$
 
-**Fibra exterior ($r=5.25\ \text{m}$) — tracción por flexión:**
+**Fibra exterior (r=5.25 m) — tracción por flexión:**
 
 $$
-\sigma_{\text{exterior}}
-=-0.763+
-\frac{422.5(5.25-4.99583)}
-{0.15(0.004169)(5.25)}
+\sigma_{\text{exterior}}=-0.763+\frac{422.5\,(5.25-4.99583)}{0.15\,(0.004169)\,(5.25)}=-0.763+32.706=+31.94\ \text{MPa}
 $$
 
-$$
-\sigma_{\text{exterior}}
-=-0.763+32.706
-=+31.94\ \text{MPa}
-$$
-
-**Fibra interior ($r=4.75\ \text{m}$) — compresión por flexión:**
-
-$$
-\sigma_{\text{interior}}
-=-0.763-
-\frac{422.5(4.99583-4.75)}
-{0.15(0.004169)(4.75)}
-$$
-
-$$
-\sigma_{\text{interior}}
-=-0.763-34.962
-=-35.73\ \text{MPa}
-$$
-
-**Resultados finales:**
-
-$$
-\boxed{
-\begin{aligned}
-\sigma_{\text{tracción}}&=31.94\ \text{MPa}
-&&\text{(fibra exterior)}
-\\[6pt]
-\sigma_{\text{compresión}}&=35.73\ \text{MPa}
-&&\text{(fibra interior)}
-\end{aligned}
-}
-$$
-
-**Referencia para una viga recta:**
-
-$$
-\sigma=\frac{Mc}{I}
-=\frac{422.5(0.25)}{0.003068}
-=34.39\ \text{MPa}
-$$
-
-Como $N=0$, el eje neutro coincide con el centro de curvatura.
-
-<!-- INSERTAR FIGURA 1.6: DISTRIBUCIÓN DE ESFUERZOS -->
-
-*Figura 1.6 — Distribución de esfuerzos en la sección $\varphi = 74.81°$.*
-
-Los ejes centroidales de un arco circular de 50 cm de diámetro en equilibrio están sometidos a carga uniformemente distribuida.
-
-a) Dibuje los diagramas de fuerzas axiales, cortantes y momentos flectores de todo el sistema.
-
-b) Encuentre el máximo momento flector y su ubicación.
-
-Encuentre el esfuerzo de compresión y tracción en esta sección y dibuje la distribución de esfuerzos.
-
-<!-- INSERTAR FIGURA: ESQUEMA GENERAL DEL SEGUNDO PROBLEMA -->
-
-### 13.5 Datos
-
-Origen en el centro $O$ del arco ($r = 7$ m). El arco TC abarca $90°$ (radios a $135°$ y $45°$), así que $T(-4.950;\ 4.950)$ y $C(4.950;\ 4.950)$. El tramo recto AT es tangente al arco en T (inclinado $45°$) y, según la figura, el apoyo fijo A está al nivel del centro O, por lo que $A(-7\sqrt{2};\ 0) = (-9.899;\ 0)$ y $L(AT) = 7$ m. La sección es circular de 50 cm de diámetro ($c = 0.25$ m).
-
-**Interpretación de la carga**
-
-En la figura las flechas de $q = 15$ kN/m siguen la forma del elemento, por lo que se toma como carga vertical por unidad de longitud del eje. Longitud de arco TC:
-
-**Longitud del tramo curvo TC:**
-
-$$
-L_{TC}=7\cdot\frac{\pi}{2}
-$$
-
-$$
-\boxed{L_{TC}=10.996\ \text{m}}
-$$
-
-### 13.6 Reacciones
-
-<!-- INSERTAR FIGURA 2.2: DIAGRAMA DE CUERPO LIBRE -->
-
-*Figura 2.2 — Diagrama de cuerpo libre; coordenadas $s$ (tramo recto) y $\psi$ (arco, medida desde T).*
-
-Resultantes de la carga: tramo recto:
-
-**Carga distribuida sobre la viga recta:**
-
-$$
-W_1=15(7)=105\ \text{kN}
-$$
-
-Aplicada en $x=-7.425\ \text{m}$.
-
-**Carga distribuida sobre el arco:**
-
-$$
-W_2=15(10.996)=164.93\ \text{kN}
-$$
-
-Aplicada en $x = 0$ (por simetría del arco respecto al eje vertical).
-
-**Equilibrio horizontal:**
-
-$$
-\sum F_x=0
-$$
-
-$$
-A_x=0
-$$
-
-**Equilibrio de momentos respecto a A:**
-
-$$
-\sum M_A=0
-$$
-
-$$
-C_y(14.849)-105(2.475)-164.93(9.899)=0
-$$
-
-$$
-\boxed{C_y=127.46\ \text{kN}}
-$$
-
-**Equilibrio vertical:**
-
-$$
-\sum F_y=0
-$$
-
-$$
-A_y=269.93-127.46
-$$
-
-$$
-\boxed{A_y=142.48\ \text{kN}}
-$$
-
-**Resultado en C ($\theta=90^\circ$):**
-
-$$
-N=-45\ \text{kN}
-$$
-
-$$
-V=+123.97\ \text{kN}
-$$
-
-$$
-M=239.17\ \text{kN}\cdot\text{m}
-$$
-
-#### 13.12.2 Tramo CB ($-30^\circ\leq\theta\leq90^\circ$), cuerpo libre PB
-
-A la derecha del corte solo actúa $B_y=46.03\ \text{kN}$, con brazo horizontal $5.196-6\cos\theta$.
-
-**Fuerza normal:**
-
-$$
-N(\theta)=-46.03\cos\theta
-$$
-
-**Fuerza cortante:**
-
-$$
-V(\theta)=-46.03\sin\theta
-$$
-
-**Momento flector:**
-
-$$
-M(\theta)=46.03(5.196-6\cos\theta)
-$$
-
-Simplificando:
-
-$$
-M(\theta)=239.17-276.17\cos\theta
-$$
-
-**En C ($\theta=90^\circ+$):**
-
-$$
-N=0
-$$
-
-$$
-V=-46.03\ \text{kN}
-$$
-
-$$
-M=239.17\ \text{kN}\cdot\text{m}
-$$
-
-**En B ($\theta=-30^\circ$):**
-
-$$
-N=-39.86\ \text{kN}
-$$
-
-$$
-V=+23.01\ \text{kN}
-$$
-
-$$
-M=0
-$$
-
-**Comprobaciones:**
-
-**Verificación de condiciones en los apoyos y continuidad:**
-
-En el apoyo A:
-
-$$
-M(210^\circ)=0
-$$
-
-En el apoyo B:
-
-$$
-M(-30^\circ)=0
-$$
-
-En C:
-
-$$
-M(90^\circ)=239.17\ \text{kN}\cdot\text{m}
-$$
-
-El momento es continuo en C, ya que presenta el mismo valor en ambos tramos.
-
-**Saltos de fuerza en C:**
-
-Salto de fuerza cortante (carga vertical):
-
-$$
-\Delta V=123.97-(-46.03)=170\ \text{kN}
-$$
-
-Salto de fuerza normal (carga horizontal):
-
-$$
-\Delta N=0-(-45)=45\ \text{kN}
-$$
-
-**Resumen de resultados:**
-
-**En A ($\theta=210^\circ$):**
+**Fibra interior (r=4.75 m) — compresión por flexión:**
 
 $$
-N=-84.86\ \text{kN}
+\sigma_{\text{interior}}=-0.763-\frac{422.5\,(4.99583-4.75)}{0.15\,(0.004169)\,(4.75)}=-0.763-34.962=-35.73\ \text{MPa}
 $$
 
 $$
-V=-100.96\ \text{kN}
+\boxed{\sigma_{\text{tracción}}=31.94\ \text{MPa}\ \text{(fibra exterior)},\qquad \sigma_{\text{compresión}}=35.73\ \text{MPa}\ \text{(fibra interior)}}
 $$
 
-$$
-M=0
-$$
-
-**Máximo valor absoluto del momento ($\theta=160.05^\circ$):**
-
-$$
-N=-131.89\ \text{kN}
-$$
-
-$$
-V=0
-$$
-
-$$
-M=-282.14\ \text{kN}\cdot\text{m}
-$$
-
-**En C, lado izquierdo ($\theta=90^\circ-$):**
-
-$$
-N=-45.00\ \text{kN}
-$$
-
-$$
-V=+123.97\ \text{kN}
-$$
-
-$$
-M=+239.17\ \text{kN}\cdot\text{m}
-$$
-
-**En C, lado derecho ($\theta=90^\circ+$):**
-
-$$
-N=0
-$$
-
-$$
-V=-46.03\ \text{kN}
-$$
-
-$$
-M=+239.17\ \text{kN}\cdot\text{m}
-$$
-
-**Mínimo en CB ($\theta=0^\circ$):**
-
-$$
-N=-46.03\ \text{kN}
-$$
-
-$$
-V=0
-$$
-
-$$
-M=-37.00\ \text{kN}\cdot\text{m}
-$$
-
-**En B ($\theta=-30^\circ$):**
-
-$$
-N=-39.86\ \text{kN}
-$$
-
-$$
-V=+23.01\ \text{kN}
-$$
-
-$$
-M=0
-$$
-
-#### 13.12.3 Diagramas
-
-<!-- INSERTAR FIGURA 3.3: DIAGRAMA DE FUERZA AXIAL -->
-
-*Figura 3.3 — Diagrama de fuerza axial (D.F.N.).*
-
-<!-- INSERTAR FIGURA 3.4: DIAGRAMA DE FUERZA CORTANTE -->
-
-*Figura 3.4 — Diagrama de fuerza cortante (D.F.C.).*
-
-<!-- INSERTAR FIGURA 3.5: DIAGRAMA DE MOMENTO FLECTOR -->
-
-*Figura 3.5 — Diagrama de momento flector (D.M.F.), del lado traccionado.*
-
-### 13.13 Máximo momento flector y su ubicación
-
-**Tramo CB:**
-
-El momento es estacionario cuando:
-
-$$
-\frac{dM}{d\theta}=276.17\sin\theta=0
-$$
-
-Por lo tanto:
-
-$$
-\theta=0^\circ
-$$
-
-Evaluando el momento:
-
-$$
-M(0^\circ)=239.17-276.17=-37.00\ \text{kN}\cdot\text{m}
-$$
-
-**Tramo AC:**
-
-El momento es máximo o mínimo cuando:
+**Referencia con viga recta:** con $I=\dfrac{bh^3}{12}=0.003125\ \text{m}^4$,
 
 $$
-\frac{dM}{ds}=V=0
+\sigma=\frac{Mc}{I}=\frac{422.5(0.25)}{0.003125}=33.8\ \text{MPa}
 $$
 
-Entonces:
+La viga curva concentra más esfuerzo en la fibra interior (35.73 MPa) que la viga recta. La compresión axial (N=-114.5 kN) aumenta la compresión interior y reduce la tracción exterior.
 
-$$
-123.97\sin\theta+45\cos\theta=0
-$$
-
-$$
-\tan\theta=-\frac{45}{123.97}
-$$
-
-$$
-\theta=160.05^\circ
-$$
-
-**Evaluación del momento flector:**
-
-$$
-\begin{aligned}
-M_{\theta=160.05^\circ}
-={}&743.83\cos(160.05^\circ)\\
-&-270\sin(160.05^\circ)+509.17
-\end{aligned}
-$$
-
-$$
-=-699.19-92.13+509.17
-$$
-
-También puede expresarse como:
-
-$$
-M_{\theta=160.05^\circ}
-=509.17-6\sqrt{A_x^2+A_y^2}
-$$
-
-$$
-=509.17-6(131.89)
-=-282.14\ \text{kN}\cdot\text{m}
-$$
-
-**Determinación del momento máximo absoluto:**
-
-Como:
-
-$$
-|-282.14|>239.17\ \text{kN}\cdot\text{m}
-$$
-
-el máximo absoluto se encuentra en el tramo AC.
-
-$$
-\boxed{
-M_{\max}=-282.14\ \text{kN}\cdot\text{m}
-\quad \text{en}\quad \theta=160.05^\circ
-}
-$$
-
-*(Tracción en la fibra exterior).*
-
-**Ubicación:**
-
-Sobre el arco, en el tramo AC, a $\theta = 160.05°$ ($19.95°$ sobre la horizontal del centro, lado izquierdo): $x = -5.640$ m, $y = 2.047$ m respecto a O (5.047 m sobre los apoyos). Es mayor que los máximos de la viga (262.5 y 165.0 kN·m). En esa sección $V = 0$ y $N = -131.89$ kN (la resultante de las reacciones en A, $\sqrt{45^2 + 123.97^2} = 131.89$ kN, es tangente al arco). El momento es negativo: tracciona la fibra exterior.
-
-### 13.14 Esfuerzos de tracción y compresión en la sección crítica
-
-**Propiedades geométricas de la sección circular:**
-
-$$
-d=0.50\ \text{m},\quad c=0.25\ \text{m},\quad A=0.19635\ \text{m}^2
-$$
-
-$$
-r=6\ \text{m},\quad r_1=5.75\ \text{m},\quad r_2=6.25\ \text{m}
-$$
-
-**Radio del eje neutro:**
-
-$$
-r_n=\frac{1}{2}\left(6+\sqrt{36-0.0625}\right)
-=5.997395\ \text{m}
-$$
-
-**Excentricidad:**
-
-$$
-e=6-5.997395=0.002605\ \text{m}
-$$
-
-**Esfuerzo normal promedio:**
-
-$$
-\frac{N}{A}=\frac{-131.89}{0.19635}
-=-671.7\ \text{kPa}
-=-0.672\ \text{MPa}
-$$
-
-**Fibra exterior ($r=6.25\ \text{m}$) — tracción:**
-
-$$
-\sigma_{\text{exterior}}
-=-0.672+
-\frac{282.14(6.25-5.997395)}
-{0.19635(0.002605)(6.25)}
-$$
-
-$$
-\sigma_{\text{exterior}}
-=-0.672+22.292
-=+21.62\ \text{MPa}
-$$
-
-**Fibra interior ($r=5.75\ \text{m}$) — compresión:**
-
-$$
-\sigma_{\text{interior}}
-=-0.672-
-\frac{282.14(5.997395-5.75)}
-{0.19635(0.002605)(5.75)}
-$$
-
-$$
-\sigma_{\text{interior}}
-=-0.672-23.730
-=-24.40\ \text{MPa}
-$$
-
-**Resultados finales:**
-
-$$
-\boxed{
-\begin{aligned}
-\sigma_{\text{tracción}}&=21.62\ \text{MPa}
-&&\text{(fibra exterior)}
-\\[6pt]
-\sigma_{\text{compresión}}&=24.40\ \text{MPa}
-&&\text{(fibra interior)}
-\end{aligned}
-}
-$$
-
-**Referencia para una viga recta:**
-
-$$
-\sigma=\frac{Mc}{I}
-=\frac{282.14(0.25)}{0.003068}
-=22.99\ \text{MPa}
-$$
+**Distribución de esfuerzos:**
 
-La compresión axial ($N=-131.89\ \text{kN}$) aumenta la compresión de la fibra interior y reduce la tracción de la fibra exterior.
+<script type="text/tikz">
+\begin{tikzpicture}[>=stealth, font=\itshape\normalsize, scale=0.7]
+  \fill[blue!10] (-0.9,-2) rectangle (0.9,2);
+  \draw[thick] (-0.9,-2) rectangle (0.9,2);
+  \draw[dashed, gray!70!black] (-1.3,-0.03) -- (6.3,-0.03);
+  \node[gray!70!black, font=\itshape\small] at (-2.0,-0.3) {E.N.};
+  \fill[red!15] plot[domain=4.75:5.25, samples=11] ({0.08*(-0.763+675.6*(\x-4.99583)/\x)+4.0}, {8*(\x-5)}) -- (4.0,2) -- (4.0,-2) -- cycle;
+  \draw[red!60!black, thick] plot[domain=4.75:5.25, samples=11] ({0.08*(-0.763+675.6*(\x-4.99583)/\x)+4.0}, {8*(\x-5)});
+  \draw[->, thick] (4.0,-2.6) -- (4.0,2.6);
+  \draw[thin] (1.3,2) -- (6.8,2);
+  \draw[thin] (1.3,-2) -- (6.8,-2);
+  \node at (-2.0,2) {r2=5.25};
+  \node at (-2.0,-2) {r1=4.75};
+  \node[font=\itshape\small] at (6.6,2.45) {+31.94 MPa};
+  \node[font=\itshape\small] at (1.6,-2.45) {-35.73 MPa};
+  \node[font=\itshape\small] at (6.2,-0.5) {};
+\end{tikzpicture}
+</script>
 
-<!-- INSERTAR FIGURA 3.6: DISTRIBUCIÓN DE ESFUERZOS -->
+*Figura 8.6 — Distribución de esfuerzos en la sección =74.81 (curva: viga curva; línea discontinua: viga recta ).
 
-*Figura 3.6 — Distribución de esfuerzos en la sección $\theta = 160.05°$ ($N = -131.89$ kN).*
 
 
 ## 9. Esfuerzos de flexión en elementos curvos
