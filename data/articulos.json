@@ -29,11 +29,9 @@
   {
     "id": "179444678901",
     "unidad": "unidad3",
-    "titulo": "Fatiga en Elementos Mecánicos",
+    "titulo": "Fundamentos de la fatiga",
     "revision": "2ddcbe84",
     "ruta": "articulos/unidad3/fatiga.md",
-    "modoLectura": "capitulos",
-    "numeroCapitulos": 13,
     "ejercicioId": "a9697018-f6d7-4546-9469-85b52292ea9d"
   },
   {
@@ -176,17 +174,17 @@
   {
     "id": "1795655894627",
     "unidad": "unidad8",
-    "titulo": "Fallas en elementos mecánicos",
+    "titulo": "Fundamentos",
     "revision": "2e213969",
-    "ruta": "articulos/unidad8/1795655894627-Fatiga.md",
-    "ejercicioId": "3e78073c-b562-4701-8f8b-fc919d58e766"
+    "ruta": "articulos/unidad8/1795655894627-Fatiga.md"
   },
   {
     "id": "1796143019536",
     "unidad": "unidad8",
     "titulo": "Criterios de falla para materiales dúctiles",
-    "revision": "3a20065b",
-    "ruta": "articulos/unidad8/1796143019536-Criterios-de-falla-para-materiales-ductiles.md"
+    "revision": "1e5c8fbd",
+    "ruta": "articulos/unidad8/1796143019536-Criterios-de-falla-para-materiales-ductiles.md",
+    "ejercicioId": "3e78073c-b562-4701-8f8b-fc919d58e766"
   },
   {
     "id": "1796143038884",
@@ -199,8 +197,9 @@
     "id": "1796143145544",
     "unidad": "unidad8",
     "titulo": "Materiales frágiles",
-    "revision": "8df85891",
-    "ruta": "articulos/unidad8/1796143145544-Materiales-fragiles.md"
+    "revision": "c269351d",
+    "ruta": "articulos/unidad8/1796143145544-Materiales-fragiles.md",
+    "ejercicioId": "eee8430e-0a65-4b51-befc-f24f5e9db16e"
   },
   {
     "id": "1796143368698",
@@ -220,8 +219,9 @@
     "id": "1796143415276",
     "unidad": "unidad3",
     "titulo": "Esfuerzos fluctuantes y criterios de falla",
-    "revision": "e9378437",
-    "ruta": "articulos/unidad3/1796143415276-Esfuerzos-fluctuantes-y-criterios-de-falla.md"
+    "revision": "3d4916df",
+    "ruta": "articulos/unidad3/1796143415276-Esfuerzos-fluctuantes-y-criterios-de-falla.md",
+    "ejercicioId": "ad8f782c-cb21-40ba-afdd-b02fc4353d0a"
   },
   {
     "id": "1796143432758",
