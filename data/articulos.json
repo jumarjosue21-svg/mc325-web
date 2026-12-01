@@ -2,10 +2,29 @@
   {
     "id": "1795193200001",
     "unidad": "unidad1",
-    "titulo": "Esfuerzos: Tensor de Esfuerzos, Direcciones Principales y Circunferencia de Mohr",
-    "revision": "esf01a01",
+    "titulo": "Tensor de Esfuerzos y Componentes en Dirección Arbitraria",
+    "revision": "esf02a01",
     "ruta": "articulos/unidad1/esfuerzos.md",
-    "ejercicioId": "0082f558-c93b-47c6-886c-64e6078bcc13"
+    "ejercicioId": "0082f558-c93b-47c6-886c-64e6078bcc13",
+    "orden": 0
+  },
+  {
+    "id": "1795193200002",
+    "unidad": "unidad1",
+    "titulo": "Direcciones Principales y Esfuerzo Octaédrico",
+    "revision": "esf02b01",
+    "ruta": "articulos/unidad1/direcciones-principales.md",
+    "orden": 1,
+    "ejercicioId": "fecd8963-c321-46d4-a20f-d7e1c9dabcf3"
+  },
+  {
+    "id": "1795193200003",
+    "unidad": "unidad1",
+    "titulo": "Transformación Plana, Circunferencia de Mohr y Esfuerzo Cortante Máximo",
+    "revision": "esf02c01",
+    "ruta": "articulos/unidad1/transformacion-plana-mohr.md",
+    "orden": 2,
+    "ejercicioId": "169544a7-f3a1-42b2-90bb-36211b210155"
   },
   {
     "id": "179444678901",
