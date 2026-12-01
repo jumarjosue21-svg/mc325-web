@@ -144,6 +144,10 @@
     else highlight();
   }
   function makeEmpty(message){return htmlTag('span','mc325-hybrid-empty',message);}
+  // Igual que materialesOrdenadosDe() en materiales.html: el orden editorial
+  // tiene prioridad; los empates y los articulos sin orden conservan el JSON.
+  const articlePosition=x=>Number.isSafeInteger(x.orden)&&x.orden>=0?x.orden:Number.MAX_SAFE_INTEGER;
+  function orderedArticles(arr){return [...arr].sort((a,b)=>articlePosition(a)-articlePosition(b));}
   function ordered(arr){return [...arr].sort((a,b)=>(Number(a.orden??1e9)-Number(b.orden??1e9))||String(a.titulo).localeCompare(String(b.titulo),'es',{numeric:true}));}
   function render(){
     const parent=lists();if(!parent)return;
@@ -156,7 +160,8 @@
         nodes.push(createEntry(`Unidad ${i+1}. ${u.nombre}`,href,'unit',{unit:u.id},chosen&&!S.item));
         if(!chosen)return;
         const subt=htmlTag('div','mc325-hybrid-leaves');
-        const arr=ordered(S.items.filter(x=>x.unidad===u.id));
+        const items=S.items.filter(x=>x.unidad===u.id);
+        const arr=art?orderedArticles(items):ordered(items);
         arr.forEach(item=>{
           const dest=art?'materiales.html?articulo='+en(item.id):'ejercicios.html?ejercicio='+en(item.id);
           subt.append(createEntry(item.titulo||'Sin título',dest,'item',{unit:u.id,item:item.id},S.item===idKey(item)));
@@ -288,7 +293,7 @@
   async function reload(){
     try{
       const data=await fetchData();if(!data)return;
-      const fingerprint=JSON.stringify(data.unidades.map(u=>[u.id,u.nombre]))+JSON.stringify(data.items.map(x=>[x.id,x.unidad,x.titulo,x.ciclo,x.pc,x.tipo,x.formato]));
+      const fingerprint=JSON.stringify(data.unidades.map(u=>[u.id,u.nombre]))+JSON.stringify(data.items.map(x=>[x.id,x.unidad,x.titulo,x.ciclo,x.pc,x.tipo,x.formato,x.orden]));
       if(fingerprint!==S.signature){S.unidades=data.unidades;S.items=data.items;S.signature=fingerprint;S.ready=true;}
       syncSelection();render();
     }catch(e){console.warn('MC325: no se pudo actualizar el menú híbrido:',e);}

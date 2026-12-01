@@ -130,7 +130,7 @@
     if(document.querySelector('.mc325-side-nav')){
       const hoja=document.createElement('link');hoja.rel='stylesheet';
       hoja.href='navegacion-lateral-mc325.css?v=20261117-hibrido-v8';document.head.appendChild(hoja);
-      const modulo=document.createElement('script');modulo.src='js/navegacion-lateral-mc325.js?v=20261117-hibrido-v8';
+      const modulo=document.createElement('script');modulo.src='js/navegacion-lateral-mc325.js?v=20261201-orden-articulos';
       modulo.defer=true;document.head.appendChild(modulo);
     }
     if(member&&file!=='acceso.html'){let tag=document.createElement('span');tag.className='mc325-demo-label';tag.textContent='DEMO · sin autenticación';const right=document.querySelector('.mc325-topbar .nav-right');if(right)right.appendChild(tag);}
