@@ -1,0 +1,1 @@
+Esfuerzos fluctuantes y criterios de falla

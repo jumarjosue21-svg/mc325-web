@@ -1,0 +1,1 @@
+Criterio de falla para materiales ductiles

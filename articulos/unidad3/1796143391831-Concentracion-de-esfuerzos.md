@@ -1,0 +1,1 @@
+Concentración de esfuerzos

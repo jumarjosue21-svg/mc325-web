@@ -179,8 +179,55 @@
     "titulo": "Fallas en elementos mecánicos",
     "revision": "2e213969",
     "ruta": "articulos/unidad8/1795655894627-Fatiga.md",
-    "modoLectura": "capitulos",
-    "numeroCapitulos": 7,
     "ejercicioId": "3e78073c-b562-4701-8f8b-fc919d58e766"
+  },
+  {
+    "id": "1796143019536",
+    "unidad": "unidad8",
+    "titulo": "Criterios de falla para materiales dúctiles",
+    "revision": "3a20065b",
+    "ruta": "articulos/unidad8/1796143019536-Criterios-de-falla-para-materiales-ductiles.md"
+  },
+  {
+    "id": "1796143038884",
+    "unidad": "unidad8",
+    "titulo": "Teorías de Mohr",
+    "revision": "8934fbcd",
+    "ruta": "articulos/unidad8/1796143038884-Teorias-de-Mohr.md"
+  },
+  {
+    "id": "1796143145544",
+    "unidad": "unidad8",
+    "titulo": "Materiales frágiles",
+    "revision": "8df85891",
+    "ruta": "articulos/unidad8/1796143145544-Materiales-fragiles.md"
+  },
+  {
+    "id": "1796143368698",
+    "unidad": "unidad3",
+    "titulo": "Resistencia a la fatiga",
+    "revision": "f6c492db",
+    "ruta": "articulos/unidad3/1796143368698-Resistencia-a-la-fatiga.md"
+  },
+  {
+    "id": "1796143391831",
+    "unidad": "unidad3",
+    "titulo": "Concentración de esfuerzos",
+    "revision": "2d554a92",
+    "ruta": "articulos/unidad3/1796143391831-Concentracion-de-esfuerzos.md"
+  },
+  {
+    "id": "1796143415276",
+    "unidad": "unidad3",
+    "titulo": "Esfuerzos fluctuantes y criterios de falla",
+    "revision": "e9378437",
+    "ruta": "articulos/unidad3/1796143415276-Esfuerzos-fluctuantes-y-criterios-de-falla.md"
+  },
+  {
+    "id": "1796143432758",
+    "unidad": "unidad3",
+    "titulo": "Material de consulta",
+    "revision": "ca4c408e",
+    "ruta": "articulos/unidad3/1796143432758-Material-de-consulta.md"
   }
 ]
