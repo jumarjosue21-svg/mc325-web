@@ -127,8 +127,8 @@
   // desde el enlace de un capítulo o el listado tiene una búsqueda activa.
   // Los PDF nunca forman parte de la secuencia.
   function secuenciaEjerciciosWeb() {
-    const web=ordenarEjercicios(estado.ejercicios.filter(e=>e.formato==='web'));
-    return unidadesEnOrden(web).flatMap(unidad=>web.filter(e=>e.unidad===unidad));
+    const web=estado.ejercicios.filter(e=>e.formato==='web');
+    return unidadesEnOrden(web).flatMap(unidad=>ordenarEjercicios(web.filter(e=>e.unidad===unidad)));
   }
   function configurarNavegacionEjercicios(ejercicio) {
     const nav=$('mc325-nav-ejercicios');
@@ -167,7 +167,6 @@
       (unidad==='todas'||e.unidad===unidad) &&
       terminos.every(t => normalizar(`${e.titulo} ${e.descripcion||''} ${e.autor||''} ${nombreUnidad(e.unidad)}`).includes(t))
     );
-    ordenarEjercicios(arr);
     $('ex-count-total').textContent=`${arr.length} ${arr.length===1?'ejercicio':'ejercicios'}`;
     const contenedor=$('ex-lista-unificada');
     if (!arr.length) {
@@ -179,7 +178,7 @@
     contenedor.innerHTML=ids.map(id=>{
       const grupoCompleto=estado.ejercicios.filter(e=>e.unidad===id).sort(compararOrdenEditorial);
       const posiciones=new Map(grupoCompleto.map((e,i)=>[String(e.id),i]));
-      return `<div class="ex-unit-head">${escapar(nombreUnidad(id))}</div>${arr.filter(e=>e.unidad===id)
+      return `<div class="ex-unit-head">${escapar(nombreUnidad(id))}</div>${ordenarEjercicios(arr.filter(e=>e.unidad===id))
         .map(e=>crearCard(e,posiciones.get(String(e.id)),grupoCompleto.length,buscando)).join('')}`;
     }).join('');
     return arr.length;
@@ -193,6 +192,8 @@
     $('ex-resultados').textContent = filtrando
       ? visibles ? `Mostrando ${visibles} de ${estado.ejercicios.length} ejercicios.` : 'No hay ejercicios que coincidan con la búsqueda o los filtros.'
       : '';
+    window.MC325CatalogoLateral={seccion:'ejercicios',unidades:estado.unidades,items:secuenciaEjerciciosWeb()};
+    window.dispatchEvent(new Event('mc325-catalogo-lateral'));
   }
   function rellenarUnidades() {
     const filtro=$('ex-filtro-unidad').value, editor=$('ex-unidad').value;
@@ -476,6 +477,7 @@
     const e=estado.ejercicios.find(x=>String(x.id)===String(id));if(!e)return;
     if(e.formato==='pdf'){await abrirPdf(e);return;}
     estado.seleccionadoId=e.id;
+    $('ex-lector').dataset.catalogoId=String(e.id);
     const version=++estado.lecturaVersion;
     limpiarIndice();
     cambiarVista('lector');

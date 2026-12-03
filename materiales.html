@@ -530,7 +530,7 @@
         }
         .sidebar, .content-area { overscroll-behavior: contain; }
     </style>
-<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-docente1" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-docente1"></script></head>
+<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-indice-nube1" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-docente1"></script></head>
 <body data-mc325-page="materiales">
     <!-- BARRA SUPERIOR -->
     <header class="navbar mc325-topbar">
@@ -1148,6 +1148,8 @@
                 acciones.append(nuevoBotonPDF('Leer','fa-solid fa-book-open',()=>abrirVistaLectura(art.id)));
                 fila.append(icono,detalle,acciones); destino.appendChild(fila);
             });
+            window.MC325CatalogoLateral = {seccion:'articulos', unidades:unidadesCurso(), items:secuenciaCapitulosWeb()};
+            window.dispatchEvent(new Event('mc325-catalogo-lateral'));
         }
 
         // Solo artículos Markdown/LaTeX, sin PDF ni otros documentos. El orden se
@@ -1790,6 +1792,7 @@ capitulos.forEach((c,i) => {
             const articulo = todosArticulos().find(a => String(a.id) === String(idArticulo));
             if (!articulo) return;
 
+            document.getElementById('vista-lectura-articulo').dataset.catalogoId = String(articulo.id);
             document.getElementById('lectura-titulo').innerText = articulo.titulo;
             const lecturaMeta = document.getElementById('lectura-meta');
             lecturaMeta.innerHTML = '<i class="fa-solid fa-folder-open"></i> ';

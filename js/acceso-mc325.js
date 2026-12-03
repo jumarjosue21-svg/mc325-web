@@ -284,7 +284,7 @@
     if(document.querySelector('.mc325-side-nav')){
       const hoja=document.createElement('link');hoja.rel='stylesheet';
       hoja.href='navegacion-lateral-mc325.css?v=20261117-hibrido-v8';document.head.appendChild(hoja);
-      const modulo=document.createElement('script');modulo.src='js/navegacion-lateral-mc325.js?v=20261201-orden-articulos';
+      const modulo=document.createElement('script');modulo.src='js/navegacion-lateral-mc325.js?v=20261203-indice-nube1';
       modulo.defer=true;document.head.appendChild(modulo);
     }
 

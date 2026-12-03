@@ -1,6 +1,6 @@
 /* MC325 · Navegación híbrida v8
  * Un solo catálogo contextual: no hay estado de desplegables ni árboles
- * guardados entre páginas. El contenido proviene de las fuentes originales.
+ * guardados entre páginas. El contenido proviene del catálogo combinado de cada página.
  * No reemplaza filtros, lectores ni datos publicados del curso.
  */
 (()=>{
@@ -102,7 +102,8 @@
       if(activeReader()){
         const title=$('lectura-titulo')?.textContent?.trim();
         const list=S.items.filter(x=>x.titulo===title);
-        const found=list.find(x=>idKey(x)===S.item)||(list.length===1?list[0]:null);
+        const reader=$(area==='articulos'?'vista-lectura-articulo':'ex-lector');
+        const found=S.items.find(x=>idKey(x)===reader?.dataset.catalogoId)||list.find(x=>idKey(x)===S.item)||(list.length===1?list[0]:null);
         if(found){S.item=idKey(found);S.unidad=found.unidad;}
       }else{
         S.item=null;
@@ -115,7 +116,8 @@
       if(activeReader()){
         const title=$('ex-lector-titulo')?.textContent?.trim();
         const list=S.items.filter(x=>x.titulo===title);
-        const found=list.find(x=>idKey(x)===S.item)||(list.length===1?list[0]:null);
+        const reader=$(area==='articulos'?'vista-lectura-articulo':'ex-lector');
+        const found=S.items.find(x=>idKey(x)===reader?.dataset.catalogoId)||list.find(x=>idKey(x)===S.item)||(list.length===1?list[0]:null);
         if(found){S.item=idKey(found);S.unidad=found.unidad;}
       }else{
         S.item=null;const filter=$('ex-filtro-unidad')?.value;
@@ -125,7 +127,7 @@
       if(activeReader()){
         const title=$('em-lector-titulo')?.textContent?.trim(),meta=$('em-lector-meta')?.textContent||'';
         const matches=S.items.filter(x=>x.titulo===title && meta.includes(x.ciclo));
-        const found=matches.find(x=>idKey(x)===S.item)||(matches.length===1?matches[0]:null);
+        const found=S.items.find(x=>idKey(x)===$('em-lector')?.dataset.catalogoId)||matches.find(x=>idKey(x)===S.item)||(matches.length===1?matches[0]:null);
         if(found){S.item=idKey(found);S.tipo=found.tipo;S.ciclo=found.ciclo;S.pc=found.pc?String(found.pc):null;}
       }else if(!$('em-modal') || $('em-modal').hidden){
         S.item=null;
@@ -144,11 +146,7 @@
     else highlight();
   }
   function makeEmpty(message){return htmlTag('span','mc325-hybrid-empty',message);}
-  // Igual que materialesOrdenadosDe() en materiales.html: el orden editorial
-  // tiene prioridad; los empates y los articulos sin orden conservan el JSON.
-  const articlePosition=x=>Number.isSafeInteger(x.orden)&&x.orden>=0?x.orden:Number.MAX_SAFE_INTEGER;
-  function orderedArticles(arr){return [...arr].sort((a,b)=>articlePosition(a)-articlePosition(b));}
-  function ordered(arr){return [...arr].sort((a,b)=>(Number(a.orden??1e9)-Number(b.orden??1e9))||String(a.titulo).localeCompare(String(b.titulo),'es',{numeric:true}));}
+  // El orden ya viene resuelto por el catálogo de la página. No volver a ordenar.
   function render(){
     const parent=lists();if(!parent)return;
     const nodes=[];
@@ -161,7 +159,7 @@
         if(!chosen)return;
         const subt=htmlTag('div','mc325-hybrid-leaves');
         const items=S.items.filter(x=>x.unidad===u.id);
-        const arr=art?orderedArticles(items):ordered(items);
+        const arr=items;
         arr.forEach(item=>{
           const dest=art?'materiales.html?articulo='+en(item.id):'ejercicios.html?ejercicio='+en(item.id);
           subt.append(createEntry(item.titulo||'Sin título',dest,'item',{unit:u.id,item:item.id},S.item===idKey(item)));
@@ -191,7 +189,7 @@
               examBox.append(createEntry('PC'+p,'examenes.html?'+url,'pc',{type:tipo,cycle:year,pc:p},sel&&!S.item));
               if(!sel)continue;
               const leaves=htmlTag('div','mc325-hybrid-leaves');
-              const ex=ordered(match.filter(x=>Number(x.pc)===i));
+              const ex=match.filter(x=>Number(x.pc)===i);
               for(const e of ex){const u=new URLSearchParams({...Object.fromEntries(url),examen:String(e.id)});
                 leaves.append(createEntry(e.titulo||'Examen','examenes.html?'+u,'item',{type:tipo,cycle:year,pc:p,item:e.id},S.item===idKey(e)));
               }
@@ -199,7 +197,7 @@
               examBox.append(leaves);
             }
           }else{
-            for(const e of ordered(match)){
+            for(const e of match){
               const u=new URLSearchParams({navtipo:tipo,navciclo:year,examen:String(e.id)});
               examBox.append(createEntry(e.titulo||'Examen','examenes.html?'+u,'item',{type:tipo,cycle:year,item:e.id},S.item===idKey(e)));
             }
@@ -211,7 +209,9 @@
         nodes.push(yearBox);
       }
     }
+    const scroll=sidebar.scrollTop;
     parent.replaceChildren(...nodes);highlight();
+    sidebar.scrollTop=scroll;
   }
   function highlight(){
     const parent=lists();if(!parent)return;
@@ -269,34 +269,38 @@
       else if(k==='pc')navExam(d.type,d.cycle,d.pc);else if(k==='item')navExam(d.type,d.cycle,d.pc,d.item);
     }
   });
-  async function adapter(name,path){
-    if(window[name])return;
-    await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=path;script.onload=resolve;script.onerror=()=>reject(Error('No se cargó '+path));document.head.append(script);});
-  }
-  async function fetchData(){
-    if(!area)return;
-    if(area==='articulos'){
-      await adapter('MC325Datos','js/datos-mc325.js');
-      const [u,a]=await Promise.all([window.MC325Datos.leer('unidades'),window.MC325Datos.leer('articulos')]);
-      return {unidades:u.items.filter(x=>x.id!=='silabo'),items:(a.items||[]).filter(isWeb)};
-    }
-    if(area==='ejercicios'){
-      await adapter('MC325EjerciciosDatos','js/ejercicios-datos.js');
-      const D=window.MC325EjerciciosDatos,[u,p]=await Promise.all([D.obtenerUnidades(),D.obtenerPublicados()]);
-      return {unidades:u,items:D.combinar(p).filter(isWeb)};
-    }
-    await adapter('MC325ExamenesDatos','js/examenes-datos.js');
-    const D=window.MC325ExamenesDatos,p=await D.publicados();
-    return {unidades:[],items:D.combinar(p).filter(isWeb)};
-  }
+  // No se hacen lecturas adicionales de Firestore ni de los JSON. La página
+  // entrega una instantánea al renderizar, incluso cuando llega un onSnapshot.
   let timer=null;const debounce=(fn,delay=100)=>{clearTimeout(timer);timer=setTimeout(fn,delay);};
-  async function reload(){
-    try{
-      const data=await fetchData();if(!data)return;
-      const fingerprint=JSON.stringify(data.unidades.map(u=>[u.id,u.nombre]))+JSON.stringify(data.items.map(x=>[x.id,x.unidad,x.titulo,x.ciclo,x.pc,x.tipo,x.formato,x.orden]));
-      if(fingerprint!==S.signature){S.unidades=data.unidades;S.items=data.items;S.signature=fingerprint;S.ready=true;}
-      syncSelection();render();
-    }catch(e){console.warn('MC325: no se pudo actualizar el menú híbrido:',e);}
+  const params=new URLSearchParams(location.search);
+  let entradaAplicada=false;
+  function aplicarEntrada(){
+    if(entradaAplicada)return;
+    const unit=params.get('unidad');
+    if(area==='articulos'||area==='ejercicios'){
+      // Los lectores nativos ya procesan los enlaces directos por ID.
+      if(params.has(area==='articulos'?'articulo':'ejercicio')){entradaAplicada=true;return;}
+      if(unit&&!S.unidades.some(x=>x.id===unit))return;
+      entradaAplicada=true;
+      if(unit){if(area==='articulos')navMaterial(unit);else navExercise(unit);}
+    }else{
+      const tipo=params.get('navtipo'),ciclo=params.get('navciclo'),pc=params.get('navpc'),id=params.get('examen');
+      if(tipo&&Object.hasOwn(tipos,tipo)){
+        if(id&&!S.items.some(x=>idKey(x)===id))return;
+        if(ciclo&&!S.items.some(x=>x.ciclo===ciclo))return;
+        entradaAplicada=true;navExam(tipo,ciclo,pc,id);
+      }else entradaAplicada=true;
+    }
+  }
+  function reload(){
+    const data=window.MC325CatalogoLateral;
+    if(!data||data.seccion!==area)return;
+    const items=data.items.filter(isWeb);
+    const fingerprint=JSON.stringify(data.unidades.map(u=>[u.id,u.nombre]))+JSON.stringify(items.map(x=>[x.id,x.unidad,x.titulo,x.ciclo,x.pc,x.tipo,x.formato]));
+    const changed=!S.ready||fingerprint!==S.signature;
+    if(changed){S.unidades=data.unidades;S.items=items;S.signature=fingerprint;S.ready=true;}
+    syncSelection();if(changed)render();
+    aplicarEntrada();
   }
   function observe(){
     const roots=area==='articulos'?[$('grupos-unidades'),$('botones-filtro-unidades'),$('vista-lectura-articulo'),$('lectura-titulo')]:
@@ -304,32 +308,18 @@
       [$('em-listas'),$('em-ciclos'),$('em-tipos'),$('em-lector'),$('em-lector-titulo')];
     const obs=new MutationObserver(muts=>{
       if(muts.some(m=>m.type==='childList' && (m.target.closest?.('#grupos-unidades,#ex-lista-unificada,#em-listas'))))debounce(reload,160);
-      else debounce(syncSelection,90);
+      else debounce(reload,90);
     });
     roots.filter(Boolean).forEach(x=>obs.observe(x,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden'],characterData:true}));
     document.addEventListener('click',e=>{if(!e.target.closest('.mc325-side'))setTimeout(syncSelection,120);},true);
     document.addEventListener('change',e=>{if(e.target.closest('#em-tipos')||e.target.matches('#ex-filtro-unidad'))setTimeout(syncSelection,60);},true);
+    window.addEventListener('mc325-catalogo-lateral',()=>debounce(reload,60));
     window.addEventListener('mc325-datos-actualizados',()=>debounce(reload,150));
     window.addEventListener('storage',e=>{if(/mc325_.*(?:borrador|cambios)/.test(e.key||''))debounce(reload,150);});
   }
-  async function init(){
+  function init(){
     if(!area){restoreScroll();return;}
-    await reload();
-    // Entradas por enlace desde otras páginas o desde el carrusel.
-    const p=new URLSearchParams(location.search);
-    if(area==='articulos'){
-      const id=p.get('articulo'),unit=p.get('unidad');
-      if(id){const a=S.items.find(x=>idKey(x)===id);if(a){S.item=id;S.unidad=a.unidad;render();}}
-      else if(unit&&S.unidades.some(x=>x.id===unit)){S.unidad=unit;navMaterial(unit);}
-    }else if(area==='ejercicios'){
-      const id=p.get('ejercicio'),unit=p.get('unidad');
-      if(id){const x=S.items.find(e=>idKey(e)===id);if(x)navExercise(x.unidad,id);}
-      else if(unit&&S.unidades.some(x=>x.id===unit))navExercise(unit);
-    }else{
-      const tipo=p.get('navtipo'),ciclo=p.get('navciclo'),pc=p.get('navpc'),id=p.get('examen');
-      if(tipo&&Object.hasOwn(tipos,tipo))navExam(tipo,ciclo,pc,id);
-    }
-    observe();restoreScroll();
+    observe();reload();restoreScroll();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

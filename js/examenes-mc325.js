@@ -103,6 +103,8 @@
     $('em-docente').innerHTML=S.docente?'<i class="fa-solid fa-lock-open"></i> Cerrar Modo Docente':'<i class="fa-solid fa-lock"></i> Modo Docente';
     $('em-docente').setAttribute('aria-pressed',String(S.docente));
     $('em-descartar').disabled=!hayCambios();
+    window.MC325CatalogoLateral={seccion:'examenes',unidades:[],items:TIPOS.flatMap(tipo=>S.items.filter(e=>e.tipo===tipo&&e.formato==='web').sort(ordenar))};
+    window.dispatchEvent(new Event('mc325-catalogo-lateral'));
   }
   function actualizarChecks(){
     const pcs=[...document.querySelectorAll('[data-pc]')];
@@ -372,6 +374,7 @@
   }
   async function abrirSolucionWeb(e){
     const solicitud=++solicitudLecturaWeb;
+    $('em-lector').dataset.catalogoId=String(e.id);
     cambiarVista('lector');
     $('em-lector-titulo').textContent=e.titulo;
     $('em-lector-meta').textContent=`${e.ciclo} · ${e.tipo==='pc'?'PC'+e.pc:NOMBRES[e.tipo]} · ${e.autor||'Sin autor'} · ${fechaBonita(e.fecha)}`;
