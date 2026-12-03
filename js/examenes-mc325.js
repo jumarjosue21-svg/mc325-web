@@ -69,6 +69,7 @@
       <div class="ex-card-actions em-row-actions">
         <button type="button" class="ex-btn ex-btn-mini ex-btn-preview" data-accion="enunciado" data-id="${esc(e.id)}" ${tieneEnunciado?'':'disabled title="Sin enunciado disponible"'}><i class="fa-regular ${tienePdfEnunciado?'fa-file-pdf':'fa-image'}" aria-hidden="true"></i> Enunciado</button>
         <button type="button" class="ex-btn ex-btn-mini" data-accion="solucion" data-id="${esc(e.id)}" ${esWeb||tieneDocumentoPdf?'':'disabled title="Sin documento PDF disponible"'}>${esWeb?'Leer solución':'Ver PDF'}</button>
+        ${e.publicacionId?MC325Publicaciones.botones(e):''}
         ${S.docente&&!e.publicacionId?`<div class="em-admin-row"><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Subir posición" aria-label="Subir ${titulo}" data-accion="arriba" data-id="${esc(e.id)}" ${index===0?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Bajar posición" aria-label="Bajar ${titulo}" data-accion="abajo" data-id="${esc(e.id)}" ${index===total-1?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" data-accion="editar" data-id="${esc(e.id)}"><i class="fa-solid fa-pen"></i> Editar</button><button type="button" class="ex-btn ex-btn-danger ex-btn-mini" data-accion="eliminar" data-id="${esc(e.id)}" aria-label="Eliminar ${titulo}"><i class="fa-solid fa-trash"></i></button></div>`:''}
       </div>`;
     return div;
@@ -101,8 +102,6 @@
     $('em-docente-panel').hidden=!S.docente;
     $('em-docente').innerHTML=S.docente?'<i class="fa-solid fa-lock-open"></i> Cerrar Modo Docente':'<i class="fa-solid fa-lock"></i> Modo Docente';
     $('em-docente').setAttribute('aria-pressed',String(S.docente));
-    $('em-aportar').innerHTML=S.docente?'<i class="fa-solid fa-plus"></i> Subir examen':'<i class="fa-solid fa-file-circle-plus"></i> Aportar examen';
-    $('em-aportar').setAttribute('aria-label',S.docente?'Registrar un examen como docente':'Aportar un examen como visitante');
     $('em-descartar').disabled=!hayCambios();
   }
   function actualizarChecks(){
@@ -275,9 +274,9 @@
     const dibujos=[],bloques=[],inline=[];
     // Los marcadores son los únicos HTML generados para las figuras.
     // El fuente TikZ real queda fuera del proceso Markdown/DOMPurify.
-    let raw=String(md).replace(/<script\s+type=["']text\/tikz["']([^>]*)>([\s\S]*?)<\/script>/gi,(_,attrs,codigo)=>{
+    let raw=String(md).replace(/<script\s+type=["']text\/tikz["']([^>]*)>([\s\S]*?)<\/script\s*>/gi,(_,attrs,codigo)=>{
       const claseReal=/\bdata-real\b/i.test(attrs)?' tikz-real':'';
-      const indice=dibujos.push(prepararCodigoTikz(codigo))-1;
+      const indice=dibujos.push(nube?codigo:prepararCodigoTikz(codigo))-1;
       return `\n\n<div class="tikz-figure${claseReal}" data-em-tikz="${indice}"></div>\n\n`;
     });
     raw=raw.replace(/\$\$([\s\S]+?)\$\$/g,(_,tex)=>`\n\n<div class="ex-mathblock" data-em-math="${bloques.push(tex)-1}"></div>\n\n`);
@@ -307,10 +306,11 @@
     // Reconstruimos exclusivamente scripts inertes de tipo text/tikz,
     // sin volver a introducir HTML arbitrario de los aportantes.
     contenedor.querySelectorAll('[data-em-tikz]').forEach(figure=>{
-      if(nube){figure.remove();return;}
+      
       const i=Number(figure.getAttribute('data-em-tikz'));
       figure.removeAttribute('data-em-tikz');
       if(!dibujos[i])return;
+      if(nube){MC325Publicaciones.tikz(figure,dibujos[i]);return;}
       const script=document.createElement('script');
       script.type='text/tikz';
       script.textContent=dibujos[i];
@@ -319,7 +319,7 @@
     if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([contenedor]).catch(console.warn);
     // Mismo disparador usado en materiales.html para TikZJax v1.
     // Sus fuentes se insertaron después del onload inicial de la página.
-    if(dibujos.length && typeof window.onload==='function'){
+    if(!nube && dibujos.length && typeof window.onload==='function'){
       setTimeout(()=>{if(contenedor.isConnected)window.onload();},60);
     }
   }
@@ -499,8 +499,6 @@
       mensaje('');
       render();
     });
-    $('em-aportar').addEventListener('click',()=>abrirEditor(S.docente?'docente':'estudiante'));
-    $('em-agregar').addEventListener('click',()=>abrirEditor('docente'));
     $('em-cerrar-editor').addEventListener('click',cerrarEditor);
     $('em-cancelar').addEventListener('click',cerrarEditor);
     $('em-cerrar-aporte').addEventListener('click',()=>{$('em-aporte-resultado').hidden=true;});
@@ -524,6 +522,7 @@
       const b=ev.target.closest('[data-accion]');if(!b)return;
       const e=S.items.find(x=>String(x.id)===b.dataset.id);if(!e)return;
       const a=b.dataset.accion;
+      if(a==='cloud-editar'||a==='cloud-eliminar'){if(e.publicacionId)MC325Publicaciones.gestionar(e,a==='cloud-eliminar');return;}
       if(a==='enunciado')abrirDocumento(e,'enunciado');
       if(a==='solucion')e.formato==='web'?abrirSolucionWeb(e):abrirDocumento(e,'solucion');
       if(a==='editar'&&!e.publicacionId)abrirEditor('docente',e);

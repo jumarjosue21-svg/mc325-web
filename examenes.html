@@ -17,7 +17,7 @@
     <script defer src="lib/jszip.min.js"></script>
     <script defer src="js/datos-mc325.js"></script>
     <script defer src="js/examenes-datos.js?v=20261115-opcional-v6"></script>
-    <script defer src="js/examenes-mc325.js?v=20261203-pub1"></script>
+    <script defer src="js/examenes-mc325.js?v=20261203-pub2"></script>
 <style id="em-tikz-tamano-v4">
 
 /* Ajuste final TikZJax: el SVG ocupa el ancho disponible SIN scroll interno. */
@@ -115,7 +115,7 @@
         }
         .sidebar, .content-area { overscroll-behavior: contain; }
     </style>
-<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-pub1" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-pub1"></script></head>
+<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-pub2" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-pub2"></script></head>
 <body data-mc325-page="examenes">
     <!-- BARRA SUPERIOR -->
     <header class="navbar mc325-topbar">
@@ -138,15 +138,13 @@
             <div><h2>Exámenes Pasados</h2><p>Prácticas calificadas, parciales, finales y sustitutorios de ciclos anteriores.</p></div>
             <div class="em-header-actions">
               <button type="button" id="em-docente" data-mc325-admin-control class="em-secondary" aria-pressed="false"><i class="fa-solid fa-lock"></i> Modo Docente</button>
-              <button type="button" id="em-aportar" class="em-primary"><i class="fa-solid fa-file-circle-plus"></i> Aportar examen</button>
             </div>
           </div>
-          <div class="em-info" role="note"><i class="fa-solid fa-flask" aria-hidden="true"></i><strong>Versión de prueba.</strong> Los exámenes publicados en el repositorio son públicos. Los registros nuevos quedan en este navegador hasta incorporarlos a GitHub. El Modo Docente aún no cuenta con autenticación real.</div>
+          <div class="em-info" role="note"><i class="fa-solid fa-circle-info"></i> Los nuevos exámenes se envían a revisión y se publican al aprobarse. El material original de GitHub conserva su edición por borradores.</div>
           <div id="em-mensaje" class="em-message" hidden role="status" aria-live="polite"></div>
           <section id="em-docente-panel" class="em-admin-panel" hidden aria-label="Herramientas docentes">
             <div class="em-admin-description"><h3><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Gestión de exámenes</h3><p>Registra, edita y ordena exámenes. Los cambios se guardan como borradores locales y se exportan después para publicarlos en GitHub.</p></div>
             <div class="em-admin-actions">
-              <button id="em-agregar" type="button" class="em-primary"><i class="fa-solid fa-plus"></i> Añadir examen</button>
               <label for="em-importar" class="em-secondary em-upload-label"><i class="fa-solid fa-file-import"></i> Importar aporte ZIP</label>
               <input id="em-importar" type="file" accept=".zip,application/zip" hidden>
               <a class="em-primary em-link" href="publicar-examenes.html"><i class="fa-solid fa-file-export"></i> Preparar publicación</a>

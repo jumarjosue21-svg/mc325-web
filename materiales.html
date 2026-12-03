@@ -530,7 +530,7 @@
         }
         .sidebar, .content-area { overscroll-behavior: contain; }
     </style>
-<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-pub1" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-pub1"></script></head>
+<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-pub2" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-pub2"></script></head>
 <body data-mc325-page="materiales">
     <!-- BARRA SUPERIOR -->
     <header class="navbar mc325-topbar">
@@ -561,7 +561,7 @@
                         <h2>Artículos del Curso</h2>
                         <p>Material teórico, explicaciones y guías organizadas por unidad.</p>
                     </div>
-                    <button type="button" class="mc325-context-action mc325-student" data-mc325-propose="articulos"><i class="fa-solid fa-plus"></i> Proponer artículo</button><button type="button" class="mc325-context-action mc325-admin" data-mc325-native="articulos"><i class="fa-solid fa-plus"></i> Añadir artículo</button><button class="btn-download-dark mc325-admin-only" onclick="toggleAdminMateriales()">
+                    <button type="button" class="mc325-context-action" data-mc325-min="student" data-mc325-propose="articulos"><i class="fa-solid fa-plus"></i> Proponer artículo</button><button type="button" class="mc325-context-action mc325-admin" data-mc325-native="articulos"><i class="fa-solid fa-plus"></i> Añadir artículo</button><button class="btn-download-dark mc325-admin-only" onclick="toggleAdminMateriales()">
                         <i class="fa-solid fa-lock"></i> Modo Docente
                     </button>
                 </div>
@@ -1148,6 +1148,7 @@
                     acciones.append(nuevoBotonPDF('Editar','fa-solid fa-pen',()=>editarArticulo(art.id),'btn-mc325-inline'));
                     acciones.append(nuevoBotonPDF('Eliminar','fa-solid fa-trash',()=>borrarArticulo(art.id),'btn-mc325-inline'));
                 }
+                if(art.publicacionId) acciones.append(...MC325Publicaciones.controles(art));
                 acciones.append(nuevoBotonPDF('Leer','fa-solid fa-book-open',()=>abrirVistaLectura(art.id)));
                 fila.append(icono,detalle,acciones); destino.appendChild(fila);
             });
@@ -1827,11 +1828,12 @@ capitulos.forEach((c,i) => {
 
            // 1. Extraer bloques TikZ ANTES de procesar LaTeX y Markdown,
             // eliminando comentarios (%) y forzando fuente normal (cmr10) para '.' y '/'.
-            contenidoCrudo = contenidoCrudo.replace(/<script\s+type=["']text\/tikz["']([^>]*)>([\s\S]*?)<\/script>/gi, function (_, attrs, codigoTikz) {
+            contenidoCrudo = contenidoCrudo.replace(/<script\s+type=["']text\/tikz["']([^>]*)>([\s\S]*?)<\/script\s*>/gi, function (_, attrs, codigoTikz) {
                 const claseReal = /\bdata-real\b/i.test(attrs) ? ' tikz-real' : '';
                 // Identificar los bloques pesados antes de limpiar el código,
                 // para que el hash coincida con el texto fuente del Markdown.
-                const pesado = window.MC325Tikz.esPesado(codigoTikz);
+                const pesado = !articulo.publicacionId && window.MC325Tikz.esPesado(codigoTikz);
+                if(articulo.publicacionId){const indice=bloquesTikz.push({codigo:codigoTikz})-1;return '\n\n<div class="tikz-figure" data-tikz-block="'+indice+'"></div>\n\n';}
                 if (pesado) {
                     const indice = bloquesTikz.push({pesado:true, codigo:codigoTikz}) - 1;
                     return '\n\n<div class="tikz-figure' + claseReal + '" data-tikz-block="' + indice + '"></div>\n\n';
@@ -1868,7 +1870,7 @@ capitulos.forEach((c,i) => {
             if (window.MathJax && typeof MathJax.typesetClear === 'function') MathJax.typesetClear([lector]);
             if(articulo.publicacionId){
                 if(!window.DOMPurify){lector.textContent='No se pudo cargar la protección de contenido. Recarga la página.';return;}
-                lector.innerHTML=DOMPurify.sanitize(marked.parse(contenidoCrudo),{USE_PROFILES:{html:true},FORBID_TAGS:['script','style','iframe','object','embed','form','input','button'],FORBID_ATTR:['style','id','name'],ADD_ATTR:['data-math-block']});
+                lector.innerHTML=DOMPurify.sanitize(marked.parse(contenidoCrudo),{USE_PROFILES:{html:true},FORBID_TAGS:['script','style','iframe','object','embed','form','input','button'],FORBID_ATTR:['style','id','name'],ADD_ATTR:['data-math-block','data-tikz-block']});
                 lector.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});
             }else lector.innerHTML = marked.parse(contenidoCrudo);
 
@@ -1977,11 +1979,12 @@ capitulos.forEach((c,i) => {
 
             // 9. Montar los nodos <script type="text/tikz"> y despertar el motor de TikZJax.
             lector.querySelectorAll('[data-tikz-block]').forEach(function (contenedorTikz) {
-                if(articulo.publicacionId){contenedorTikz.remove();return;}
+                
                 const indice = Number(contenedorTikz.dataset.tikzBlock);
                 contenedorTikz.removeAttribute('data-tikz-block');
                 const bloque = bloquesTikz[indice];
                 if (!bloque || !bloque.codigo) return;
+                if(articulo.publicacionId){MC325Publicaciones.tikz(contenedorTikz,bloque.codigo);return;}
                 if (bloque.pesado) {
                     window.MC325Tikz.mostrar(contenedorTikz, bloque.codigo);
                     return; // Nunca recompilar un gráfico pesado con TikZJax.
@@ -1992,7 +1995,7 @@ capitulos.forEach((c,i) => {
                 contenedorTikz.appendChild(scriptTikz);
             });
 
-            if (bloquesTikz.some(bloque => !bloque.pesado && bloque.codigo) && typeof window.onload === 'function') {
+            if (!articulo.publicacionId && bloquesTikz.some(bloque => !bloque.pesado && bloque.codigo) && typeof window.onload === 'function') {
                 setTimeout(() => { if (versionActual === versionLectura) window.onload(); }, 60);
             }
         }

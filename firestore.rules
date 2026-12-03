@@ -90,7 +90,7 @@ service cloud.firestore {
         && d.keys().hasOnly(['title','section','unit','description','attachmentName','attachmentText','authorId','authorName','status','created','updated','reviewNote','reviewerId','examType','examPc','examCycle'])
         && texto(d.title,3,100) && d.section in ['articulos','ejercicios','examenes','apuntes','recursos']
         && d.unit in ['unidad1','unidad8','unidad3','unidad4','unidad5','unidad6','unidad7']
-        && texto(d.description,1,20000) && texto(d.attachmentName,0,120) && texto(d.attachmentText,0,60000)
+        && texto(d.description,0,20000) && (d.description.size() > 0 || d.attachmentText.size() > 0) && texto(d.attachmentName,0,120) && texto(d.attachmentText,0,60000)
         && ((d.attachmentName == '' && d.attachmentText == '') || (d.attachmentName.matches('.*[.](md|txt|MD|TXT)$') && d.attachmentText.size() > 0))
         && texto(d.authorName,1,100) && texto(d.authorId,1,128)
         && d.status in ['Pendiente','Aprobado','Rechazado'] && d.created is timestamp && d.updated is timestamp
@@ -108,6 +108,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewNote','reviewerId','updated','examType','examPc','examCycle'])
         && request.resource.data.reviewerId == request.auth.uid && request.resource.data.updated == request.time
         && revisionPublicacion(id,request.resource.data);
+      allow delete: if admin();
     }
     // Publicación académica: copia mínima del aporte aprobado, sin UID ni notas privadas.
     function publicable(s) { return s in ['articulos','ejercicios','examenes']; }
@@ -139,20 +140,32 @@ service cloud.firestore {
         : (!existsAfter(rutaPub(id)) && !existsAfter(rutaContenido(id))));
     }
     function accesoPublicacion(s) { return s in ['articulos','ejercicios'] || (s == 'examenes' && miembro()); }
-    match /publicaciones/{id} {
-      allow get, list: if accesoPublicacion(resource.data.section);
-      allow create, update: if admin() && metaCoincide(request.resource.data,getAfter(rutaAporte(id)).data)
+    function metaValida(p) {
+      return p.keys().hasAll(['section','unit','title','authorName','examType','examPc','examCycle','published'])
+        && p.keys().hasOnly(['section','unit','title','authorName','examType','examPc','examCycle','published'])
+        && publicable(p.section) && p.unit in ['unidad1','unidad8','unidad3','unidad4','unidad5','unidad6','unidad7']
+        && texto(p.title,3,100) && texto(p.authorName,1,100) && p.published == request.time
+        && ((p.section == 'examenes' && examenValido(p)) || (p.section != 'examenes' && p.examType == '' && p.examPc == null && p.examCycle == ''));
+    }
+    function cuerpoValido(c) { return c.keys().hasOnly(['markdown']) && texto(c.markdown,1,60000); }
+    function nuevaPublicacion(id) {
+      return metaCoincide(getAfter(rutaPub(id)).data,getAfter(rutaAporte(id)).data)
         && getAfter(rutaAporte(id)).data.updated == request.time
         && contenidoCoincide(getAfter(rutaContenido(id)).data,getAfter(rutaAporte(id)).data);
-      allow delete: if admin() && getAfter(rutaAporte(id)).data.status != 'Aprobado'
-        && getAfter(rutaAporte(id)).data.updated == request.time && !existsAfter(rutaContenido(id));
+    }
+    match /publicaciones/{id} {
+      allow get, list: if accesoPublicacion(resource.data.section);
+      allow create: if admin() && metaValida(request.resource.data) && nuevaPublicacion(id);
+      allow update: if admin() && metaValida(request.resource.data)
+        && request.resource.data.section == resource.data.section && request.resource.data.authorName == resource.data.authorName
+        && cuerpoValido(getAfter(rutaContenido(id)).data);
+      allow delete: if admin() && !existsAfter(rutaContenido(id));
       match /contenido/texto {
         allow get: if accesoPublicacion(get(rutaPub(id)).data.section);
-        allow create, update: if admin() && getAfter(rutaAporte(id)).data.updated == request.time
-          && metaCoincide(getAfter(rutaPub(id)).data,getAfter(rutaAporte(id)).data)
-          && contenidoCoincide(request.resource.data,getAfter(rutaAporte(id)).data);
-        allow delete: if admin() && getAfter(rutaAporte(id)).data.status != 'Aprobado'
-          && getAfter(rutaAporte(id)).data.updated == request.time && !existsAfter(rutaPub(id));
+        allow create: if admin() && cuerpoValido(request.resource.data) && nuevaPublicacion(id);
+        allow update: if admin() && cuerpoValido(request.resource.data)
+          && metaValida(getAfter(rutaPub(id)).data);
+        allow delete: if admin() && !existsAfter(rutaPub(id));
       }
     }
     match /{document=**} {

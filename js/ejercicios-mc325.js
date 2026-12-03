@@ -78,6 +78,7 @@
         <div class="ex-meta">${escapar(e.autor||'Sin autor')}${formatoFecha(e.fecha)?` · ${formatoFecha(e.fecha)}`:''}</div>
       </div>
       <div class="ex-card-actions">
+        ${e.publicacionId?MC325Publicaciones.botones(e):''}
         ${estado.admin&&!e.publicacionId?`<div class="ex-mover-ejercicio" role="group" aria-label="Cambiar el orden de ${titulo}">
           <button class="ex-mover-btn" type="button" data-accion="subir" data-id="${escapar(e.id)}" aria-label="Subir ${titulo}" title="Subir este ejercicio" ${indiceUnidad<=0 || bloqueadoPorBusqueda?'disabled':''}><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
           <button class="ex-mover-btn" type="button" data-accion="bajar" data-id="${escapar(e.id)}" aria-label="Bajar ${titulo}" title="Bajar este ejercicio" ${indiceUnidad>=totalUnidad-1 || bloqueadoPorBusqueda?'disabled':''}><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
@@ -372,7 +373,7 @@
     contenedor.replaceChildren();
     if(!window.marked || !window.DOMPurify) {const pre=document.createElement('pre');pre.textContent=md;contenedor.appendChild(pre);if(typeof alPrepararDom==='function')alPrepararDom();return;}
     const bloquesTikz=[];const bloques=[];const lineas=[];
-    let preparado=String(md).replace(/<script\s+type=["']text\/tikz["']([^>]*)>([\s\S]*?)<\/script>/gi,(_match,attrs,codigoTikz)=>{
+    let preparado=String(md).replace(/<script\s+type=["']text\/tikz["']([^>]*)>([\s\S]*?)<\/script\s*>/gi,(_match,attrs,codigoTikz)=>{
       const claseReal=/\bdata-real\b/i.test(attrs)?' tikz-real':'';
       const codigoLimpio=codigoTikz
         .replace(/^[ \t]*%.*$/gm,'')
@@ -383,7 +384,7 @@
         .replace(/\$\\val\$/g,'\\val')
         .replace(/\$([^$]+)\$/g,(_,formulaTikz)=>'$'+formulaTikz.replace(/(\d)\.(\d)/g,'$1\\mbox{.}$2').replace(/\//g,'\\mbox{/}')+'$')
         .trim();
-      const idx=bloquesTikz.push(codigoLimpio)-1;
+      const idx=bloquesTikz.push(nube?codigoTikz:codigoLimpio)-1;
       return `\n\n<div class="tikz-figure${claseReal}" data-ex-tikz="${idx}"></div>\n\n`;
     });
     preparado=preparado.replace(/\$\$([\s\S]+?)\$\$/g,(_match,tex)=>{
@@ -415,17 +416,18 @@
       }).catch(console.warn);
     }
     contenedor.querySelectorAll('[data-ex-tikz]').forEach(el=>{
-      if(nube){el.remove();return;}
+      
       const idx=Number(el.dataset.exTikz);
       el.removeAttribute('data-ex-tikz');
       const codigo=bloquesTikz[idx];
       if(!codigo)return;
+      if(nube){MC325Publicaciones.tikz(el,codigo);return;}
       const scriptTikz=document.createElement('script');
       scriptTikz.type='text/tikz';
       scriptTikz.textContent=codigo;
       el.appendChild(scriptTikz);
     });
-    if(bloquesTikz.length>0 && typeof window.onload==='function'){
+    if(!nube && bloquesTikz.length>0 && typeof window.onload==='function'){
       setTimeout(()=>{ window.onload(); },60);
     }
   }
@@ -556,6 +558,7 @@
   function delegarClick(ev) {
     const el=ev.target.closest('[data-accion]');if(!el)return;
     const {accion,id}=el.dataset;
+    if(accion==='cloud-editar'||accion==='cloud-eliminar'){const e=estado.ejercicios.find(x=>String(x.id)===String(id));if(e?.publicacionId)MC325Publicaciones.gestionar(e,accion==='cloud-eliminar');return;}
     if(accion==='leer')abrirLector(id);
     else if(accion==='enunciado') {
       const e=estado.ejercicios.find(x=>String(x.id)===String(id));
@@ -567,8 +570,6 @@
   }
   async function iniciar(){
     $('ex-btn-docente').addEventListener('click',alternarAdmin);
-    $('ex-btn-publicar').addEventListener('click',()=>abrirEditor('estudiante'));
-    $('ex-btn-clase').addEventListener('click',()=>abrirEditor('clase'));
     $('ex-editor-cerrar').addEventListener('click',cerrarEditor);
     $('ex-cancelar').addEventListener('click',cerrarEditor);
     $('ex-formato').addEventListener('change',alternarFormato);
