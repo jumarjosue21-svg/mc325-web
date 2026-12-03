@@ -11,6 +11,7 @@
 <!-- CONFIGURACIÓN DE MATHJAX -->
     <script>
         window.MathJax = {
+            loader: {load: ['ui/safe']},
             output: { font: 'mathjax-newcm' },
             options: { enableExplorerHelp: false },
             tex: {
@@ -26,6 +27,7 @@
     <!-- LIBRERÍAS EXTERNAS -->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-svg-nofont.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
     <script src="js/datos-mc325.js?v=20261122-capitulos"></script>
     <script src="js/tablas-placas-carrusel.js?v=20261122-restauracion2" defer></script>
     <script src="js/ejercicios-datos.js"></script>
@@ -528,7 +530,7 @@
         }
         .sidebar, .content-area { overscroll-behavior: contain; }
     </style>
-<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261202-auth3" defer></script></head>
+<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-pub1" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-pub1"></script></head>
 <body data-mc325-page="materiales">
     <!-- BARRA SUPERIOR -->
     <header class="navbar mc325-topbar">
@@ -849,10 +851,11 @@
                 renderizarUnidades();
                 renderizarArticulos();
                 await renderizarPDFs();
+                await MC325Publicaciones.observar('articulos', items=>{articulosNube=items;renderizarArticulos();});
                 // Entrada directa desde la solución de un ejercicio. Solo abre
                 // artículos realmente presentes; no modifica el orden editorial.
                 const articuloSolicitado = new URLSearchParams(window.location.search).get('articulo');
-                if (articuloSolicitado && articulosGuardados.some(a => String(a.id) === articuloSolicitado)) {
+                if (articuloSolicitado && todosArticulos().some(a => String(a.id) === articuloSolicitado)) {
                     await abrirVistaLectura(articuloSolicitado, new URLSearchParams(location.search).get('capitulo'), new URLSearchParams(location.search).get('apartado'), false);
                 }
             } catch (error) {
@@ -972,7 +975,7 @@
                     }
                     fila.append(nuevoBotonPDF('Eliminar','fa-solid fa-trash',()=>{
                         if(!esModoDocenteActivo())return;
-                        if(articulosGuardados.some(a=>a.unidad===u.id)||documentosGuardados.some(d=>d.ubicacion===u.id)){
+                        if(todosArticulos().some(a=>a.unidad===u.id)||documentosGuardados.some(d=>d.ubicacion===u.id)){
                             alert('Esta unidad contiene artículos o PDFs. Mueve esos materiales a otra unidad antes de eliminarla.');return;
                         }
                         if(!confirm('¿Eliminar la unidad «'+u.nombre+'»?'))return;
@@ -1010,6 +1013,8 @@
         }
 
         let articulosGuardados = [];
+        let articulosNube = [];
+        const todosArticulos = () => [...articulosGuardados, ...articulosNube];
         let documentosGuardados = [];
         let materialesListos = false;
         function escaparHTMLMaterial(valor) {
@@ -1068,8 +1073,8 @@
         // Los contenidos previos SIN "orden" mantienen el aspecto original: WEB primero,
         // documentos después (más recientes primero). Las nuevas entradas van al final
         // de una unidad que ya fue ordenada manualmente.
-        function materialesOrdenadosDe(ubicacion) {
-            const articulos = articulosGuardados.filter(a => a.unidad === ubicacion)
+        function materialesOrdenadosDe(ubicacion, incluirNube=true) {
+            const articulos = (incluirNube?todosArticulos():articulosGuardados).filter(a => a.unidad === ubicacion)
                 .map(item => ({ tipo:'articulo', item }));
             const documentos = documentosGuardados.filter(d => d.ubicacion === ubicacion)
                 .sort((a,b) => (b.fechaRegistro || 0) - (a.fechaRegistro || 0))
@@ -1088,7 +1093,7 @@
         }
         function moverMaterialEnUnidad(tipo, id, ubicacion, desplazamiento) {
             if (!esModoDocenteActivo() || !materialesListos) return;
-            const ordenados = materialesOrdenadosDe(ubicacion);
+            const ordenados = materialesOrdenadosDe(ubicacion,false);
             const actual = ordenados.findIndex(entrada => entrada.tipo === tipo && String(entrada.item.id) === String(id));
             const destino = actual + desplazamiento;
             if (actual < 0 || destino < 0 || destino >= ordenados.length) return;
@@ -1104,8 +1109,9 @@
         function controlesOrdenMaterial(tipo, id, ubicacion) {
             const contenedor = document.createElement('div');
             contenedor.className = 'mc325-mover-material';
-            const posicion = posicionMaterialEnUnidad(tipo,id,ubicacion);
-            const total = materialesOrdenadosDe(ubicacion).length;
+            const locales=materialesOrdenadosDe(ubicacion,false);
+            const posicion=locales.findIndex(e=>e.tipo===tipo&&String(e.item.id)===String(id));
+            const total=locales.length;
             for (const [paso, icono, titulo] of [
                 [-1,'fa-solid fa-arrow-up','Subir este material'],
                 [1,'fa-solid fa-arrow-down','Bajar este material']
@@ -1124,7 +1130,7 @@
 
         function renderizarArticulos() {
             for(const u of unidadesCurso()) document.getElementById('articulos-'+u.id)?.replaceChildren();
-            articulosGuardados.forEach(art=>{
+            todosArticulos().forEach(art=>{
                 const destino=document.getElementById('articulos-'+art.unidad);
                 if(!destino)return;
                 const fila=document.createElement('div'); fila.className='file-row';
@@ -1134,10 +1140,10 @@
                 const titulo=document.createElement('h4'); titulo.className='clickable-title'; titulo.textContent=art.titulo;
                 titulo.style.cssText='cursor:pointer;color:var(--uni-red-dark)';
                 titulo.addEventListener('click',()=>abrirVistaLectura(art.id));
-                const descripcion=document.createElement('p'); descripcion.textContent = art.modoLectura === 'capitulos' ? 'Artículo interactivo · ' + (art.numeroCapitulos ? art.numeroCapitulos + (art.numeroCapitulos === 1 ? ' capítulo' : ' capítulos') : 'Lectura por capítulos') : 'Artículo interactivo (Teoría)';
+                const descripcion=document.createElement('p'); descripcion.textContent = art.publicacionId ? 'Aporte aprobado · '+art.autor : art.modoLectura === 'capitulos' ? 'Artículo interactivo · ' + (art.numeroCapitulos ? art.numeroCapitulos + (art.numeroCapitulos === 1 ? ' capítulo' : ' capítulos') : 'Lectura por capítulos') : 'Artículo interactivo (Teoría)';
                 detalle.append(titulo,descripcion);
                 const acciones=document.createElement('div'); acciones.className='btn-article-actions';
-                if(esModoDocenteActivo()){
+                if(esModoDocenteActivo() && !art.publicacionId){
                     acciones.append(controlesOrdenMaterial('articulo',art.id,art.unidad));
                     acciones.append(nuevoBotonPDF('Editar','fa-solid fa-pen',()=>editarArticulo(art.id),'btn-mc325-inline'));
                     acciones.append(nuevoBotonPDF('Eliminar','fa-solid fa-trash',()=>borrarArticulo(art.id),'btn-mc325-inline'));
@@ -1781,7 +1787,7 @@ capitulos.forEach((c,i) => {
         });
         async function abrirVistaLectura(idArticulo, capitulo = null, apartado = null, registrar = true) {
             const versionActual = ++versionLectura;
-            const articulo = articulosGuardados.find(a => String(a.id) === String(idArticulo));
+            const articulo = todosArticulos().find(a => String(a.id) === String(idArticulo));
             if (!articulo) return;
 
             document.getElementById('lectura-titulo').innerText = articulo.titulo;
@@ -1789,7 +1795,8 @@ capitulos.forEach((c,i) => {
             lecturaMeta.innerHTML = '<i class="fa-solid fa-folder-open"></i> ';
             lecturaMeta.appendChild(document.createTextNode(nombreUnidad(articulo.unidad)));
 
-            let contenidoCrudo = cacheLectura?.articulo === articulo ? cacheLectura.contenido : articulo.contenido;
+            let contenidoCrudo = !articulo.publicacionId && cacheLectura?.articulo === articulo ? cacheLectura.contenido : articulo.contenido;
+            if(articulo.publicacionId){try{contenidoCrudo=await MC325Publicaciones.leer(articulo);}catch(error){alert(error.message);return;}}
             if (contenidoCrudo === undefined && articulo.ruta) {
                 try {
                     const respuesta = await fetch(articulo.ruta, {cache:'no-store'});
@@ -1859,7 +1866,11 @@ capitulos.forEach((c,i) => {
 
             const lector = document.getElementById('lectura-contenido');
             if (window.MathJax && typeof MathJax.typesetClear === 'function') MathJax.typesetClear([lector]);
-            lector.innerHTML = marked.parse(contenidoCrudo);
+            if(articulo.publicacionId){
+                if(!window.DOMPurify){lector.textContent='No se pudo cargar la protección de contenido. Recarga la página.';return;}
+                lector.innerHTML=DOMPurify.sanitize(marked.parse(contenidoCrudo),{USE_PROFILES:{html:true},FORBID_TAGS:['script','style','iframe','object','embed','form','input','button'],FORBID_ATTR:['style','id','name'],ADD_ATTR:['data-math-block']});
+                lector.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});
+            }else lector.innerHTML = marked.parse(contenidoCrudo);
 
             // 4. Insertar fórmulas de bloque como TEXTO para que MathJax las interprete.
             lector.querySelectorAll('[data-math-block]').forEach(function (bloque) {
@@ -1966,6 +1977,7 @@ capitulos.forEach((c,i) => {
 
             // 9. Montar los nodos <script type="text/tikz"> y despertar el motor de TikZJax.
             lector.querySelectorAll('[data-tikz-block]').forEach(function (contenedorTikz) {
+                if(articulo.publicacionId){contenedorTikz.remove();return;}
                 const indice = Number(contenedorTikz.dataset.tikzBlock);
                 contenedorTikz.removeAttribute('data-tikz-block');
                 const bloque = bloquesTikz[indice];

@@ -7,7 +7,7 @@
   const D = window.MC325EjerciciosDatos;
   const $ = id => document.getElementById(id);
   const estado = {
-    publicados: [], unidades: [], ejercicios: [], admin: false,
+    publicados: [], nube: [], unidades: [], ejercicios: [], admin: false,
     editorRol: null, editandoId: null, seleccionadoId: null,
     modalUrl: null, modalReturnFocus: null, bodyOverflow: null,
     recorridoDesdeCurso: false, lecturaVersion: 0
@@ -61,7 +61,7 @@
     }
     document.querySelector('.content-area').scrollTo?.({top:0,behavior:vista==='lector'?'instant':'smooth'});
   }
-  function actualizar() { estado.ejercicios=D.combinar(estado.publicados); renderizar(); }
+  function actualizar() { estado.ejercicios=[...D.combinar(estado.publicados),...estado.nube]; renderizar(); }
   function crearCard(e, indiceUnidad, totalUnidad, bloqueadoPorBusqueda=false) {
     const esWeb=e.formato==='web';
     const icono=esWeb?'fa-book-open':'fa-file-pdf';
@@ -78,7 +78,7 @@
         <div class="ex-meta">${escapar(e.autor||'Sin autor')}${formatoFecha(e.fecha)?` · ${formatoFecha(e.fecha)}`:''}</div>
       </div>
       <div class="ex-card-actions">
-        ${estado.admin?`<div class="ex-mover-ejercicio" role="group" aria-label="Cambiar el orden de ${titulo}">
+        ${estado.admin&&!e.publicacionId?`<div class="ex-mover-ejercicio" role="group" aria-label="Cambiar el orden de ${titulo}">
           <button class="ex-mover-btn" type="button" data-accion="subir" data-id="${escapar(e.id)}" aria-label="Subir ${titulo}" title="Subir este ejercicio" ${indiceUnidad<=0 || bloqueadoPorBusqueda?'disabled':''}><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
           <button class="ex-mover-btn" type="button" data-accion="bajar" data-id="${escapar(e.id)}" aria-label="Bajar ${titulo}" title="Bajar este ejercicio" ${indiceUnidad>=totalUnidad-1 || bloqueadoPorBusqueda?'disabled':''}><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
         </div><button class="ex-btn ex-btn-subtle ex-btn-mini" type="button" data-accion="editar" data-id="${escapar(e.id)}" title="Editar ejercicio"><i class="fa-solid fa-pen"></i> Editar</button><button class="ex-btn ex-btn-danger ex-btn-mini" type="button" data-accion="borrar" data-id="${escapar(e.id)}" title="Eliminar ejercicio"><i class="fa-solid fa-trash"></i></button>`:''}
@@ -114,12 +114,12 @@
   function moverEjercicio(id, desplazamiento) {
     if(!estado.admin || ![-1,1].includes(desplazamiento))return;
     const ejercicio=estado.ejercicios.find(e=>String(e.id)===String(id));
-    if(!ejercicio)return;
+    if(!ejercicio||ejercicio.publicacionId)return;
     if($('ex-buscar').value.trim()) {
       setEstado('Limpia la búsqueda antes de cambiar el orden de los ejercicios.',true);
       return;
     }
-    const grupo=estado.ejercicios.filter(e=>e.unidad===ejercicio.unidad).sort(compararOrdenEditorial);
+    const grupo=estado.ejercicios.filter(e=>e.unidad===ejercicio.unidad&&!e.publicacionId).sort(compararOrdenEditorial);
     const actual=grupo.findIndex(e=>String(e.id)===String(id));
     const destino=actual+desplazamiento;
     if(actual<0 || destino<0 || destino>=grupo.length)return;
@@ -211,7 +211,7 @@
     const ids=unidadesEnOrden(arr);
     const buscando=Boolean($('ex-buscar').value.trim()) || $('ex-orden').value!=='personalizado';
     contenedor.innerHTML=ids.map(id=>{
-      const grupoCompleto=estado.ejercicios.filter(e=>e.unidad===id).sort(compararOrdenEditorial);
+      const grupoCompleto=estado.ejercicios.filter(e=>e.unidad===id&&!e.publicacionId).sort(compararOrdenEditorial);
       const posiciones=new Map(grupoCompleto.map((e,i)=>[String(e.id),i]));
       return `<div class="ex-unit-head">${escapar(nombreUnidad(id))}</div>${arr.filter(e=>e.unidad===id)
         .map(e=>crearCard(e,posiciones.get(String(e.id)),grupoCompleto.length,buscando)).join('')}`;
@@ -277,7 +277,7 @@
   }
   async function editar(id) {
     if (!estado.admin) return;
-    const e=estado.ejercicios.find(x=>String(x.id)===String(id));if(!e)return;
+    const e=estado.ejercicios.find(x=>String(x.id)===String(id));if(!e||e.publicacionId)return;
     abrirEditor(e.origen);
     estado.editandoId=e.id;
     $('ex-editor-titulo').textContent=`Editar ejercicio: ${e.titulo}`;
@@ -365,10 +365,10 @@
   function borrar(id) {
     if (!estado.admin) return;
     const e=estado.ejercicios.find(x=>String(x.id)===String(id));
-    if(!e || !confirm(`¿Retirar el ejercicio «${e.titulo}»? Se preparará su eliminación al exportar a GitHub.`))return;
+    if(!e || e.publicacionId || !confirm(`¿Retirar el ejercicio «${e.titulo}»? Se preparará su eliminación al exportar a GitHub.`))return;
     D.eliminarCambio(id,estado.publicados); actualizar();setEstado('El ejercicio se ha retirado del borrador local. Para retirar su versión pública, exporta los cambios.');
   }
-  function renderMarkdownSegura(md, contenedor, alPrepararDom) {
+  function renderMarkdownSegura(md, contenedor, alPrepararDom, nube=false) {
     contenedor.replaceChildren();
     if(!window.marked || !window.DOMPurify) {const pre=document.createElement('pre');pre.textContent=md;contenedor.appendChild(pre);if(typeof alPrepararDom==='function')alPrepararDom();return;}
     const bloquesTikz=[];const bloques=[];const lineas=[];
@@ -391,7 +391,7 @@
     });
     preparado=preparado.replace(/\$((?:\\.|[^$\n])+?)\$/g,(_match,tex)=>`EXINLINEFORMULA${lineas.push(tex)-1}FIN`);
     const html=window.marked.parse(preparado);
-    contenedor.innerHTML=window.DOMPurify.sanitize(html,{USE_PROFILES:{html:true},ADD_ATTR:['data-ex-tikz','data-ex-math'],FORBID_TAGS:['style','script','iframe','object','embed'],FORBID_ATTR:['style']});
+    contenedor.innerHTML=window.DOMPurify.sanitize(html,{USE_PROFILES:{html:true},ADD_ATTR:['data-ex-tikz','data-ex-math'],FORBID_TAGS:['style','script','iframe','object','embed',...(nube?['form','input','button','select','textarea']:[])],FORBID_ATTR:['style',...(nube?['id','name']:[])]});
     contenedor.querySelectorAll('[data-ex-math]').forEach(el=>{
       const idx=Number(el.dataset.exMath);if(Number.isInteger(idx)&&idx>=0&&idx<bloques.length)el.textContent=`$$${bloques[idx]}$$`;
     });
@@ -415,6 +415,7 @@
       }).catch(console.warn);
     }
     contenedor.querySelectorAll('[data-ex-tikz]').forEach(el=>{
+      if(nube){el.remove();return;}
       const idx=Number(el.dataset.exTikz);
       el.removeAttribute('data-ex-tikz');
       const codigo=bloquesTikz[idx];
@@ -515,7 +516,7 @@
     $('ex-lector-meta').textContent=`${nombreUnidad(e.unidad)} · ${e.origen==='clase'?'Hecho en clase':'Aporte de estudiante'} · ${e.autor||'Sin autor'}${fechaTexto?` · ${fechaTexto}`:''}`;
     const out=$('ex-lector-contenido');out.replaceChildren();out.textContent='Cargando ejercicio...';$('ex-lector-indice').hidden=true;
     try {
-      const markdown=await D.obtenerMarkdown(e);
+      const markdown=e.publicacionId?await MC325Publicaciones.leer(e):await D.obtenerMarkdown(e);
       if (version!==estado.lecturaVersion || String(estado.seleccionadoId)!==String(e.id)) return;
       // Un único enunciado alimenta la vista previa y el lector completo.
       let contenido=markdown;
@@ -547,7 +548,7 @@
           out.prepend(seccion);
         }
         return crearIndice();
-      });
+      },!!e.publicacionId);
     } catch(err) {
       if (version===estado.lecturaVersion) out.textContent='No se pudo abrir el ejercicio: '+err.message;
     }
@@ -560,7 +561,7 @@
       const e=estado.ejercicios.find(x=>String(x.id)===String(id));
       if(e) abrirEnunciado(e);
     }
-    else if(accion==='editar')editar(id);
+    else if(accion==='editar'&&!estado.ejercicios.find(x=>String(x.id)===String(id))?.publicacionId)editar(id);
     else if(accion==='borrar')borrar(id);
     else if(accion==='subir'||accion==='bajar')moverEjercicio(id,accion==='subir'?-1:1);
   }
@@ -611,7 +612,8 @@
     try {estado.unidades=await D.obtenerUnidades();if(!estado.unidades.length)throw new Error('No hay unidades definidas.');}
     catch(err){setEstado(`No se pudieron cargar las unidades desde data/unidades.json: ${err.message}`,true);estado.unidades=[];}
     rellenarUnidades();actualizar();
-    if(estado.unidades.length)setEstado('Los materiales del repositorio están disponibles. Las nuevas aportaciones quedan como borradores locales hasta su publicación.');
+    await MC325Publicaciones.observar('ejercicios',items=>{estado.nube=items;actualizar();});
+    if(estado.unidades.length)setEstado('Material de GitHub y aportes aprobados disponibles. Las ediciones del repositorio siguen siendo borradores locales.');
     // Enlace directo desde el botón «Ejercicios del capítulo» de Materiales.
     // Usa el mismo ID para ejercicios WEB (lector) y PDF (visor modal).
     const ejercicioSolicitado=new URLSearchParams(window.location.search).get('ejercicio');

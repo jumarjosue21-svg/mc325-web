@@ -5,7 +5,7 @@
   const $=id=>document.getElementById(id);
   const TIPOS=['pc','parcial','final','sustitutorio'];
   const NOMBRES={pc:'Práctica Calificada',parcial:'Examen Parcial',final:'Examen Final',sustitutorio:'Examen Sustitutorio'};
-  const S={publicados:[],items:[],docente:false,editando:null,rol:null,ciclo:'todos',expandido:{},aporteId:null,modalUrl:null,modalFoco:null,modalOverflow:null};
+  const S={publicados:[],nube:[],items:[],docente:false,editando:null,rol:null,ciclo:'todos',expandido:{},aporteId:null,modalUrl:null,modalFoco:null,modalOverflow:null};
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const validTipo=x=>TIPOS.includes(x);
@@ -14,7 +14,7 @@
   const fechaBonita=x=>x&&!Number.isNaN(Date.parse(x))?new Date(x).toLocaleDateString('es-PE',{year:'numeric',month:'short',day:'2-digit'}):'Sin fecha';
   function mensaje(t,error=false){const b=$('em-mensaje');b.textContent=t;b.classList.toggle('em-error',error);b.hidden=!t;}
   function hayCambios(){const v=D.local();return Object.keys(v.cambios).length>0||v.eliminados.length>0;}
-  function refrescar(){S.items=D.combinar(S.publicados);render();}
+  function refrescar(){S.items=[...D.combinar(S.publicados),...S.nube];render();}
   function ordenar(a,b){
     const ao=Number.isFinite(a.orden)?a.orden:null,bo=Number.isFinite(b.orden)?b.orden:null;
     if(ao!==null&&bo!==null&&ao!==bo)return ao-bo;
@@ -69,7 +69,7 @@
       <div class="ex-card-actions em-row-actions">
         <button type="button" class="ex-btn ex-btn-mini ex-btn-preview" data-accion="enunciado" data-id="${esc(e.id)}" ${tieneEnunciado?'':'disabled title="Sin enunciado disponible"'}><i class="fa-regular ${tienePdfEnunciado?'fa-file-pdf':'fa-image'}" aria-hidden="true"></i> Enunciado</button>
         <button type="button" class="ex-btn ex-btn-mini" data-accion="solucion" data-id="${esc(e.id)}" ${esWeb||tieneDocumentoPdf?'':'disabled title="Sin documento PDF disponible"'}>${esWeb?'Leer solución':'Ver PDF'}</button>
-        ${S.docente?`<div class="em-admin-row"><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Subir posición" aria-label="Subir ${titulo}" data-accion="arriba" data-id="${esc(e.id)}" ${index===0?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Bajar posición" aria-label="Bajar ${titulo}" data-accion="abajo" data-id="${esc(e.id)}" ${index===total-1?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" data-accion="editar" data-id="${esc(e.id)}"><i class="fa-solid fa-pen"></i> Editar</button><button type="button" class="ex-btn ex-btn-danger ex-btn-mini" data-accion="eliminar" data-id="${esc(e.id)}" aria-label="Eliminar ${titulo}"><i class="fa-solid fa-trash"></i></button></div>`:''}
+        ${S.docente&&!e.publicacionId?`<div class="em-admin-row"><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Subir posición" aria-label="Subir ${titulo}" data-accion="arriba" data-id="${esc(e.id)}" ${index===0?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Bajar posición" aria-label="Bajar ${titulo}" data-accion="abajo" data-id="${esc(e.id)}" ${index===total-1?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" data-accion="editar" data-id="${esc(e.id)}"><i class="fa-solid fa-pen"></i> Editar</button><button type="button" class="ex-btn ex-btn-danger ex-btn-mini" data-accion="eliminar" data-id="${esc(e.id)}" aria-label="Eliminar ${titulo}"><i class="fa-solid fa-trash"></i></button></div>`:''}
       </div>`;
     return div;
   }
@@ -216,13 +216,13 @@
   }
   function mover(id,delta){
     if(!S.docente)return;
-    const e=S.items.find(x=>x.id===id);if(!e)return;
+    const e=S.items.find(x=>x.id===id);if(!e||e.publicacionId)return;
     // Se reordena únicamente dentro de la sección y los filtros visibles.
-    const grupo=gruposVisibles()[e.tipo],i=grupo.findIndex(x=>x.id===id),j=i+delta;
+    const grupo=gruposVisibles()[e.tipo].filter(x=>!x.publicacionId),i=grupo.findIndex(x=>x.id===id),j=i+delta;
     if(i<0||j<0||j>=grupo.length)return;
     [grupo[i],grupo[j]]=[grupo[j],grupo[i]];
     // Posiciones persistentes a nivel de sección; no se eliminan registros al filtrar.
-    const global=S.items.filter(x=>x.tipo===e.tipo).sort(ordenar);
+    const global=S.items.filter(x=>x.tipo===e.tipo&&!x.publicacionId).sort(ordenar);
     const posiciones=grupo.map(x=>global.findIndex(y=>y.id===x.id));
     const nuevos=[...global];posiciones.sort((a,b)=>a-b).forEach((pos,k)=>{nuevos[pos]=grupo[k];});
     try{nuevos.forEach((x,k)=>D.guardar({...x,orden:k},S.publicados));refrescar();mensaje('Orden actualizado como borrador. Se publicará al exportar el ZIP.');}
@@ -230,7 +230,7 @@
   }
   function borrar(id){
     if(!S.docente)return;
-    const e=S.items.find(x=>x.id===id);if(!e||!confirm(`¿Eliminar «${e.titulo}» del catálogo?`))return;
+    const e=S.items.find(x=>x.id===id);if(!e||e.publicacionId||!confirm(`¿Eliminar «${e.titulo}» del catálogo?`))return;
     D.eliminar(id,S.publicados);refrescar();mensaje('Examen eliminado del borrador. El catálogo público no cambia hasta publicar.');
   }
   async function abrirDocumento(e,tipo){
@@ -267,7 +267,7 @@
         .replace(/\//g,'\\mbox{/}')+'$')
       .trim();
   }
-  function renderMarkdown(md,contenedor){
+  function renderMarkdown(md,contenedor,nube=false){
     contenedor.replaceChildren();
     if(!window.marked||!window.DOMPurify){
       const p=document.createElement('pre');p.textContent=md;contenedor.appendChild(p);return;
@@ -284,7 +284,7 @@
     raw=raw.replace(/\$((?:\\.|[^$\n])+?)\$/g,(_,tex)=>`EMINLINEFORMULA${inline.push(tex)-1}FIN`);
     contenedor.innerHTML=window.DOMPurify.sanitize(window.marked.parse(raw),{
       USE_PROFILES:{html:true},ADD_ATTR:['data-em-math','data-em-tikz'],
-      FORBID_TAGS:['script','iframe','object','embed','style'],FORBID_ATTR:['style']
+      FORBID_TAGS:['script','iframe','object','embed','style',...(nube?['form','input','button','select','textarea']:[])],FORBID_ATTR:['style',...(nube?['id','name']:[])]
     });
     contenedor.querySelectorAll('[data-em-math]').forEach(el=>{
       el.textContent=`$$${bloques[Number(el.dataset.emMath)]}$$`;
@@ -307,6 +307,7 @@
     // Reconstruimos exclusivamente scripts inertes de tipo text/tikz,
     // sin volver a introducir HTML arbitrario de los aportantes.
     contenedor.querySelectorAll('[data-em-tikz]').forEach(figure=>{
+      if(nube){figure.remove();return;}
       const i=Number(figure.getAttribute('data-em-tikz'));
       figure.removeAttribute('data-em-tikz');
       if(!dibujos[i])return;
@@ -386,10 +387,10 @@
     $('em-nav-web').hidden=true;
     vecinoWebAnterior=null;vecinoWebSiguiente=null;
     try{
-      const markdown=await D.markdown(e);
+      const markdown=e.publicacionId?await MC325Publicaciones.leer(e):await D.markdown(e);
       // Evita que una respuesta antigua reemplace un examen abierto después.
       if(solicitud!==solicitudLecturaWeb)return;
-      renderMarkdown(markdown,out);
+      renderMarkdown(markdown,out,!!e.publicacionId);
       crearIndice();
       actualizarNavegacionWeb(e);
       if(window.MathJax?.typesetPromise && !$('em-lector-indice').hidden){
@@ -525,7 +526,7 @@
       const a=b.dataset.accion;
       if(a==='enunciado')abrirDocumento(e,'enunciado');
       if(a==='solucion')e.formato==='web'?abrirSolucionWeb(e):abrirDocumento(e,'solucion');
-      if(a==='editar')abrirEditor('docente',e);
+      if(a==='editar'&&!e.publicacionId)abrirEditor('docente',e);
       if(a==='eliminar')borrar(e.id);
       if(a==='arriba'||a==='abajo')mover(e.id,a==='arriba'?-1:1);
     });
@@ -537,6 +538,7 @@
       if(conflict)mensaje('Atención: el repositorio cambió desde que se creó este borrador. No prepares una publicación hasta conciliar los datos.',true);
       else if(hayCambios())mensaje('Hay exámenes o cambios guardados solo en este navegador. No aparecen en GitHub Pages para otros visitantes.');
     }catch(err){S.publicados=[];refrescar();mensaje('No se pudo cargar data/examenes.json: '+err.message+'. Abre el proyecto con Live Server.',true);}
+    await MC325Publicaciones.observar('examenes',items=>{S.nube=items;refrescar();});
     proximo();
   }
   document.addEventListener('DOMContentLoaded',iniciar);
