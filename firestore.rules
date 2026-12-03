@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verificado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function admin() {
+      return verificado() && exists(/databases/$(database)/documents/roles/$(request.auth.uid)) && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role == 'admin';
+    }
+    function miembro() {
+      return verificado() && (request.auth.token.email.matches('.*@uni[.]pe$') || admin());
+    }
+    match /calendario/curso {
+      allow get: if miembro();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['items', 'actualizado'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 500
+        && request.resource.data.actualizado == request.time;
+    }
+    match /diagnostico/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /roles/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid
+                 && request.auth.token.email_verified == true;
+    }
+    // Foro público para lectura, escritura autenticada y moderación por UID.
+    function epoca() { return timestamp.date(1970, 1, 1); }
+    function activo(d) { return d.actualizada > epoca(); }
+    function propio(d) { return request.auth != null && d.autorId == request.auth.uid; }
+    function texto(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function imagenValida(v) { return v == null || (v is string && v.size() <= 120000 && v.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+')); }
+    function datosMensaje(d, min) { return texto(d.autor, 2, 45) && texto(d.cuerpo, min, 8000) && imagenValida(d.imagen); }
+    function datosConsulta(d) {
+      return d.keys().hasAll(['unidad','titulo','cuerpo','imagen','autor','autorId','creada','actualizada','resuelta','cantidad','cambio'])
+        && d.keys().hasOnly(['unidad','titulo','cuerpo','imagen','autor','autorId','creada','actualizada','resuelta','cantidad','cambio'])
+        && datosMensaje(d,15) && texto(d.unidad,1,60) && texto(d.titulo,6,150)
+        && d.creada is timestamp && d.actualizada is timestamp && d.resuelta is bool
+        && d.cantidad is int && d.cantidad >= 0 && d.cantidad <= 100 && texto(d.cambio,0,100);
+    }
+    function datosRespuesta(d) {
+      return d.keys().hasAll(['autor','autorId','cuerpo','imagen','creada','editada'])
+        && d.keys().hasOnly(['autor','autorId','cuerpo','imagen','creada','editada'])
+        && datosMensaje(d,2) && d.creada is timestamp && d.editada is timestamp;
+    }
+    function rutaHilo(h) { return /databases/$(database)/documents/foro/$(h); }
+    function rutaRespuesta(h,r) { return /databases/$(database)/documents/foro/$(h)/respuestas/$(r); }
+    function deltaValido(h) {
+      let nuevo = request.resource.data;
+      return texto(nuevo.cambio,1,100) && nuevo.cambio.matches('[A-Za-z0-9]+')
+        && nuevo.diff(resource.data).affectedKeys().hasOnly(['cantidad','cambio','actualizada'])
+        && nuevo.actualizada == request.time
+        && cambioExiste(h,nuevo.cambio,nuevo.cantidad-resource.data.cantidad);
+    }
+    function cambioExiste(h,r,delta) {
+      let ruta = rutaRespuesta(h,r);
+      return (delta == 1 && !exists(ruta) && existsAfter(ruta)) || (delta == -1 && exists(ruta) && !existsAfter(ruta));
+    }
+    function padreDelta(h,r,delta) {
+      let antes = get(rutaHilo(h)).data;
+      let despues = getAfter(rutaHilo(h)).data;
+      return activo(antes) && activo(despues) && despues.cambio == r
+        && despues.cantidad == antes.cantidad + delta && despues.actualizada == request.time;
+    }
+    match /foro/{h} {
+      allow get: if activo(resource.data);
+      allow list: if activo(resource.data) && request.query.limit <= 50;
+      allow create: if miembro() && propio(request.resource.data) && datosConsulta(request.resource.data)
+        && request.resource.data.creada == request.time && request.resource.data.actualizada == request.time
+        && request.resource.data.cantidad == 0 && request.resource.data.cambio == '' && request.resource.data.resuelta == false;
+      allow update: if miembro() && activo(resource.data) && datosConsulta(request.resource.data) && (
+        deltaValido(h) || (propio(resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['titulo','cuerpo','unidad','autor','imagen','actualizada']) && request.resource.data.actualizada == request.time)
+        || ((propio(resource.data) || admin()) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resuelta','actualizada']) && request.resource.data.actualizada == request.time)
+        || ((propio(resource.data) || admin()) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['actualizada']) && request.resource.data.actualizada == epoca()));
+      // La eliminación lógica mantiene inaccesibles las respuestas y evita reutilizar IDs.
+      match /respuestas/{r} {
+        allow get: if activo(get(rutaHilo(h)).data);
+        allow list: if activo(get(rutaHilo(h)).data) && request.query.limit <= 100;
+        allow create: if miembro() && propio(request.resource.data) && datosRespuesta(request.resource.data)
+          && request.resource.data.creada == request.time && request.resource.data.editada == request.time && padreDelta(h,r,1);
+        allow update: if miembro() && activo(get(rutaHilo(h)).data) && propio(resource.data) && datosRespuesta(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['autor','cuerpo','imagen','editada']) && request.resource.data.editada == request.time;
+        allow delete: if miembro() && (propio(resource.data) || admin()) && padreDelta(h,r,-1);
+      }
+    }
+    // Aportes privados: el autor envía, el equipo docente revisa.
+    function aporteValido(d) {
+      return d.keys().hasAll(['title','section','unit','description','attachmentName','attachmentText','authorId','authorName','status','created','updated','reviewNote','reviewerId'])
+        && d.keys().hasOnly(['title','section','unit','description','attachmentName','attachmentText','authorId','authorName','status','created','updated','reviewNote','reviewerId'])
+        && texto(d.title,3,100) && d.section in ['articulos','ejercicios','examenes','apuntes','recursos']
+        && d.unit in ['unidad1','unidad3','unidad4','unidad5','unidad6','unidad7']
+        && texto(d.description,1,20000) && texto(d.attachmentName,0,120) && texto(d.attachmentText,0,60000)
+        && ((d.attachmentName == '' && d.attachmentText == '') || (d.attachmentName.matches('.*[.](md|txt|MD|TXT)$') && d.attachmentText.size() > 0))
+        && texto(d.authorName,1,100) && texto(d.authorId,1,128)
+        && d.status in ['Pendiente','Aprobado','Rechazado'] && d.created is timestamp && d.updated is timestamp
+        && texto(d.reviewNote,0,2000) && texto(d.reviewerId,0,128);
+    }
+    match /aportes/{id} {
+      allow get: if admin() || (miembro() && resource.data.authorId == request.auth.uid);
+      allow list: if request.query.limit <= 100 && (admin() || (miembro() && resource.data.authorId == request.auth.uid));
+      allow create: if miembro() && aporteValido(request.resource.data)
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.status == 'Pendiente' && request.resource.data.reviewNote == '' && request.resource.data.reviewerId == ''
+        && request.resource.data.created == request.time && request.resource.data.updated == request.time;
+      allow update: if admin() && aporteValido(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewNote','reviewerId','updated'])
+        && request.resource.data.reviewerId == request.auth.uid && request.resource.data.updated == request.time;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

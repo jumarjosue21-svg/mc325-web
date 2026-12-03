@@ -12,7 +12,7 @@
     <!-- Modo oscuro persistente: se aplica antes de pintar la página. -->
     <script src="js/tema-mc325.js?v=20261115-02"></script>
     <link rel="stylesheet" href="modo-oscuro.css?v=20261115-05">
-<link rel="stylesheet" href="acceso-mc325.css?v=integracion1"><script src="js/acceso-mc325.js?v=integracion1" defer></script></head>
+<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261202-auth3" defer></script></head>
 <body data-mc325-page="calendario">
     <!-- BARRA SUPERIOR -->
     <header class="navbar mc325-topbar">
@@ -42,6 +42,11 @@
                 </button>
             </div>
 
+            <p id="calendario-estado" role="status" aria-live="polite" style="color:var(--text-main);margin:0 0 14px;">Conectando con el calendario compartido…</p>
+            <div class="mc325-admin-only" style="margin-bottom:14px;">
+                <button type="button" id="calendario-importar" class="btn-download-dark" hidden disabled>Importar eventos publicados en GitHub</button>
+                <button type="button" id="calendario-respaldo" class="btn-download-dark" hidden>Descargar borrador local anterior</button>
+            </div>
             <!-- VISTA NORMAL: CALENDARIO MENSUAL Y PANELES (2 COLUMNAS) -->
             <div id="vista-calendario" style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
                 
@@ -88,7 +93,7 @@
             </div>
 
             <!-- PANEL DE ADMINISTRADOR (Oculto por defecto) -->
-            <div id="admin-panel" style="display: none;">
+            <div id="admin-panel" class="mc325-admin-only" style="display: none;">
                 <!-- Formulario de ingreso -->
                 <div style="background: #fdf5f5; padding: 20px; border-radius: 8px; border: 1px solid #fadbd8; margin-bottom: 20px;">
                     <h4 id="form-evento-titulo" style="color: var(--uni-red-dark); margin-bottom: 15px;">Añadir Nuevo Evento</h4>
@@ -109,7 +114,7 @@
                         </div>
                         <div style="display: flex; flex-direction: column; flex: 2; min-width: 250px;">
                             <label style="font-size: 0.85rem; font-weight: bold; margin-bottom: 5px;">Título del Evento:</label>
-                            <input type="text" id="event-title" placeholder="Ej. Examen Parcial II" required style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            <input type="text" id="event-title" maxlength="160" placeholder="Ej. Examen Parcial II" required style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
                         </div>
                         
                         <div style="width: 100%; height: 0;"></div> <!-- Salto de línea visual -->
@@ -138,10 +143,7 @@
                     </form>
                 </div>
 
-                <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:5px 0 22px;padding:12px 14px;background:#fff;border:1px solid #ead3d0;border-radius:6px;">
-                    <p style="font-size:.83rem;color:#6e4d49;margin:0;">Las modificaciones son borradores locales hasta publicar los archivos en GitHub.</p>
-                    <a href="publicar-cambios.html" class="btn-download-dark" style="text-decoration:none;padding:9px 14px;"><i class="fa-solid fa-file-export"></i> Preparar publicación</a>
-                </div>
+                <p style="font-size:.85rem;color:var(--text-main);margin:5px 0 22px;">Los eventos se guardan en Firebase y se sincronizan entre dispositivos. No requieren exportar un ZIP ni hacer Commit o Push.</p>
                 <!-- Lista de tarjetas para gestionar -->
                 <h3 style="margin-bottom: 15px; color: var(--text-main);">Gestión de Eventos</h3>
                 <div id="calendar-list" style="display: flex; flex-direction: column; gap: 15px;">
@@ -217,11 +219,30 @@
             return fecha;
         }
 
-        // Fuente pública: data/eventos.json. Las ediciones quedan en un borrador
-        // separado hasta generar y subir el paquete de publicación a GitHub.
-        let eventosGuardados = [];
-        function guardarEventos() {
-            MC325Datos.guardar('eventos', eventosGuardados);
+        // Firebase es la única fuente editable; el JSON original se conserva como semilla.
+        let eventosGuardados = [], servicio = null, semilla = [], inicializado = false, conectado = false, ocupado = false, originalEdicion = null;
+        const estadoCalendario = texto => { document.getElementById('calendario-estado').textContent = texto; };
+        const esAdmin = () => document.documentElement.dataset.mc325Role === 'admin';
+        function decorar(evento) {
+            const color = coloresEvento[evento.tipo] || coloresEvento.examen;
+            return {...evento,backgroundColor:color.bg,borderColor:color.border,textColor:color.text};
+        }
+        function controlesCalendario() {
+            document.getElementById('calendario-importar').hidden = inicializado || !conectado;
+            document.getElementById('calendario-importar').disabled = ocupado || !conectado || inicializado;
+            document.getElementById('btn-guardar-evento').disabled = ocupado || !conectado || !inicializado;
+        }
+        function refrescarEventos(items) {
+            eventosGuardados = items.map(decorar);
+            if(calendario) { calendario.getEventSources().forEach(f=>f.remove()); calendario.removeAllEvents(); calendario.addEventSource(eventosGuardados); }
+            renderizarListaAdmin(); renderizarProximasActividades();
+        }
+        async function escribir(accion, evento, anterior) {
+            if(!esAdmin() || !inicializado || !conectado || ocupado) { alert('Se necesita una conexión activa y permisos de administrador.'); return false; }
+            ocupado=true; controlesCalendario();
+            try { const items=await servicio.cambiar(accion,evento,anterior); refrescarEventos(items); return true; }
+            catch(error) { console.error(error); alert('No se pudo guardar: '+error.message); return false; }
+            finally { ocupado=false; controlesCalendario(); }
         }
 
         // Para una tarea se pide solo hora límite. Los feriados SIEMPRE
@@ -260,7 +281,9 @@
                 alert('No se encontró el evento que deseas editar.');
                 return;
             }
+            if (!esAdmin() || !inicializado || !conectado || ocupado) return;
             idEventoEnEdicion = String(evento.id);
+            originalEdicion = servicio.normalizar(evento);
             const fecha = fechaLocal(evento.start);
             if (Number.isNaN(fecha.getTime())) {
                 alert('El evento no tiene una fecha válida.');
@@ -297,7 +320,7 @@
         }
 
         function cancelarEdicion() {
-            idEventoEnEdicion = null;
+            idEventoEnEdicion = null; originalEdicion = null;
             document.getElementById('form-evento').reset();
             actualizarCamposHorario();
             document.getElementById('form-evento-titulo').textContent = 'Añadir Nuevo Evento';
@@ -307,6 +330,7 @@
         }
 
         function toggleAdminPanel() {
+            if (!esAdmin()) return;
             const panel = document.getElementById('admin-panel');
             const vista = document.getElementById('vista-calendario');
             if (panel.style.display === 'none') {
@@ -320,22 +344,14 @@
         }
 
         document.addEventListener('DOMContentLoaded', async function() {
-            try {
-                const estado = await MC325Datos.leer('eventos');
-                eventosGuardados = estado.items.map(evento => ({
-                    ...evento,
-                    ...(evento.tipo === 'tarea' && evento.allDay === false && String(evento.start).includes('T')
-                        ? { horaLimite: evento.horaLimite || horaHHMM(evento.start), end: null } : {}),
-                    backgroundColor: (coloresEvento[evento.tipo] || coloresEvento.examen).bg,
-                    borderColor: (coloresEvento[evento.tipo] || coloresEvento.examen).border,
-                    textColor: (coloresEvento[evento.tipo] || coloresEvento.examen).text
-                }));
-            } catch (error) {
-                console.error('Error al cargar los eventos publicados:',error);
-                document.getElementById('proximas-actividades-list').textContent = error.message;
-                document.getElementById('calendar-list').textContent = error.message;
-                return;
-            }
+            controlesCalendario();
+            const backup = document.getElementById('calendario-respaldo');
+            try { backup.hidden = !localStorage.getItem('mc325_borrador_eventos_v1'); } catch (_) {}
+            backup.addEventListener('click',()=>{
+                const raw=localStorage.getItem('mc325_borrador_eventos_v1'); if(!raw)return;
+                const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+                const a=document.createElement('a');a.href=url;a.download='calendario-borrador-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+            });
             document.getElementById('event-type').addEventListener('change', function() {
                 // Al salir de «Feriado», permitir horarios de clase/examen por defecto.
                 if (tipoAnteriorFormulario === 'feriado' && this.value !== 'feriado') {
@@ -402,7 +418,7 @@
             renderizarListaAdmin();
             renderizarProximasActividades();
 
-            document.getElementById('form-evento').addEventListener('submit', function(e) {
+            document.getElementById('form-evento').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const fecha = document.getElementById('event-date').value;
                 const tipo = document.getElementById('event-type').value;
@@ -448,19 +464,29 @@
                     textColor: coloresEvento[tipo].text
                 };
 
-                if (indiceEdicion >= 0) {
-                    eventosGuardados[indiceEdicion] = nuevoEvento;
-                    // Sincronizar el calendario actual (mes y semana) sin recargar la página.
-                    const anteriorVisual = calendario.getEventById(String(nuevoEvento.id));
-                    if (anteriorVisual) anteriorVisual.remove();
-                } else {
-                    eventosGuardados.push(nuevoEvento);
-                }
-                guardarEventos();
-                calendario.addEvent(nuevoEvento);
-                renderizarProximasActividades();
-                cancelarEdicion();
+                if (await escribir(indiceEdicion>=0?'editar':'crear',nuevoEvento,originalEdicion)) cancelarEdicion();
             });
+            try {
+                servicio = await import('./js/calendario-firebase.js?v=20261202-cal1');
+                // Solo leer el JSON para la primera importación, nunca el borrador local.
+                semilla = await MC325Datos.publicado('eventos');
+                document.getElementById('calendario-importar').addEventListener('click',async()=>{
+                    if(!esAdmin()||ocupado||inicializado||!conectado)return;
+                    if(!confirm('¿Importar '+semilla.length+' eventos de GitHub a Firebase? Solo se hará una vez.'))return;
+                    ocupado=true; controlesCalendario();
+                    try { await servicio.inicializar(semilla); }
+                    catch(e){console.error(e);alert('No se pudo importar: '+e.message);}
+                    finally{ocupado=false;controlesCalendario();}
+                });
+                await servicio.observar(snap=>{
+                    if(!snap.servidor){conectado=false;controlesCalendario();estadoCalendario('Esperando confirmación del servidor…');return;}
+                    conectado=true; inicializado=snap.existe;
+                    refrescarEventos(snap.existe?snap.items:semilla);
+                    estadoCalendario(snap.existe?'Calendario sincronizado con Firebase.':'Vista inicial de GitHub. Un administrador debe importar los eventos para activar la edición compartida.');
+                    controlesCalendario();
+                },error=>{conectado=false;controlesCalendario();estadoCalendario('No se pudo conectar con Firebase. '+(error.code||error.message));console.error(error);});
+            } catch(error) { conectado=false; controlesCalendario(); estadoCalendario('No se pudo cargar el calendario: '+error.message);console.error(error); }
+
         });
 
         function renderizarProximasActividades() {
@@ -529,17 +555,11 @@
             if (boton.dataset.action === 'eliminar') borrarEvento(boton.dataset.eventId);
         });
 
-        function borrarEvento(idEvento) {
+        async function borrarEvento(idEvento) {
+            const evento=eventosGuardados.find(e=>String(e.id)===String(idEvento));
+            if(!evento||!esAdmin()||ocupado||!conectado||!inicializado)return;
             if (!confirm('¿Seguro que deseas eliminar este evento?')) return;
-            if (idEventoEnEdicion === String(idEvento)) cancelarEdicion();
-            eventosGuardados = eventosGuardados.filter(evento => String(evento.id) !== String(idEvento));
-            guardarEventos();
-            if (calendario) {
-                const eventoVisual = calendario.getEventById(idEvento);
-                if (eventoVisual) eventoVisual.remove();
-            }
-            renderizarListaAdmin();
-            renderizarProximasActividades();
+            if(await escribir('borrar',evento,evento) && idEventoEnEdicion===String(idEvento)) cancelarEdicion();
         }
     </script>
 </body>

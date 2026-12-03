@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagnóstico Firebase | MC325</title><link rel="stylesheet" href="style.css"><script src="js/tema-mc325.js"></script><link rel="stylesheet" href="modo-oscuro.css"><link rel="stylesheet" href="acceso-mc325.css"><style>main{max-width:680px;margin:3rem auto;padding:1.5rem}button{padding:.7rem 1rem;margin:.3rem;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}</style></head><body><main><h1>MC325 · Diagnóstico Firebase</h1><p>Prueba independiente del sitio. No otorga roles ni modifica datos académicos.</p><p id="estado" role="status">Cargando SDK…</p><button id="entrar" disabled>Iniciar sesión con Google</button><button id="salir" disabled>Cerrar sesión</button><button id="probar" disabled>Comprobar Firestore</button><pre id="resultado" aria-live="polite"></pre><p><a href="index.html">Volver al inicio</a></p></main><script type="module">
+const el = id => document.getElementById(id);
+try {
+ const f = await import('./js/firebase-mc325.js?v=20261202-auth2');
+ const error = e => { el('resultado').textContent = `${e.code || 'Error'}: ${e.message}`; };
+ f.observarSesion(user => {
+  el('estado').textContent = user ? `Sesión real iniciada: ${user.email || '(sin correo)'} | Dominio UNI (@uni.pe): ${f.dominioUNI(user) ? 'Sí' : 'No'} | Correo verificado por Firebase: ${user.emailVerified ? 'Sí' : 'No'} | Elegible como estudiante: ${f.correoUNI(user) ? 'Sí' : 'No'}.` : 'Firebase cargado. Sin sesión.';
+  el('entrar').disabled = !!user; el('salir').disabled = !user; el('probar').disabled = !user; el('resultado').textContent = '';
+ }, error);
+ el('entrar').onclick = async () => { el('entrar').disabled = true; try { await f.iniciarSesion(); } catch(e) { error(e); el('entrar').disabled = !!f.auth.currentUser; } };
+ el('salir').onclick = async () => { try { await f.cerrarSesion(); } catch(e) { error(e); } };
+ el('probar').onclick = async () => { el('probar').disabled = true; try { await f.comprobarFirestore(); el('resultado').textContent = 'Correcto: lectura autorizada desde el servidor. No se escribió ningún dato.'; } catch(e) { error(e); } finally { el('probar').disabled = !f.auth.currentUser; } };
+} catch(e) { el('estado').textContent = 'No se pudo cargar Firebase.'; el('resultado').textContent = e.message; }
+</script></body></html>

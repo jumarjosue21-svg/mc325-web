@@ -76,7 +76,15 @@
 .foro-page .foro-post-content { flex: 1; min-width: 0; }
 .foro-page .foro-post-card h2 { font-size: 1.44rem; color: #26303b; line-height: 1.4; margin: 8px 0; }
 .foro-page .foro-post-meta { color: #77808a; font-size: .79rem; margin: 6px 0 18px; }
-.foro-page .foro-prose { white-space: pre-wrap; overflow-wrap: anywhere; color: #353e48; font-size: .96rem; line-height: 1.8; }
+/* MathJax SVG: el scroll horizontal pertenece al bloque, no al SVG.
+   El margen interno deja espacio para ascendentes, fracciones y subíndices. */
+.foro-page .foro-prose { color: #353e48; font-size: .96rem; line-height: 1.8; min-width: 0; }
+.foro-page .foro-prose p { white-space: pre-line; overflow-wrap: anywhere; margin: 0 0 .9em; }
+.foro-page .foro-prose p:last-child { margin-bottom: 0; }
+.foro-page .foro-prose .foro-math-block { display: block; max-width: 100%; min-width: 0; margin: .9em 0; padding: .45em 0; overflow-x: auto; text-align: center; line-height: normal; white-space: normal; }
+.foro-page .foro-prose mjx-container { white-space: normal; overflow-wrap: normal; line-height: normal; overflow: visible; }
+.foro-page .foro-prose mjx-container[display="true"] { display: block; width: max-content; min-width: 0; max-width: none; margin: 0 auto !important; padding: .12em 0; overflow: visible; text-align: center; }
+.foro-page .foro-prose mjx-container svg { max-width: none; overflow: visible; }
 .foro-page .foro-post-image { display: block; max-width: min(100%,850px); max-height: 520px; height: auto; object-fit: contain; border: 1px solid #e8e8e8; margin: 16px 0 8px; border-radius: 6px; }
 .foro-page .foro-post-actions, .foro-page .foro-respuesta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 17px; }
 .foro-page .foro-post-actions button, .foro-page .foro-respuesta-actions button { padding: 7px 12px; font-size: .8rem; }

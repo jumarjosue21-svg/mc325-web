@@ -304,3 +304,13 @@ html[data-theme="dark"] .mc325-about-shortcuts a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.01ms !important; }
 }
+
+/* Acceso UNI: solo mostrar el aviso cuando existe un mensaje; el lector queda intacto. */
+.mc325-auth-warning[hidden],.mc325-role-choices [hidden]{display:none!important}
+.mc325-auth-content>.mc325-auth-intro{margin:0 0 24px}
+html[data-theme="dark"] .mc325-auth-content>.mc325-auth-intro{color:#c4c9d8}
+.mc325-auth-dialog{border:0;padding:0;background:transparent;width:min(850px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;border-radius:16px;color:inherit}
+.mc325-auth-dialog::backdrop{background:rgba(10,16,29,.62)}
+.mc325-auth-dialog .mc325-auth-panel{width:100%;box-shadow:none}
+.mc325-auth-dialog .mc325-auth-content{min-width:0}
+.mc325-auth-dialog{margin:auto;position:fixed;inset:0}
