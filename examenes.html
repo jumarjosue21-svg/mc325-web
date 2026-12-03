@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-mc325-role="public" data-mc325-docente="false">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +17,7 @@
     <script defer src="lib/jszip.min.js"></script>
     <script defer src="js/datos-mc325.js"></script>
     <script defer src="js/examenes-datos.js?v=20261115-opcional-v6"></script>
-    <script defer src="js/examenes-mc325.js?v=20261203-pub2"></script>
+    <script defer src="js/examenes-mc325.js?v=20261203-docente1"></script>
 <style id="em-tikz-tamano-v4">
 
 /* Ajuste final TikZJax: el SVG ocupa el ancho disponible SIN scroll interno. */
@@ -115,7 +115,7 @@
         }
         .sidebar, .content-area { overscroll-behavior: contain; }
     </style>
-<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-pub2" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-pub2"></script></head>
+<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-docente1" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-docente1"></script></head>
 <body data-mc325-page="examenes">
     <!-- BARRA SUPERIOR -->
     <header class="navbar mc325-topbar">
@@ -137,19 +137,21 @@
           <div class="page-header em-heading">
             <div><h2>Exámenes Pasados</h2><p>Prácticas calificadas, parciales, finales y sustitutorios de ciclos anteriores.</p></div>
             <div class="em-header-actions">
-              <button type="button" id="em-docente" data-mc325-admin-control class="em-secondary" aria-pressed="false"><i class="fa-solid fa-lock"></i> Modo Docente</button>
+              <button type="button" class="em-secondary mc325-student" data-mc325-propose="examenes"><i class="fa-solid fa-plus"></i> Proponer examen</button>
+                    <button type="button" id="em-docente" data-mc325-admin-control class="em-secondary" aria-pressed="false"><i class="fa-solid fa-lock"></i> Modo Docente</button>
             </div>
           </div>
           <div class="em-info" role="note"><i class="fa-solid fa-circle-info"></i> Los nuevos exámenes se envían a revisión y se publican al aprobarse. El material original de GitHub conserva su edición por borradores.</div>
           <div id="em-mensaje" class="em-message" hidden role="status" aria-live="polite"></div>
           <section id="em-docente-panel" class="em-admin-panel" hidden aria-label="Herramientas docentes">
-            <div class="em-admin-description"><h3><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Gestión de exámenes</h3><p>Registra, edita y ordena exámenes. Los cambios se guardan como borradores locales y se exportan después para publicarlos en GitHub.</p></div>
+            <div class="em-admin-description"><h3><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Gestión de exámenes</h3><p>Envía exámenes a revisión, edita y ordena el catálogo. El orden y las publicaciones de Firebase se sincronizan; el material original se edita por borradores de GitHub.</p></div>
             <div class="em-admin-actions">
               <label for="em-importar" class="em-secondary em-upload-label"><i class="fa-solid fa-file-import"></i> Importar aporte ZIP</label>
               <input id="em-importar" type="file" accept=".zip,application/zip" hidden>
               <a class="em-primary em-link" href="publicar-examenes.html"><i class="fa-solid fa-file-export"></i> Preparar publicación</a>
               <button id="em-descartar" type="button" class="em-secondary">Descartar borradores</button>
             </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="em-secondary" data-mc325-propose="examenes"><i class="fa-solid fa-plus"></i> Añadir examen a revisión</button><a class="em-secondary" href="revision.html"><i class="fa-solid fa-clipboard-check"></i> Revisar aportes</a></div>
           </section>
           <section id="em-editor" class="em-editor" hidden aria-label="Formulario para registrar examen">
             <div class="em-editor-heading"><h3 id="em-editor-title">Registrar examen</h3><button type="button" id="em-cerrar-editor" class="em-secondary em-close" aria-label="Cerrar formulario"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cerrar</button></div>

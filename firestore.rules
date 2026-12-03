@@ -168,6 +168,19 @@ service cloud.firestore {
         allow delete: if admin() && !existsAfter(rutaPub(id));
       }
     }
+    // Orden editorial compartido: solo administradores pueden modificarlo.
+    function listaOrden(g,k) { return !(k in g) || (g[k] is list && g[k].size() <= 1000); }
+    match /orden_catalogo/{seccion} {
+      allow get: if accesoPublicacion(seccion);
+      allow create, update: if admin() && publicable(seccion)
+        && request.resource.data.keys().hasOnly(['grupos','actualizado'])
+        && request.resource.data.actualizado == request.time
+        && request.resource.data.grupos is map
+        && request.resource.data.grupos.size() <= 40
+        && (seccion != 'examenes' || (request.resource.data.grupos.keys().hasOnly(['pc','parcial','final','sustitutorio'])
+          && listaOrden(request.resource.data.grupos,'pc') && listaOrden(request.resource.data.grupos,'parcial')
+          && listaOrden(request.resource.data.grupos,'final') && listaOrden(request.resource.data.grupos,'sustitutorio')));
+    }
     match /{document=**} {
       allow read, write: if false;
     }

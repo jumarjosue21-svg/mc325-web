@@ -16,6 +16,7 @@
   function hayCambios(){const v=D.local();return Object.keys(v.cambios).length>0||v.eliminados.length>0;}
   function refrescar(){S.items=[...D.combinar(S.publicados),...S.nube];render();}
   function ordenar(a,b){
+    const prioridad=a.tipo===b.tipo?MC325Publicaciones.prioridad('examenes',a.tipo,a.id,b.id):0;if(prioridad)return prioridad;
     const ao=Number.isFinite(a.orden)?a.orden:null,bo=Number.isFinite(b.orden)?b.orden:null;
     if(ao!==null&&bo!==null&&ao!==bo)return ao-bo;
     if(ao!==null&&bo===null)return 1; // Aportes nuevos aún sin posición: primero por fecha
@@ -69,8 +70,7 @@
       <div class="ex-card-actions em-row-actions">
         <button type="button" class="ex-btn ex-btn-mini ex-btn-preview" data-accion="enunciado" data-id="${esc(e.id)}" ${tieneEnunciado?'':'disabled title="Sin enunciado disponible"'}><i class="fa-regular ${tienePdfEnunciado?'fa-file-pdf':'fa-image'}" aria-hidden="true"></i> Enunciado</button>
         <button type="button" class="ex-btn ex-btn-mini" data-accion="solucion" data-id="${esc(e.id)}" ${esWeb||tieneDocumentoPdf?'':'disabled title="Sin documento PDF disponible"'}>${esWeb?'Leer solución':'Ver PDF'}</button>
-        ${e.publicacionId?MC325Publicaciones.botones(e):''}
-        ${S.docente&&!e.publicacionId?`<div class="em-admin-row"><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Subir posición" aria-label="Subir ${titulo}" data-accion="arriba" data-id="${esc(e.id)}" ${index===0?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Bajar posición" aria-label="Bajar ${titulo}" data-accion="abajo" data-id="${esc(e.id)}" ${index===total-1?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" data-accion="editar" data-id="${esc(e.id)}"><i class="fa-solid fa-pen"></i> Editar</button><button type="button" class="ex-btn ex-btn-danger ex-btn-mini" data-accion="eliminar" data-id="${esc(e.id)}" aria-label="Eliminar ${titulo}"><i class="fa-solid fa-trash"></i></button></div>`:''}
+        ${S.docente&&MC325Publicaciones.modoDocente()?`<div class="em-admin-row"><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Subir posición" aria-label="Subir ${titulo}" data-accion="arriba" data-id="${esc(e.id)}" ${index===0||!MC325Publicaciones.ordenListo('examenes')?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" title="Bajar posición" aria-label="Bajar ${titulo}" data-accion="abajo" data-id="${esc(e.id)}" ${index===total-1||!MC325Publicaciones.ordenListo('examenes')?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button><button type="button" class="ex-btn ex-btn-subtle ex-btn-mini" data-accion="editar" data-id="${esc(e.id)}"><i class="fa-solid fa-pen"></i> Editar</button><button type="button" class="ex-btn ex-btn-danger ex-btn-mini" data-accion="eliminar" data-id="${esc(e.id)}" aria-label="Eliminar ${titulo}"><i class="fa-solid fa-trash"></i></button></div>`:''}
       </div>`;
     return div;
   }
@@ -123,7 +123,7 @@
   function tipoForm(){ $('em-pc-wrap').hidden=$('em-tipo').value!=='pc'; }
   function cerrarEditor(){S.editando=null;S.rol=null;$('em-editor').hidden=true;$('em-form').reset();}
   async function abrirEditor(rol='estudiante',e=null){
-    if(e&&!S.docente)return;
+    if(!e||!S.docente||!MC325Publicaciones.modoDocente())return;if(e.publicacionId)return MC325Publicaciones.gestionar(e);
     // El rol se deriva siempre del modo actual: evita mostrar instrucciones de alumnos al docente.
     rol=S.docente?'docente':'estudiante';
     S.rol=rol;S.editando=e?.id||null;$('em-form').reset();
@@ -164,6 +164,7 @@
   }
   async function guardarForm(ev){
     ev.preventDefault();
+    if(!MC325Publicaciones.modoDocente()||!S.editando)return;
     const rol=S.rol;if(!rol||(rol==='docente'&&!S.docente)||(S.editando&&!S.docente))return;
     const anterior=S.items.find(x=>x.id===S.editando)||null;
     const id=anterior?.id||D.id(),tipo=$('em-tipo').value,elCiclo=$('em-ciclo').value.trim();
@@ -214,22 +215,14 @@
     }catch(err){mensaje('No se pudo guardar: '+err.message,true);}finally{$('em-guardar').disabled=false;}
   }
   function mover(id,delta){
-    if(!S.docente)return;
-    const e=S.items.find(x=>x.id===id);if(!e||e.publicacionId)return;
-    // Se reordena únicamente dentro de la sección y los filtros visibles.
-    const grupo=gruposVisibles()[e.tipo].filter(x=>!x.publicacionId),i=grupo.findIndex(x=>x.id===id),j=i+delta;
-    if(i<0||j<0||j>=grupo.length)return;
-    [grupo[i],grupo[j]]=[grupo[j],grupo[i]];
-    // Posiciones persistentes a nivel de sección; no se eliminan registros al filtrar.
-    const global=S.items.filter(x=>x.tipo===e.tipo&&!x.publicacionId).sort(ordenar);
-    const posiciones=grupo.map(x=>global.findIndex(y=>y.id===x.id));
-    const nuevos=[...global];posiciones.sort((a,b)=>a-b).forEach((pos,k)=>{nuevos[pos]=grupo[k];});
-    try{nuevos.forEach((x,k)=>D.guardar({...x,orden:k},S.publicados));refrescar();mensaje('Orden actualizado como borrador. Se publicará al exportar el ZIP.');}
-    catch(err){mensaje(err.message,true);}
+    if(!S.docente||!MC325Publicaciones.modoDocente())return;
+    const e=S.items.find(x=>String(x.id)===String(id));if(!e)return;
+    const visibles=gruposVisibles()[e.tipo],i=visibles.findIndex(x=>String(x.id)===String(id)),vecino=visibles[i+delta];if(i<0||!vecino)return;
+    const ids=S.items.filter(x=>x.tipo===e.tipo).sort(ordenar).map(x=>String(x.id));MC325Publicaciones.mover('examenes',e.tipo,ids,id,vecino.id);
   }
   function borrar(id){
-    if(!S.docente)return;
-    const e=S.items.find(x=>x.id===id);if(!e||e.publicacionId||!confirm(`¿Eliminar «${e.titulo}» del catálogo?`))return;
+    if(!S.docente||!MC325Publicaciones.modoDocente())return;
+    const e=S.items.find(x=>String(x.id)===String(id));if(e?.publicacionId)return MC325Publicaciones.gestionar(e,true);if(!e||!confirm(`¿Eliminar «${e.titulo}» del catálogo?`))return;
     D.eliminar(id,S.publicados);refrescar();mensaje('Examen eliminado del borrador. El catálogo público no cambia hasta publicar.');
   }
   async function abrirDocumento(e,tipo){
@@ -491,7 +484,8 @@
   }
   async function iniciar(){
     $('em-docente').addEventListener('click',()=>{
-      S.docente=!S.docente;
+      if(!S.docente&&document.documentElement.dataset.mc325Role!=='admin')return;
+      S.docente=!S.docente;MC325Publicaciones.establecerModo(S.docente);
       // Cambiar de modo cierra el formulario y los resultados propios del modo anterior.
       cerrarEditor();
       cambiarVista('lista');
@@ -522,10 +516,9 @@
       const b=ev.target.closest('[data-accion]');if(!b)return;
       const e=S.items.find(x=>String(x.id)===b.dataset.id);if(!e)return;
       const a=b.dataset.accion;
-      if(a==='cloud-editar'||a==='cloud-eliminar'){if(e.publicacionId)MC325Publicaciones.gestionar(e,a==='cloud-eliminar');return;}
       if(a==='enunciado')abrirDocumento(e,'enunciado');
       if(a==='solucion')e.formato==='web'?abrirSolucionWeb(e):abrirDocumento(e,'solucion');
-      if(a==='editar'&&!e.publicacionId)abrirEditor('docente',e);
+      if(a==='editar')abrirEditor('docente',e);
       if(a==='eliminar')borrar(e.id);
       if(a==='arriba'||a==='abajo')mover(e.id,a==='arriba'?-1:1);
     });
@@ -537,6 +530,7 @@
       if(conflict)mensaje('Atención: el repositorio cambió desde que se creó este borrador. No prepares una publicación hasta conciliar los datos.',true);
       else if(hayCambios())mensaje('Hay exámenes o cambios guardados solo en este navegador. No aparecen en GitHub Pages para otros visitantes.');
     }catch(err){S.publicados=[];refrescar();mensaje('No se pudo cargar data/examenes.json: '+err.message+'. Abre el proyecto con Live Server.',true);}
+    MC325Publicaciones.observarOrden('examenes',render);
     await MC325Publicaciones.observar('examenes',items=>{S.nube=items;refrescar();});
     proximo();
   }

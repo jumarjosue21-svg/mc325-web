@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-mc325-role="public" data-mc325-docente="false">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -530,7 +530,7 @@
         }
         .sidebar, .content-area { overscroll-behavior: contain; }
     </style>
-<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-pub2" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-pub2"></script></head>
+<link rel="stylesheet" href="acceso-mc325.css?v=20261202-auth3"><script src="js/acceso-mc325.js?v=20261203-docente1" defer></script><script src="js/catalogo-publicaciones.js?v=20261203-docente1"></script></head>
 <body data-mc325-page="materiales">
     <!-- BARRA SUPERIOR -->
     <header class="navbar mc325-topbar">
@@ -561,13 +561,14 @@
                         <h2>Artículos del Curso</h2>
                         <p>Material teórico, explicaciones y guías organizadas por unidad.</p>
                     </div>
-                    <button type="button" class="mc325-context-action" data-mc325-min="student" data-mc325-propose="articulos"><i class="fa-solid fa-plus"></i> Proponer artículo</button><button type="button" class="mc325-context-action mc325-admin" data-mc325-native="articulos"><i class="fa-solid fa-plus"></i> Añadir artículo</button><button class="btn-download-dark mc325-admin-only" onclick="toggleAdminMateriales()">
+                    <button type="button" class="btn-download-dark mc325-student" data-mc325-propose="articulos"><i class="fa-solid fa-plus"></i> Proponer artículo</button><button type="button" id="art-btn-docente" class="btn-download-dark mc325-admin-only" aria-pressed="false" onclick="toggleAdminMateriales()">
                         <i class="fa-solid fa-lock"></i> Modo Docente
                     </button>
                 </div>
 
                 <!-- PANEL DE REDACCIÓN DE ARTÍCULOS (Oculto por defecto) -->
                 <div id="admin-panel-materiales" style="display: none; background: #fdf5f5; padding: 20px; border-radius: 8px; border: 1px solid #fadbd8; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px"><button type="button" class="btn-download-dark" data-mc325-propose="articulos"><i class="fa-solid fa-plus"></i> Añadir artículo a revisión</button><a class="btn-mc325-inline" href="revision.html"><i class="fa-solid fa-clipboard-check"></i> Revisar aportes</a></div>
                     <details class="admin-accordion" id="panel-unidades" name="mc325-gestion">
                         <summary><span class="admin-accordion-label"><i class="fa-solid fa-layer-group"></i> Administrar unidades y sección del sílabo</span><span class="admin-accordion-hint">Renombrar · Ordenar · Añadir</span><i class="fa-solid fa-chevron-down admin-accordion-chevron" aria-hidden="true"></i></summary>
                         <div class="admin-accordion-body">
@@ -579,8 +580,8 @@
                     </form>
                         </div>
                     </details>
-                    <details class="admin-accordion" id="panel-articulos" name="mc325-gestion">
-                        <summary><h4 id="art-form-titulo"><i class="fa-solid fa-pen-nib"></i> Redactar Nuevo Artículo (Markdown + LaTeX)</h4><span class="admin-accordion-hint">Crear · Editar artículos web</span><i class="fa-solid fa-chevron-down admin-accordion-chevron" aria-hidden="true"></i></summary>
+                    <details class="admin-accordion" id="panel-articulos" name="mc325-gestion" hidden>
+                        <summary><h4 id="art-form-titulo"><i class="fa-solid fa-pen-nib"></i> Editar artículo existente</h4><span class="admin-accordion-hint">Editar material de GitHub</span><i class="fa-solid fa-chevron-down admin-accordion-chevron" aria-hidden="true"></i></summary>
                         <div class="admin-accordion-body">
                     <form id="form-articulo" style="display: flex; flex-direction: column; gap: 15px;">
                         <div style="display: flex; gap: 15px; flex-wrap: wrap;">
@@ -652,13 +653,13 @@
                         </div>
                         <p id="pdf-mensaje" class="pdf-upload-message" role="status" aria-live="polite"></p>
                     </form>
-                        <p style="font-size:.79rem; line-height:1.55; color:#7b4c45; margin-top:13px;">Los materiales publicados se leen desde GitHub. Los nuevos archivos y artículos quedan como borradores locales hasta preparar y subir el paquete de cambios. El Modo Docente sigue siendo de prueba, sin autenticación.</p>
+                        <p style="font-size:.79rem; line-height:1.55; color:#7b4c45; margin-top:13px;">Los materiales publicados se leen desde GitHub. Los nuevos archivos y artículos quedan como borradores locales hasta preparar y subir el paquete de cambios. El Modo Docente requiere una cuenta administrativa.</p>
                         </div>
                     </details>
                 </div>
 
                 <div id="publicacion-materiales" style="display:none;margin:-5px 0 20px;padding:13px 16px;border:1px solid #e3ccc9;background:#fff;border-radius:7px;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
-                    <p style="font-size:.85rem;color:#654c49;margin:0;">Los cambios del Modo Docente se guardan como borradores hasta publicarlos en GitHub Desktop.</p>
+                    <p style="font-size:.85rem;color:#654c49;margin:0;">Las ediciones del material original de GitHub son borradores; los aportes Firebase y el orden editorial se actualizan directamente.</p>
                     <a href="publicar-cambios.html" class="btn-download-dark" style="text-decoration:none;padding:9px 14px;"><i class="fa-solid fa-file-export"></i> Preparar publicación</a>
                 </div>
                 <div class="filter-bar">
@@ -851,7 +852,8 @@
                 renderizarUnidades();
                 renderizarArticulos();
                 await renderizarPDFs();
-                await MC325Publicaciones.observar('articulos', items=>{articulosNube=items;renderizarArticulos();});
+                MC325Publicaciones.observarOrden('articulos',()=>{renderizarArticulos();renderizarPDFs();});
+                await MC325Publicaciones.observar('articulos', items=>{articulosNube=items;renderizarArticulos();renderizarPDFs();});
                 // Entrada directa desde la solución de un ejercicio. Solo abre
                 // artículos realmente presentes; no modifica el orden editorial.
                 const articuloSolicitado = new URLSearchParams(window.location.search).get('articulo');
@@ -999,7 +1001,11 @@
         function toggleAdminMateriales() {
             const panel = document.getElementById('admin-panel-materiales');
             const isOculto = panel.style.display === 'none';
+            if(isOculto&&document.documentElement.dataset.mc325Role!=='admin')return;
             panel.style.display = isOculto ? 'block' : 'none';
+            MC325Publicaciones.establecerModo(isOculto);
+            const btn=document.getElementById('art-btn-docente');btn.setAttribute('aria-pressed',String(isOculto));btn.innerHTML=isOculto?'<i class="fa-solid fa-lock-open"></i> Cerrar Modo Docente':'<i class="fa-solid fa-lock"></i> Modo Docente';
+            if(!isOculto)reiniciarEditorArticulo();
             if (!isOculto) {
                 panel.querySelectorAll('.admin-accordion').forEach(apartado => { apartado.open = false; });
             }
@@ -1009,7 +1015,7 @@
             renderizarPDFs();
         }
         function esModoDocenteActivo() {
-            return document.getElementById('admin-panel-materiales').style.display === 'block';
+            return MC325Publicaciones.modoDocente() && document.getElementById('admin-panel-materiales').style.display === 'block';
         }
 
         let articulosGuardados = [];
@@ -1084,32 +1090,23 @@
                 .sort((a,b) => {
                     const ordenA = Number.isSafeInteger(a.item.orden) && a.item.orden >= 0 ? a.item.orden : Number.MAX_SAFE_INTEGER;
                     const ordenB = Number.isSafeInteger(b.item.orden) && b.item.orden >= 0 ? b.item.orden : Number.MAX_SAFE_INTEGER;
-                    return ordenA - ordenB || a.original - b.original;
+                    return MC325Publicaciones.prioridad('articulos',ubicacion,a.tipo+':'+a.item.id,b.tipo+':'+b.item.id) || ordenA - ordenB || a.original - b.original;
                 });
         }
         function posicionMaterialEnUnidad(tipo, id, ubicacion) {
             return materialesOrdenadosDe(ubicacion).findIndex(
                 entrada => entrada.tipo === tipo && String(entrada.item.id) === String(id));
         }
-        function moverMaterialEnUnidad(tipo, id, ubicacion, desplazamiento) {
-            if (!esModoDocenteActivo() || !materialesListos) return;
-            const ordenados = materialesOrdenadosDe(ubicacion,false);
-            const actual = ordenados.findIndex(entrada => entrada.tipo === tipo && String(entrada.item.id) === String(id));
-            const destino = actual + desplazamiento;
-            if (actual < 0 || destino < 0 || destino >= ordenados.length) return;
-            [ordenados[actual], ordenados[destino]] = [ordenados[destino], ordenados[actual]];
-            ordenados.forEach((entrada, indice) => { entrada.item.orden = indice; });
-            // Se guardan ambos índices: el orden intercala artículos y documentos.
-            // js/datos-mc325.js debe incluir "orden" en las propiedades comparadas.
-            MC325Datos.guardar('articulos', articulosGuardados);
-            MC325Datos.guardar('documentos', documentosGuardados);
-            renderizarArticulos();
-            renderizarPDFs();
+        function moverMaterialEnUnidad(tipo,id,ubicacion,desplazamiento) {
+            if(!esModoDocenteActivo()||!materialesListos)return;
+            const ids=materialesOrdenadosDe(ubicacion).map(e=>e.tipo+':'+e.item.id), clave=tipo+':'+id;
+            const vecino=ids[ids.indexOf(clave)+desplazamiento];
+            if(vecino)MC325Publicaciones.mover('articulos',ubicacion,ids,clave,vecino);
         }
         function controlesOrdenMaterial(tipo, id, ubicacion) {
             const contenedor = document.createElement('div');
             contenedor.className = 'mc325-mover-material';
-            const locales=materialesOrdenadosDe(ubicacion,false);
+            const locales=materialesOrdenadosDe(ubicacion);
             const posicion=locales.findIndex(e=>e.tipo===tipo&&String(e.item.id)===String(id));
             const total=locales.length;
             for (const [paso, icono, titulo] of [
@@ -1121,7 +1118,7 @@
                 boton.setAttribute('aria-label', titulo);
                 const i = document.createElement('i'); i.className = icono;
                 i.setAttribute('aria-hidden','true'); boton.appendChild(i);
-                boton.disabled = paso < 0 ? posicion <= 0 : posicion >= total - 1;
+                boton.disabled = !MC325Publicaciones.ordenListo('articulos') || (paso < 0 ? posicion <= 0 : posicion >= total - 1);
                 boton.addEventListener('click',() => moverMaterialEnUnidad(tipo,id,ubicacion,paso));
                 contenedor.appendChild(boton);
             }
@@ -1143,12 +1140,11 @@
                 const descripcion=document.createElement('p'); descripcion.textContent = art.publicacionId ? 'Aporte aprobado · '+art.autor : art.modoLectura === 'capitulos' ? 'Artículo interactivo · ' + (art.numeroCapitulos ? art.numeroCapitulos + (art.numeroCapitulos === 1 ? ' capítulo' : ' capítulos') : 'Lectura por capítulos') : 'Artículo interactivo (Teoría)';
                 detalle.append(titulo,descripcion);
                 const acciones=document.createElement('div'); acciones.className='btn-article-actions';
-                if(esModoDocenteActivo() && !art.publicacionId){
+                if(esModoDocenteActivo()){
                     acciones.append(controlesOrdenMaterial('articulo',art.id,art.unidad));
-                    acciones.append(nuevoBotonPDF('Editar','fa-solid fa-pen',()=>editarArticulo(art.id),'btn-mc325-inline'));
-                    acciones.append(nuevoBotonPDF('Eliminar','fa-solid fa-trash',()=>borrarArticulo(art.id),'btn-mc325-inline'));
+                    acciones.append(nuevoBotonPDF('Editar','fa-solid fa-pen',()=>art.publicacionId?MC325Publicaciones.gestionar(art):editarArticulo(art.id),'btn-mc325-inline'));
+                    acciones.append(nuevoBotonPDF('Eliminar','fa-solid fa-trash',()=>art.publicacionId?MC325Publicaciones.gestionar(art,true):borrarArticulo(art.id),'btn-mc325-inline'));
                 }
-                if(art.publicacionId) acciones.append(...MC325Publicaciones.controles(art));
                 acciones.append(nuevoBotonPDF('Leer','fa-solid fa-book-open',()=>abrirVistaLectura(art.id)));
                 fila.append(icono,detalle,acciones); destino.appendChild(fila);
             });
@@ -1263,9 +1259,10 @@
 
         function reiniciarEditorArticulo() {
             idArticuloEnEdicion=null; contenidoArticuloBase=null;
+            document.getElementById('panel-articulos').hidden=true;
             const formulario=document.getElementById('form-articulo'); formulario.reset();
             rellenarSelectorEjercicios();
-            document.getElementById('art-form-titulo').innerHTML='<i class="fa-solid fa-pen-nib"></i> Redactar Nuevo Artículo (Markdown + LaTeX)';
+            document.getElementById('art-form-titulo').innerHTML='<i class="fa-solid fa-pen-nib"></i> Editar artículo existente';
             document.getElementById('art-guardar').textContent='Guardar artículo (borrador)';
             document.getElementById('art-cancelar').hidden=true;
         }
@@ -1283,7 +1280,9 @@
                 }
                 if(typeof contenido!=='string')throw new Error('No está disponible el contenido Markdown.');
                 reiniciarEditorArticulo();
+                if(!esModoDocenteActivo())return;
                 idArticuloEnEdicion=art.id; contenidoArticuloBase=contenido;
+                document.getElementById('panel-articulos').hidden=false;
                 document.getElementById('art-unidad').value=art.unidad;
                 document.getElementById('art-titulo').value=art.titulo;
                 document.getElementById('art-contenido').value=contenido;
@@ -1303,7 +1302,7 @@
         }
         document.getElementById('form-articulo').addEventListener('submit',function(e){
             e.preventDefault();
-            if(!esModoDocenteActivo()||!materialesListos)return;
+            if(!esModoDocenteActivo()||!materialesListos||idArticuloEnEdicion===null)return;
             const contenido=document.getElementById('art-contenido').value;
             const unidad=document.getElementById('art-unidad').value;
             const titulo=document.getElementById('art-titulo').value.trim();
